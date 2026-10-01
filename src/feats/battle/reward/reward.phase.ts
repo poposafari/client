@@ -2,7 +2,7 @@ import type { IGamePhase } from '@poposafari/core';
 import type { GameScene } from '@poposafari/scenes/game.scene';
 import type { CaughtPokemon, PartyExpReward, RewardItem } from '../battle.types';
 import { RewardUi } from './reward.ui';
-import { SFX } from '@poposafari/types';
+import { SFX, type TrainerProgress, type UserExpReward } from '@poposafari/types';
 
 export interface PartySnapshotEntry {
   id: number;
@@ -19,9 +19,11 @@ export interface RewardContext {
   rewards: RewardItem[];
   partySnapshot: PartySnapshotEntry[];
   partyExp: PartyExpReward[];
+  userExp: UserExpReward | null;
   userSnapshot: {
     gender: 'male' | 'female';
     equippedCostumes: { costumeId: string }[];
+    trainer: TrainerProgress | null;
   };
   onComplete: () => void;
 }
@@ -52,6 +54,7 @@ export class RewardPhase implements IGamePhase {
       rewards: this.ctx.rewards,
       partySnapshot: this.ctx.partySnapshot,
       partyExp: this.ctx.partyExp,
+      userExp: this.ctx.userExp,
       userSnapshot: this.ctx.userSnapshot,
     });
     await this.ui.waitForInput();

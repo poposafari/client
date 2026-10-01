@@ -10,6 +10,7 @@ import {
   PokemonBoxItem,
   SafariTicketStatusRes,
   TownMapEntry,
+  TrainerProgress,
 } from '@poposafari/types';
 import { MasterData } from './master.data.ts';
 
@@ -30,6 +31,7 @@ export interface MappedProfile {
   money: number;
   playtime: number;
   hasStarter: boolean;
+  trainer: TrainerProgress;
   lastLocation: { map: string; x: number; y: number };
 }
 
@@ -105,6 +107,7 @@ export class UserManager {
       money: p.money,
       playtime: p.playtime,
       hasStarter: p.hasStarter,
+      trainer: p.trainer,
       lastLocation: {
         map: String(p.lastMapId),
         x: p.lastX,
@@ -134,6 +137,10 @@ export class UserManager {
 
   setHasStarter(value: boolean): void {
     this.profile.hasStarter = value;
+  }
+
+  setTrainer(trainer: TrainerProgress): void {
+    this.profile.trainer = { ...trainer };
   }
 
   getSafariTicket(): SafariTicketStatusRes {

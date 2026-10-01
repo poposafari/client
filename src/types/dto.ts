@@ -24,6 +24,17 @@ export interface GetUserRes {
 }
 
 // ── 게임 진입 API (GET /api/users/me) ──
+export interface TrainerProgress {
+  level: number;
+  exp: number;
+  expMax: number;
+}
+
+export interface UserExpReward extends TrainerProgress {
+  gained: number;
+  leveledUp: boolean;
+}
+
 export interface GetMeRes {
   profile: {
     nickname: string;
@@ -34,6 +45,7 @@ export interface GetMeRes {
     lastMapId: number;
     lastX: number;
     lastY: number;
+    trainer: TrainerProgress;
   };
   equippedCostumes: { costumeId: string }[];
   party: {
@@ -216,6 +228,7 @@ export type SafariCatchRes =
       rewards: SafariRewardItem[];
       partyExp?: SafariPartyExp[];
       partyFriendship?: SafariPartyFriendship[];
+      userExp?: UserExpReward;
     }
   | { result: 'fail'; partyFriendship?: SafariPartyFriendship[] }
   | { result: 'flee'; partyFriendship?: SafariPartyFriendship[] };

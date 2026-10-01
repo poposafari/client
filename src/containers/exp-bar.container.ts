@@ -19,7 +19,8 @@ export interface AnimateExpOptions {
   beforeExp: number;
   afterLevel: number;
   afterExp: number;
-  group: GrowthGroup;
+  group?: GrowthGroup;
+  afterRatio?: number;
   totalDuration?: number;
   onLevelUp?: (newLevel: number) => Promise<void> | void;
   shouldSkip?: () => boolean;
@@ -124,9 +125,10 @@ export class ExpBarContainer extends Phaser.GameObjects.Container {
       if (isPokemonMaxLevel(curLevel)) break;
 
       const isLast = step === totalSteps - 1;
-      const targetRatio = isLast
-        ? pokemonExpProgress(opts.afterLevel, opts.afterExp, opts.group).ratio
-        : 1;
+      const targetRatio = !isLast
+        ? 1
+        : (opts.afterRatio ??
+          pokemonExpProgress(opts.afterLevel, opts.afterExp, opts.group).ratio);
       const segDuration = Math.max(120, totalDuration / totalSteps);
       await this.tweenWidth(this.innerMaxWidth * targetRatio, segDuration);
 

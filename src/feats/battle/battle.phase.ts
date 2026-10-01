@@ -180,13 +180,14 @@ export class BattlePhase implements IGamePhase {
 
           audio.playBackground(BGM.BATTLE_VICTORY, 1000, getBattleBgmSpeed());
 
-          const { pokemon, rewards, partyExp } = next.outcome;
+          const { pokemon, rewards, partyExp, userExp } = next.outcome;
 
           const user = this.scene.getUser();
           const beforeProfile = user?.getProfile();
           const userSnapshot = {
             gender: beforeProfile?.gender ?? 'male',
             equippedCostumes: [...(user?.getEquippedCostumes() ?? [])],
+            trainer: beforeProfile?.trainer ? { ...beforeProfile.trainer } : null,
           };
 
           if (user) {
@@ -250,6 +251,7 @@ export class BattlePhase implements IGamePhase {
                 rewards,
                 partySnapshot: this.partySnapshot,
                 partyExp,
+                userExp,
                 userSnapshot,
                 onComplete: resolve,
               }),
@@ -271,6 +273,10 @@ export class BattlePhase implements IGamePhase {
                 }),
               );
             }
+          }
+
+          if (user && userExp) {
+            user.setTrainer({ level: userExp.level, exp: userExp.exp, expMax: userExp.expMax });
           }
 
           this.scene.events.emit(GameEvent.PROFILE_CHANGED);

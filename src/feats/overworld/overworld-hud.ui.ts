@@ -1,3 +1,4 @@
+import { ExpBarContainer } from '@poposafari/containers/exp-bar.container';
 import { ImageTextListContainer } from '@poposafari/containers/image-text-list.container';
 import { PartyListContainer } from '@poposafari/containers/party-list.container';
 import { WindowStripContainer } from '@poposafari/containers/window-strip.container';
@@ -16,6 +17,7 @@ import {
 import { addContainer, addImage, addText } from '@poposafari/utils';
 import DayNightFilter from '@poposafari/utils/day-night-filter';
 import i18next from 'i18next';
+import { trainerRankLabel } from '../trainer/trainer-rank';
 import { HudTooltipManager } from './hud-tooltip.manager';
 import {
   equippedCostumesToParts,
@@ -28,7 +30,25 @@ import { PartyHoverTooltip } from './party-hover-tooltip';
 
 const MAX_QUICK_SLOT_SIZE = 6;
 
+const PROFILE_ORIGIN_X = -860;
+const PROFILE_ORIGIN_Y = +350;
+const PROFILE_AVATAR_X = -15;
+const PROFILE_AVATAR_Y = +50;
 const PROFILE_AVATAR_RADIUS = 55;
+const PROFILE_AVATAR_SPRITE_Y = -5;
+const PROFILE_AVATAR_SPRITE_SCALE = 4.8;
+const PROFILE_NAME_X = -66;
+const PROFILE_NAME_FONT_SIZE = 60;
+const PROFILE_EXP_BAR_WIDTH = 320;
+const PROFILE_EXP_BAR_HEIGHT = 22;
+const PROFILE_EXP_BAR_LEFT_X = -70;
+const PROFILE_EXP_BAR_Y = +123;
+const PROFILE_NAME_Y = +160;
+const PROFILE_LEVEL_X = -5;
+const PROFILE_LEVEL_Y = +88;
+const PROFILE_RANK_Y = +88;
+const PROFILE_LEVEL_FONT_SIZE = 50;
+const PROFILE_RANK_FONT_SIZE = 38;
 
 const TIME_ICON_MAP: Record<string, TEXTURE> = {
   dawn: TEXTURE.ICON_DAWN,
@@ -140,6 +160,9 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
   private profileOutfit!: GSprite;
   private profileHair!: GSprite;
   private profileNameText!: GText;
+  private profileLevelText!: GText;
+  private profileRankText!: GText;
+  private profileExpBar!: ExpBarContainer;
 
   private timeTickEvent: Phaser.Time.TimerEvent | null = null;
 
@@ -316,6 +339,16 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
 
     const moneyRow = this.infoList?.getRow('money');
     if (moneyRow) this.tooltipManager.register(moneyRow.image, 'etc:tooltip_money');
+
+    if (this.profileExpBar)
+      this.tooltipManager.register(this.profileExpBar, () => this.getTrainerExpTooltipText());
+  }
+
+  private getTrainerExpTooltipText(): string {
+    const trainer = this.scene.getUser()?.getProfile()?.trainer;
+    if (!trainer) return '';
+    if (trainer.expMax <= 0) return i18next.t('trainer:expMax');
+    return `${trainer.exp.toLocaleString()} / ${trainer.expMax.toLocaleString()}`;
   }
 
   private createToggleIcon() {
@@ -540,7 +573,7 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
   private createProfile() {
     const AVATAR_RADIUS = PROFILE_AVATAR_RADIUS;
 
-    this.profileContainer = addContainer(this.scene, DEPTH.HUD, -860, +380);
+    this.profileContainer = addContainer(this.scene, DEPTH.HUD, PROFILE_ORIGIN_X, PROFILE_ORIGIN_Y);
 
     const user = this.scene.getUser();
     const profile = user?.getProfile();
@@ -561,9 +594,9 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
 
     const frameName = `${ANIMATION.PLAYER_OVERWORLD_SKIN}-0`;
     const makeAvatarSprite = (key: string): GSprite => {
-      const sprite = this.scene.add.sprite(0, -5, key);
+      const sprite = this.scene.add.sprite(0, PROFILE_AVATAR_SPRITE_Y, key);
       sprite.setOrigin(0.5, 0.5);
-      sprite.setScale(4.8);
+      sprite.setScale(PROFILE_AVATAR_SPRITE_SCALE);
       if (this.scene.textures.exists(key) && this.scene.textures.get(key).has(frameName)) {
         sprite.setFrame(frameName);
       }
@@ -574,7 +607,12 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
     this.profileOutfit = makeAvatarSprite(outfitKey);
     this.profileHair = makeAvatarSprite(hairKey);
 
-    this.profileAvatarContainer = addContainer(this.scene, DEPTH.HUD, -15, +30);
+    this.profileAvatarContainer = addContainer(
+      this.scene,
+      DEPTH.HUD,
+      PROFILE_AVATAR_X,
+      PROFILE_AVATAR_Y,
+    );
     this.profileAvatarContainer.add([
       this.profileAvatarBg,
       this.profileSkin,
@@ -584,10 +622,10 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
 
     this.profileNameText = addText(
       this.scene,
-      -66,
-      +120,
+      PROFILE_NAME_X,
+      PROFILE_NAME_Y,
       profile?.nickname ?? '',
-      60,
+      PROFILE_NAME_FONT_SIZE,
       '100',
       'left',
       TEXTSTYLE.WHITE,
@@ -595,13 +633,67 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
       TEXTSTROKE.GRAY,
     );
 
-    this.profileContainer.add([this.profileAvatarContainer, this.profileNameText]);
+    this.profileLevelText = addText(
+      this.scene,
+      PROFILE_LEVEL_X,
+      PROFILE_LEVEL_Y,
+      '',
+      PROFILE_LEVEL_FONT_SIZE,
+      '100',
+      'center',
+      TEXTSTYLE.WHITE,
+      TEXTSHADOW.NONE,
+      TEXTSTROKE.GRAY,
+    );
+
+    this.profileRankText = addText(
+      this.scene,
+      PROFILE_EXP_BAR_LEFT_X + PROFILE_EXP_BAR_WIDTH,
+      PROFILE_RANK_Y,
+      '',
+      PROFILE_RANK_FONT_SIZE,
+      '100',
+      'left',
+      TEXTSTYLE.WHITE,
+      TEXTSHADOW.NONE,
+      TEXTSTROKE.GRAY,
+    );
+    this.profileRankText.setOrigin(1, 0.5);
+
+    this.profileExpBar = new ExpBarContainer(
+      this.scene,
+      PROFILE_EXP_BAR_LEFT_X + PROFILE_EXP_BAR_WIDTH / 2,
+      PROFILE_EXP_BAR_Y,
+      {
+        width: PROFILE_EXP_BAR_WIDTH,
+        height: PROFILE_EXP_BAR_HEIGHT,
+      },
+    );
+
+    this.profileContainer.add([
+      this.profileAvatarContainer,
+      this.profileNameText,
+      this.profileExpBar,
+      this.profileLevelText,
+      this.profileRankText,
+    ]);
+    this.refreshTrainer();
+  }
+
+  private refreshTrainer(): void {
+    const trainer = this.scene.getUser()?.getProfile()?.trainer;
+    if (!trainer) return;
+    this.profileLevelText?.setText(`Lv.${trainer.level}`);
+    this.profileRankText?.setText(trainerRankLabel(trainer.level));
+    const atMax = trainer.expMax <= 0;
+    this.profileExpBar?.setRatio(atMax ? 1 : trainer.exp / trainer.expMax, atMax);
   }
 
   refreshProfile(): void {
     const profile = this.scene.getUser()?.getProfile();
     if (!profile) return;
     this.profileNameText?.setText(profile.nickname ?? '');
+    this.refreshTrainer();
   }
 
   show() {

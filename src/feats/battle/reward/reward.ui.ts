@@ -2,6 +2,7 @@ import i18next from 'i18next';
 import { BaseUi, InputManager } from '@poposafari/core';
 import type { GameScene } from '@poposafari/scenes/game.scene';
 import {
+  ANIMATION,
   DEPTH,
   GameAction,
   type GrowthGroup,
@@ -26,6 +27,15 @@ import {
 import { PokemonTypeContainer } from '@poposafari/containers/pokemon-type.container';
 import { ExpBarContainer } from '@poposafari/containers/exp-bar.container';
 import type { CaughtPokemon, PartyExpReward, RewardItem } from '../battle.types';
+import type { TrainerProgress, UserExpReward } from '@poposafari/types';
+import { isRankChanged, trainerRankLabel } from '../../trainer/trainer-rank';
+import {
+  equippedCostumesToParts,
+  getDefaultOverworldKeys,
+  getHairTextureKey,
+  getOutfitTextureKey,
+  getSkinTextureKey,
+} from '../../overworld/overworld-costume-keys';
 import type { PartySnapshotEntry } from './reward.phase';
 import { refreshBattleSpeed, scaled } from '../anim/timing';
 
@@ -34,17 +44,17 @@ export interface RewardDisplayData {
   rewards: RewardItem[];
   partySnapshot: PartySnapshotEntry[];
   partyExp: PartyExpReward[];
+  userExp: UserExpReward | null;
   userSnapshot: {
     gender: 'male' | 'female';
     equippedCostumes: { costumeId: string }[];
+    trainer: TrainerProgress | null;
   };
 }
 
 const CONST = {
   // ── 메인 컨테이너 (포켓몬 정보) ──────────────────────────────────
   main: {
-    x: -200,
-    y: -110,
     width: 1000,
     height: 600,
   },
@@ -68,10 +78,8 @@ const CONST = {
 
   // ── 보상 컨테이너 (메인 바로 아래) ──────────────────────────────
   reward: {
-    x: -200,
-    y: +285,
-    width: 1000,
-    height: 180,
+    gapY: 5,
+    height: 240,
   },
   // 보상 내부 (컨테이너 로컬 좌표)
   rwY: 0,
@@ -79,31 +87,93 @@ const CONST = {
   rwQtyOffY: 0,
   rwNameOffY: +35,
   rwSlotWidth: 200,
+  rwMaxItems: 4,
+  rwMaxCols: 2,
+  rwRowGap: 100,
+  rwMultiRowScale: 0.75,
 
   // ── 파티 EXP 패널 (오른쪽 세로 리스트) ──────────────────────────
   partyPanel: {
-    x: +560,
-    y: -10,
     width: 520,
-    height: 800,
   },
   partyTitleY: -350,
-  partyRowStartY: -240,
-  partyRowGap: 110,
-  partyIconX: -160,
+  partyGridCols: 2,
+  partyColCenterX: 125,
+  partyRowStartY: -200,
+  partyRowGap: 220,
+  partyIconX: -75,
+  partyIconY: -40,
   partyIconScale: 2,
-  partyLevelX: -85,
-  partyLevelY: -25,
-  partyBarX: -80,
+  partyLevelX: -30,
+  partyLevelY: -40,
+  partyBarX: -110,
   partyBarY: +15,
-  partyBarWidth: 250,
+  partyBarWidth: 220,
   partyBarHeight: 22,
-  partyGainedX: +140,
-  partyGainedY: -30,
+  partyGainedX: 0,
+  partyGainedY: +58,
+
+  // ── 트레이너 EXP 패널 (보상 패널 오른쪽, 같은 줄) ────────────────
+  trainer: {
+    gapX: 5,
+    width: 450,
+  },
+  trainerAvatarX: 0,
+  trainerAvatarY: -50,
+  trainerAvatarRadius: 55,
+  trainerAvatarSpriteScale: 4.8,
+  trainerLevelX: -160,
+  trainerLevelY: +18,
+  trainerRankX: 0,
+  trainerRankY: +92,
+  trainerRankFontSize: 40,
+  trainerRankMinFontSize: 16,
+  trainerRankMaxWidth: 420,
+  trainerGainedX: +130,
+  trainerGainedY: +18,
+  trainerBarX: -160,
+  trainerBarY: +52,
+  trainerBarWidth: 320,
+  trainerBarHeight: 22,
+
+  // ── 전체 블록 위치 (이 두 값만 바꾸면 모든 패널이 함께 이동) ─────
+  block: {
+    x: +60,
+    top: -440,
+    colGapX: 0,
+  },
 
   // ── 힌트 (루트 기준) ─────────────────────────────────────────────
-  hintY: +450,
+  hintY: +480,
 } as const;
+
+const BLOCK_WIDTH = CONST.main.width + CONST.block.colGapX + CONST.partyPanel.width;
+const BLOCK_LEFT = CONST.block.x - BLOCK_WIDTH / 2;
+const LEFT_STACK_HEIGHT = CONST.main.height + CONST.reward.gapY + CONST.reward.height;
+const REWARD_WIDTH = CONST.main.width - CONST.trainer.width - CONST.trainer.gapX;
+const BOTTOM_ROW_Y =
+  CONST.block.top + CONST.main.height + CONST.reward.gapY + CONST.reward.height / 2;
+
+const LAYOUT = {
+  main: {
+    x: BLOCK_LEFT + CONST.main.width / 2,
+    y: CONST.block.top + CONST.main.height / 2,
+  },
+  reward: {
+    x: BLOCK_LEFT + REWARD_WIDTH / 2,
+    y: BOTTOM_ROW_Y,
+    width: REWARD_WIDTH,
+  },
+  trainer: {
+    x: BLOCK_LEFT + REWARD_WIDTH + CONST.trainer.gapX + CONST.trainer.width / 2,
+    y: BOTTOM_ROW_Y,
+  },
+  party: {
+    x: BLOCK_LEFT + CONST.main.width + CONST.block.colGapX + CONST.partyPanel.width / 2,
+    y: CONST.block.top + LEFT_STACK_HEIGHT / 2,
+    height: LEFT_STACK_HEIGHT,
+  },
+};
 
 const RANK_COLOR: Record<PokemonRank, string> = {
   common: TEXTCOLOR.COMMON,
@@ -127,6 +197,18 @@ const RANK_LOCALE: Record<PokemonRank, string> = {
   legendary: 'etc:tierLegendary',
 };
 
+interface TrainerExpRow {
+  beforeLevel: number;
+  afterLevel: number;
+  afterExp: number;
+  afterExpMax: number;
+  gained: number;
+  levelText: Phaser.GameObjects.Text;
+  rankText: Phaser.GameObjects.Text;
+  gainedText: Phaser.GameObjects.Text;
+  expBar: ExpBarContainer;
+}
+
 interface PartyExpRow {
   id: number;
   group: GrowthGroup;
@@ -146,6 +228,7 @@ export class RewardUi extends BaseUi {
   // ── party exp panel runtime refs ────────────────────────────────
   private partyRows: PartyExpRow[] = [];
   private partyContainer: Phaser.GameObjects.Container | null = null;
+  private trainerRow: TrainerExpRow | null = null;
 
   private animating = false;
   private skipRequested = false;
@@ -184,7 +267,7 @@ export class RewardUi extends BaseUi {
     this.animating = true;
     super.show();
     await this.slideUpReveal();
-    await this.animateExpGain(data);
+    await this.animateExpGain();
   }
 
   private buildLayout(data: RewardDisplayData): void {
@@ -202,7 +285,7 @@ export class RewardUi extends BaseUi {
     this.add(backdrop);
 
     // ── 메인 컨테이너: 포켓몬 정보 ─────────────────────────────────
-    const mainContainer = scene.add.container(CONST.main.x, CONST.main.y);
+    const mainContainer = scene.add.container(LAYOUT.main.x, LAYOUT.main.y);
     this.add(mainContainer);
     mainContainer.add(
       addWindow(
@@ -248,8 +331,39 @@ export class RewardUi extends BaseUi {
 
     this.buildPokemonInfoColumn(pokemon, pokemonData, mainContainer);
 
+    // ── 트레이너 EXP 패널 ───────────────────────────────────────────
+    if (data.userExp && data.userSnapshot.trainer) {
+      const trainerContainer = scene.add.container(LAYOUT.trainer.x, LAYOUT.trainer.y);
+      this.add(trainerContainer);
+      trainerContainer.add(
+        addWindow(
+          scene,
+          TEXTURE.WINDOW_3,
+          0,
+          0,
+          CONST.trainer.width,
+          CONST.reward.height,
+          2.4,
+          16,
+          16,
+          16,
+          16,
+        ),
+      );
+      this.buildTrainerAvatar(
+        data.userSnapshot.gender,
+        data.userSnapshot.equippedCostumes,
+        trainerContainer,
+      );
+      this.trainerRow = this.buildTrainerRow(
+        data.userSnapshot.trainer,
+        data.userExp,
+        trainerContainer,
+      );
+    }
+
     // ── 보상 컨테이너: 보상 아이템 윈도우 ──────────────────────────
-    const rewardContainer = scene.add.container(CONST.reward.x, CONST.reward.y);
+    const rewardContainer = scene.add.container(LAYOUT.reward.x, LAYOUT.reward.y);
     this.add(rewardContainer);
     rewardContainer.add(
       addWindow(
@@ -257,7 +371,7 @@ export class RewardUi extends BaseUi {
         TEXTURE.WINDOW_3,
         0,
         0,
-        CONST.reward.width,
+        LAYOUT.reward.width,
         CONST.reward.height,
         2.4,
         16,
@@ -269,7 +383,7 @@ export class RewardUi extends BaseUi {
     this.buildRewardGrid(rewards, rewardContainer);
 
     // ── 파티 EXP 패널 (세로 리스트) ─────────────────────────────────
-    const partyContainer = scene.add.container(CONST.partyPanel.x, CONST.partyPanel.y);
+    const partyContainer = scene.add.container(LAYOUT.party.x, LAYOUT.party.y);
     this.add(partyContainer);
     this.partyContainer = partyContainer;
     partyContainer.add(
@@ -279,7 +393,7 @@ export class RewardUi extends BaseUi {
         0,
         0,
         CONST.partyPanel.width,
-        CONST.partyPanel.height,
+        LAYOUT.party.height,
         2.4,
         16,
         16,
@@ -492,28 +606,34 @@ export class RewardUi extends BaseUi {
 
   private buildRewardGrid(rewards: RewardItem[], target: Phaser.GameObjects.Container): void {
     const scene = this.scene as GameScene;
-    const count = Math.min(rewards.length, 4);
+    const count = Math.min(rewards.length, CONST.rwMaxItems);
     if (count === 0) return;
 
-    const totalWidth = count * CONST.rwSlotWidth;
-    const startX = -totalWidth / 2 + CONST.rwSlotWidth / 2;
+    const cols = Math.min(count, CONST.rwMaxCols);
+    const rows = Math.ceil(count / cols);
+    const k = rows > 1 ? CONST.rwMultiRowScale : 1;
+    const slotWidth = Math.min(CONST.rwSlotWidth, LAYOUT.reward.width / cols);
 
     for (let i = 0; i < count; i++) {
       const rw = rewards[i];
-      const slotX = startX + i * CONST.rwSlotWidth;
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      const inRow = Math.min(cols, count - row * cols);
+      const slotX = (col - (inRow - 1) / 2) * slotWidth;
+      const rowY = CONST.rwY + (row - (rows - 1) / 2) * CONST.rwRowGap;
 
       // itemId 가 그대로 텍스처 키. 없으면 기본 아이콘으로 대체.
       const iconKey = scene.textures.exists(rw.itemId) ? rw.itemId : TEXTURE.ICON_CANDY;
       target.add(
-        addImage(scene, iconKey, undefined, slotX, CONST.rwY + CONST.rwIconOffY).setScale(4),
+        addImage(scene, iconKey, undefined, slotX, rowY + CONST.rwIconOffY * k).setScale(4 * k),
       );
       target.add(
         addText(
           scene,
           slotX + 8,
-          CONST.rwY + CONST.rwQtyOffY,
+          rowY + CONST.rwQtyOffY * k,
           `x${rw.quantity}`,
-          50,
+          Math.round(50 * k),
           '100',
           'left',
           TEXTSTYLE.WHITE,
@@ -525,9 +645,9 @@ export class RewardUi extends BaseUi {
         addText(
           scene,
           slotX,
-          CONST.rwY + CONST.rwNameOffY,
+          rowY + CONST.rwNameOffY * k,
           itemName,
-          30,
+          Math.round(30 * k),
           '100',
           'center',
           TEXTSTYLE.WHITE,
@@ -562,8 +682,11 @@ export class RewardUi extends BaseUi {
     data.partySnapshot.forEach((snap, index) => {
       const entry = expById.get(snap.id);
       if (!entry) return;
-      const rowY = CONST.partyRowStartY + index * CONST.partyRowGap;
-      const row = this.buildPartyRow(snap, entry, rowY, target);
+      const col = index % CONST.partyGridCols;
+      const gridRow = Math.floor(index / CONST.partyGridCols);
+      const cellX = (col - (CONST.partyGridCols - 1) / 2) * 2 * CONST.partyColCenterX;
+      const rowY = CONST.partyRowStartY + gridRow * CONST.partyRowGap;
+      const row = this.buildPartyRow(snap, entry, cellX, rowY, target);
       if (row) this.partyRows.push(row);
     });
   }
@@ -571,6 +694,7 @@ export class RewardUi extends BaseUi {
   private buildPartyRow(
     snap: PartySnapshotEntry,
     entry: PartyExpReward,
+    cellX: number,
     rowY: number,
     target: Phaser.GameObjects.Container,
   ): PartyExpRow | null {
@@ -578,7 +702,13 @@ export class RewardUi extends BaseUi {
 
     // 포켓몬 아이콘 (icon atlas는 ${pokedex}_0 형태의 첫 프레임을 사용)
     const tex = getPokemonTexture('icon', snap.pokedexId, { isShiny: snap.isShiny }, scene);
-    const icon = addImage(scene, tex.key, tex.frame + '_0', CONST.partyIconX, rowY).setScale(
+    const icon = addImage(
+      scene,
+      tex.key,
+      tex.frame + '_0',
+      cellX + CONST.partyIconX,
+      rowY + CONST.partyIconY,
+    ).setScale(
       CONST.partyIconScale,
     );
     target.add(icon);
@@ -586,10 +716,10 @@ export class RewardUi extends BaseUi {
     // 레벨 라벨 (시작값 = 캡쳐 직전 레벨)
     const levelText = addText(
       scene,
-      CONST.partyLevelX,
+      cellX + CONST.partyLevelX,
       rowY + CONST.partyLevelY,
       `Lv.${snap.level}`,
-      44,
+      40,
       '100',
       'left',
       TEXTSTYLE.WHITE,
@@ -600,12 +730,12 @@ export class RewardUi extends BaseUi {
     // +N EXP 텍스트
     const gainedText = addText(
       scene,
-      CONST.partyGainedX,
+      cellX + CONST.partyGainedX,
       rowY + CONST.partyGainedY,
       entry.gained > 0 ? `+${entry.gained}` : '',
       36,
       '100',
-      'right',
+      'center',
       TEXTSTYLE.YELLOW,
       TEXTSHADOW.GRAY,
     );
@@ -616,7 +746,7 @@ export class RewardUi extends BaseUi {
 
     const expBar = new ExpBarContainer(
       scene,
-      CONST.partyBarX + CONST.partyBarWidth / 2,
+      cellX + CONST.partyBarX + CONST.partyBarWidth / 2,
       rowY + CONST.partyBarY,
       { width: CONST.partyBarWidth, height: CONST.partyBarHeight },
     );
@@ -637,29 +767,147 @@ export class RewardUi extends BaseUi {
     };
   }
 
-  private async animateExpGain(data: RewardDisplayData): Promise<void> {
-    if (this.partyRows.length === 0) {
-      this.animating = false;
-      return;
-    }
+  private buildTrainerAvatar(
+    gender: 'male' | 'female',
+    equipped: { costumeId: string }[],
+    target: Phaser.GameObjects.Container,
+  ): void {
+    const scene = this.scene as GameScene;
+    const parts = equipped.length ? equippedCostumesToParts(equipped) : null;
+    const defaults = getDefaultOverworldKeys(scene, gender);
+    const skinKey = parts?.skin ? getSkinTextureKey(parts.skin) : defaults.skin;
+    const hairKey = parts?.hair ? getHairTextureKey(gender, parts.hair) : defaults.hair;
+    const outfitKey = parts?.outfit ? getOutfitTextureKey(gender, parts.outfit) : defaults.outfit;
 
-    const hasAnyGain = this.partyRows.some((r) => r.gained > 0);
-    if (!hasAnyGain) {
+    const bg = scene.add.graphics();
+    bg.fillStyle(0x000000, 0.5);
+    bg.fillCircle(0, 0, CONST.trainerAvatarRadius);
+    bg.lineStyle(4, 0x5aa7ff, 1);
+    bg.strokeCircle(0, 0, CONST.trainerAvatarRadius);
+
+    const frameName = `${ANIMATION.PLAYER_OVERWORLD_SKIN}-0`;
+    const makeSprite = (key: string): Phaser.GameObjects.Sprite => {
+      const sprite = scene.add.sprite(0, -5, key);
+      sprite.setOrigin(0.5, 0.5);
+      sprite.setScale(CONST.trainerAvatarSpriteScale);
+      if (scene.textures.exists(key) && scene.textures.get(key).has(frameName)) {
+        sprite.setFrame(frameName);
+      }
+      return sprite;
+    };
+
+    const avatar = scene.add.container(CONST.trainerAvatarX, CONST.trainerAvatarY);
+    avatar.add([bg, makeSprite(skinKey), makeSprite(outfitKey), makeSprite(hairKey)]);
+    target.add(avatar);
+  }
+
+  private buildTrainerRow(
+    before: TrainerProgress,
+    reward: UserExpReward,
+    target: Phaser.GameObjects.Container,
+  ): TrainerExpRow {
+    const scene = this.scene as GameScene;
+
+    const levelText = addText(
+      scene,
+      CONST.trainerLevelX,
+      CONST.trainerLevelY,
+      `Lv.${before.level}`,
+      50,
+      '100',
+      'left',
+      TEXTSTYLE.WHITE,
+      TEXTSHADOW.GRAY,
+    );
+    target.add(levelText);
+
+    const rankText = addText(
+      scene,
+      CONST.trainerRankX,
+      CONST.trainerRankY,
+      '',
+      CONST.trainerRankFontSize,
+      '100',
+      'center',
+      TEXTSTYLE.WHITE,
+      TEXTSHADOW.GRAY,
+    );
+    rankText.setOrigin(0.5, 0.5);
+    this.setFittedRankText(rankText, trainerRankLabel(before.level));
+    target.add(rankText);
+
+    const gainedText = addText(
+      scene,
+      CONST.trainerGainedX,
+      CONST.trainerGainedY,
+      reward.gained > 0 ? `+${reward.gained}` : '',
+      36,
+      '100',
+      'center',
+      TEXTSTYLE.YELLOW,
+      TEXTSHADOW.GRAY,
+    );
+    target.add(gainedText);
+
+    const expBar = new ExpBarContainer(
+      scene,
+      CONST.trainerBarX + CONST.trainerBarWidth / 2,
+      CONST.trainerBarY,
+      { width: CONST.trainerBarWidth, height: CONST.trainerBarHeight },
+    );
+    const beforeAtMax = before.expMax <= 0;
+    expBar.setRatio(beforeAtMax ? 1 : before.exp / before.expMax, beforeAtMax);
+    target.add(expBar);
+
+    return {
+      beforeLevel: before.level,
+      afterLevel: reward.level,
+      afterExp: reward.exp,
+      afterExpMax: reward.expMax,
+      gained: reward.gained,
+      levelText,
+      rankText,
+      gainedText,
+      expBar,
+    };
+  }
+
+  private async animateExpGain(): Promise<void> {
+    const trainer = this.trainerRow;
+    const hasPartyGain = this.partyRows.some((r) => r.gained > 0);
+    const hasTrainerGain = trainer !== null && trainer.gained > 0;
+
+    if (!hasPartyGain && !hasTrainerGain) {
       for (const row of this.partyRows) this.snapRowToFinal(row);
+      if (trainer) this.snapTrainerToFinal(trainer);
       this.animating = false;
       return;
     }
 
     const audio = (this.scene as GameScene).getAudio();
-    const expGainLoop = audio.playEffectLoop(SFX.EXP_GAIN);
 
-    try {
-      await Promise.all(this.partyRows.map((row) => this.animateRow(row)));
-    } finally {
-      audio.stopEffectLoop(expGainLoop);
+    if (hasPartyGain) {
+      const expGainLoop = audio.playEffectLoop(SFX.EXP_GAIN);
+      try {
+        await Promise.all(this.partyRows.map((row) => this.animateRow(row)));
+      } finally {
+        audio.stopEffectLoop(expGainLoop);
+      }
+    }
+    for (const row of this.partyRows) this.snapRowToFinal(row);
+
+    if (trainer) {
+      if (hasTrainerGain && !this.skipRequested) {
+        const expGainLoop = audio.playEffectLoop(SFX.EXP_GAIN);
+        try {
+          await this.animateTrainer(trainer);
+        } finally {
+          audio.stopEffectLoop(expGainLoop);
+        }
+      }
+      this.snapTrainerToFinal(trainer);
     }
 
-    for (const row of this.partyRows) this.snapRowToFinal(row);
     this.animating = false;
     this.skipRequested = false;
   }
@@ -679,7 +927,26 @@ export class RewardUi extends BaseUi {
       totalDuration: scaled(1500),
       shouldSkip: () => this.skipRequested,
       onLevelUp: async (newLevel) => {
-        await this.flashLevelUp(row, newLevel);
+        await this.flashLevelUp(row.levelText, newLevel);
+      },
+    });
+  }
+
+  private async animateTrainer(row: TrainerExpRow): Promise<void> {
+    const afterAtMax = row.afterExpMax <= 0;
+    await row.expBar.animate({
+      beforeLevel: row.beforeLevel,
+      beforeExp: 0,
+      afterLevel: row.afterLevel,
+      afterExp: row.afterExp,
+      afterRatio: afterAtMax ? 1 : row.afterExp / row.afterExpMax,
+      totalDuration: scaled(1500),
+      shouldSkip: () => this.skipRequested,
+      onLevelUp: async (newLevel) => {
+        await this.flashLevelUp(row.levelText, newLevel);
+        if (isRankChanged(newLevel - 1, newLevel)) {
+          await this.playRankChange(row, newLevel);
+        }
       },
     });
   }
@@ -689,17 +956,79 @@ export class RewardUi extends BaseUi {
     row.expBar.setProgress(row.afterLevel, row.afterExp, row.group);
   }
 
-  private async flashLevelUp(row: PartyExpRow, newLevel: number): Promise<void> {
+  private setFittedRankText(text: Phaser.GameObjects.Text, label: string): void {
+    let size = CONST.trainerRankFontSize;
+    text.setFontSize(size);
+    text.setText(label);
+    while (text.width > CONST.trainerRankMaxWidth && size > CONST.trainerRankMinFontSize) {
+      size -= 2;
+      text.setFontSize(size);
+    }
+  }
+
+  private snapTrainerToFinal(row: TrainerExpRow): void {
+    this.scene.tweens.killTweensOf([row.levelText, row.rankText]);
+    row.levelText.setScale(1);
+    row.rankText.setScale(1).setAlpha(1).setY(CONST.trainerRankY).setColor(TEXTCOLOR.WHITE);
+    row.levelText.setText(`Lv.${row.afterLevel}`);
+    this.setFittedRankText(row.rankText, trainerRankLabel(row.afterLevel));
+    const atMax = row.afterExpMax <= 0;
+    row.expBar.setRatio(atMax ? 1 : row.afterExp / row.afterExpMax, atMax);
+  }
+
+  private async flashLevelUp(levelText: Phaser.GameObjects.Text, newLevel: number): Promise<void> {
     const scene = this.scene as GameScene;
     scene.getAudio().playEffect(SFX.EXP_FULL);
-    row.levelText.setText(`Lv.${newLevel}`);
+    levelText.setText(`Lv.${newLevel}`);
     await new Promise<void>((resolve) => {
       this.scene.tweens.add({
-        targets: row.levelText,
+        targets: levelText,
         scale: { from: 1.35, to: 1.0 },
         duration: scaled(240),
         ease: 'Back.easeOut',
         onComplete: () => resolve(),
+      });
+    });
+  }
+
+  private async playRankChange(row: TrainerExpRow, newLevel: number): Promise<void> {
+    const text = row.rankText;
+    await new Promise<void>((resolve) => {
+      this.scene.tweens.add({
+        targets: text,
+        y: CONST.trainerRankY - 20,
+        alpha: 0,
+        duration: scaled(200),
+        ease: 'Cubic.easeIn',
+        onComplete: () => resolve(),
+      });
+    });
+
+    (this.scene as GameScene).getAudio().playEffect(SFX.LEVEL_UP);
+    this.setFittedRankText(text, trainerRankLabel(newLevel));
+    text.setY(CONST.trainerRankY);
+    text.setAlpha(1);
+    text.setColor(TEXTCOLOR.YELLOW);
+
+    const from = Phaser.Display.Color.HexStringToColor(TEXTCOLOR.YELLOW);
+    const to = Phaser.Display.Color.HexStringToColor(TEXTCOLOR.WHITE);
+    await new Promise<void>((resolve) => {
+      this.scene.tweens.addCounter({
+        from: 0,
+        to: 100,
+        duration: scaled(360),
+        ease: 'Back.easeOut',
+        onUpdate: (tween) => {
+          const t = Phaser.Math.Clamp(tween.getValue() ?? 0, 0, 100);
+          text.setScale(1.6 - 0.6 * (t / 100));
+          const c = Phaser.Display.Color.Interpolate.ColorWithColor(from, to, 100, t);
+          text.setColor(Phaser.Display.Color.RGBToString(c.r, c.g, c.b, 255, '#'));
+        },
+        onComplete: () => {
+          text.setScale(1);
+          text.setColor(TEXTCOLOR.WHITE);
+          resolve();
+        },
       });
     });
   }

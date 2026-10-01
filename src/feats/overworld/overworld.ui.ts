@@ -2172,6 +2172,7 @@ export class OverworldUi extends BaseUi {
       this.hud.refreshInfo(mapKey, pos.x, pos.y, profile?.money ?? 0);
       this.hud.updateTime();
     }
+    this.hud?.refreshProfile();
     if (this.mapView) {
       for (const npc of this.mapView.getNpcs()) npc.refreshNameText();
     }

@@ -1,4 +1,5 @@
 import type { SafariWildInfo } from '@poposafari/scenes/game.scene';
+import type { UserExpReward } from '@poposafari/types';
 
 export type BattleModifiers = { bait: boolean; rock: boolean };
 export type BattleAction = { type: 'ball' } | { type: 'feed' } | { type: 'mud' } | { type: 'run' };
@@ -38,6 +39,7 @@ export type CatchResult =
       pokemon: CaughtPokemon;
       rewards: RewardItem[];
       partyExp: PartyExpReward[];
+      userExp: UserExpReward | null;
     }
   | { kind: 'fail' }
   | { kind: 'flee' };
@@ -73,6 +75,7 @@ export type SafariCatchRes =
       pokemon: CaughtPokemon;
       rewards: RewardItem[];
       partyExp?: PartyExpReward[];
+      userExp?: UserExpReward;
     }
   | { result: 'fail' }
   | { result: 'flee' };
@@ -85,6 +88,7 @@ export function toCatchResult(res: SafariCatchRes): CatchResult {
         pokemon: res.pokemon,
         rewards: res.rewards ?? [],
         partyExp: res.partyExp ?? [],
+        userExp: res.userExp ?? null,
       };
     case 'fail':
       return { kind: 'fail' };

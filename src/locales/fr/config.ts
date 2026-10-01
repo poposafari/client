@@ -18,6 +18,7 @@ import { pokemonHiddenMove } from './pokemon-hidden-move';
 import { pokemonType } from './pokemon-type';
 import { safari } from './safari';
 import { splash } from './splash';
+import { trainer } from './trainer';
 
 export const frConfig = {
   ability: ability,
@@ -40,4 +41,5 @@ export const frConfig = {
   pokemon: pokemon,
   safari: safari,
   splash: splash,
+  trainer: trainer,
 };
