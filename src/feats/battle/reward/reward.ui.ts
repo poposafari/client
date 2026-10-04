@@ -82,63 +82,85 @@ const CONST = {
     height: 240,
   },
   // 보상 내부 (컨테이너 로컬 좌표)
-  rwY: 0,
-  rwIconOffY: -20,
-  rwQtyOffY: 0,
-  rwNameOffY: +35,
+  rwTitleY: -62,
+  rwY: +36,
+  rwIconOffY: -15,
+  rwIconScale: 3,
+  rwQtyOffY: +5,
+  rwQtyFontSize: 40,
+  rwNameOffY: +40,
+  rwNameFontSize: 30,
+  rwNameMinFontSize: 18,
+  rwNameGapX: 10,
+  rwPaddingX: 20,
   rwSlotWidth: 200,
   rwMaxItems: 4,
-  rwMaxCols: 2,
+  rwMaxCols: 4,
   rwRowGap: 100,
   rwMultiRowScale: 0.75,
 
   // ── 파티 EXP 패널 (오른쪽 세로 리스트) ──────────────────────────
   partyPanel: {
-    width: 520,
+    width: 760,
   },
-  partyTitleY: -350,
+  partyTitleY: -363,
   partyGridCols: 2,
-  partyColCenterX: 125,
-  partyRowStartY: -200,
-  partyRowGap: 220,
-  partyIconX: -75,
+  partyColCenterX: 180,
+  partyRowStartY: -233,
+  partyRowGap: 160,
+  partyBoxY: -12,
+  partyBoxWidth: 350,
+  partyBoxHeight: 150,
+  partyBoxScale: 2.4,
+  partyBoxSlice: 8,
+  partyIconX: -125,
   partyIconY: -40,
-  partyIconScale: 2,
-  partyLevelX: -30,
-  partyLevelY: -40,
-  partyBarX: -110,
-  partyBarY: +15,
-  partyBarWidth: 220,
+  partyIconScale: 1.5,
+  partyNameX: -82,
+  partyNameY: -40,
+  partyNameFontSize: 36,
+  partyNameMinFontSize: 20,
+  partyNameMaxWidth: 216,
+  partyGenderX: +160,
+  partyGenderY: -40,
+  partyBarX: -82,
+  partyBarY: -5,
+  partyBarWidth: 242,
   partyBarHeight: 22,
-  partyGainedX: 0,
-  partyGainedY: +58,
+  partyLevelX: -160,
+  partyLevelY: +30,
+  partyLvIconScale: 2,
+  partyLvIconGap: 4,
+  partyGainedX: +160,
+  partyGainedY: +30,
 
-  // ── 트레이너 EXP 패널 (보상 패널 오른쪽, 같은 줄) ────────────────
-  trainer: {
-    gapX: 5,
-    width: 450,
-  },
-  trainerAvatarX: 0,
-  trainerAvatarY: -50,
-  trainerAvatarRadius: 55,
-  trainerAvatarSpriteScale: 4.8,
-  trainerLevelX: -160,
-  trainerLevelY: +18,
-  trainerRankX: 0,
-  trainerRankY: +92,
-  trainerRankFontSize: 40,
-  trainerRankMinFontSize: 16,
-  trainerRankMaxWidth: 420,
-  trainerGainedX: +130,
-  trainerGainedY: +18,
-  trainerBarX: -160,
-  trainerBarY: +52,
+  // ── 트레이너 EXP (파티 EXP 패널 하단, 가로 중앙) ─────────────────
+  playerTitleY: +200,
+  trainerRowY: +338,
+  trainerAvatarX: -170,
+  trainerAvatarY: -45,
+  trainerAvatarRadius: 50,
+  trainerAvatarSpriteScale: 4.4,
+  trainerLevelX: -220,
+  trainerLevelY: +30,
+  trainerLvIconScale: 2.4,
+  trainerLvIconGap: 4,
+  trainerTextFontSize: 38,
+  trainerRankX: -100,
+  trainerRankY: -55,
+  trainerRankFontSize: 42,
+  trainerRankMinFontSize: 20,
+  trainerRankMaxWidth: 320,
+  trainerGainedX: +220,
+  trainerGainedY: +30,
+  trainerBarX: -100,
+  trainerBarY: -10,
   trainerBarWidth: 320,
   trainerBarHeight: 22,
 
   // ── 전체 블록 위치 (이 두 값만 바꾸면 모든 패널이 함께 이동) ─────
   block: {
-    x: +60,
+    x: 0,
     top: -440,
     colGapX: 0,
   },
@@ -150,7 +172,6 @@ const CONST = {
 const BLOCK_WIDTH = CONST.main.width + CONST.block.colGapX + CONST.partyPanel.width;
 const BLOCK_LEFT = CONST.block.x - BLOCK_WIDTH / 2;
 const LEFT_STACK_HEIGHT = CONST.main.height + CONST.reward.gapY + CONST.reward.height;
-const REWARD_WIDTH = CONST.main.width - CONST.trainer.width - CONST.trainer.gapX;
 const BOTTOM_ROW_Y =
   CONST.block.top + CONST.main.height + CONST.reward.gapY + CONST.reward.height / 2;
 
@@ -160,13 +181,9 @@ const LAYOUT = {
     y: CONST.block.top + CONST.main.height / 2,
   },
   reward: {
-    x: BLOCK_LEFT + REWARD_WIDTH / 2,
+    x: BLOCK_LEFT + CONST.main.width / 2,
     y: BOTTOM_ROW_Y,
-    width: REWARD_WIDTH,
-  },
-  trainer: {
-    x: BLOCK_LEFT + REWARD_WIDTH + CONST.trainer.gapX + CONST.trainer.width / 2,
-    y: BOTTOM_ROW_Y,
+    width: CONST.main.width,
   },
   party: {
     x: BLOCK_LEFT + CONST.main.width + CONST.block.colGapX + CONST.partyPanel.width / 2,
@@ -184,6 +201,17 @@ const RANK_COLOR: Record<PokemonRank, string> = {
   epic: TEXTCOLOR.EPIC,
   unique: TEXTCOLOR.UNIQUE,
   legendary: TEXTCOLOR.LEGENDARY,
+};
+
+const RANK_WINDOW: Record<PokemonRank, TEXTURE> = {
+  common: TEXTURE.WINDOW_COMMON,
+  uncommon: TEXTURE.WINDOW_UNCOMMON,
+  rare: TEXTURE.WINDOW_RARE,
+  'super-rare': TEXTURE.WINDOW_SUPER_RARE,
+  'ultra-rare': TEXTURE.WINDOW_ULTRA_RARE,
+  epic: TEXTURE.WINDOW_EPIC,
+  unique: TEXTURE.WINDOW_UNIQUE,
+  legendary: TEXTURE.WINDOW_LEGENDARY,
 };
 
 const RANK_LOCALE: Record<PokemonRank, string> = {
@@ -331,37 +359,6 @@ export class RewardUi extends BaseUi {
 
     this.buildPokemonInfoColumn(pokemon, pokemonData, mainContainer);
 
-    // ── 트레이너 EXP 패널 ───────────────────────────────────────────
-    if (data.userExp && data.userSnapshot.trainer) {
-      const trainerContainer = scene.add.container(LAYOUT.trainer.x, LAYOUT.trainer.y);
-      this.add(trainerContainer);
-      trainerContainer.add(
-        addWindow(
-          scene,
-          TEXTURE.WINDOW_3,
-          0,
-          0,
-          CONST.trainer.width,
-          CONST.reward.height,
-          2.4,
-          16,
-          16,
-          16,
-          16,
-        ),
-      );
-      this.buildTrainerAvatar(
-        data.userSnapshot.gender,
-        data.userSnapshot.equippedCostumes,
-        trainerContainer,
-      );
-      this.trainerRow = this.buildTrainerRow(
-        data.userSnapshot.trainer,
-        data.userExp,
-        trainerContainer,
-      );
-    }
-
     // ── 보상 컨테이너: 보상 아이템 윈도우 ──────────────────────────
     const rewardContainer = scene.add.container(LAYOUT.reward.x, LAYOUT.reward.y);
     this.add(rewardContainer);
@@ -380,6 +377,7 @@ export class RewardUi extends BaseUi {
         16,
       ),
     );
+    this.addSectionTitle(rewardContainer, CONST.rwTitleY, i18next.t('battle:rewardItems'));
     this.buildRewardGrid(rewards, rewardContainer);
 
     // ── 파티 EXP 패널 (세로 리스트) ─────────────────────────────────
@@ -402,6 +400,23 @@ export class RewardUi extends BaseUi {
       ),
     );
     this.buildPartySection(data, partyContainer);
+
+    // ── 트레이너 EXP 패널 ───────────────────────────────────────────
+    if (data.userExp && data.userSnapshot.trainer) {
+      this.addSectionTitle(partyContainer, CONST.playerTitleY, i18next.t('battle:rewardPlayerExp'));
+      const trainerContainer = scene.add.container(0, CONST.trainerRowY);
+      partyContainer.add(trainerContainer);
+      this.buildTrainerAvatar(
+        data.userSnapshot.gender,
+        data.userSnapshot.equippedCostumes,
+        trainerContainer,
+      );
+      this.trainerRow = this.buildTrainerRow(
+        data.userSnapshot.trainer,
+        data.userExp,
+        trainerContainer,
+      );
+    }
 
     // ── Z/Enter 힌트 (루트) ────────────────────────────────────────
     const hintText = addText(
@@ -612,7 +627,10 @@ export class RewardUi extends BaseUi {
     const cols = Math.min(count, CONST.rwMaxCols);
     const rows = Math.ceil(count / cols);
     const k = rows > 1 ? CONST.rwMultiRowScale : 1;
-    const slotWidth = Math.min(CONST.rwSlotWidth, LAYOUT.reward.width / cols);
+    const slotWidth = Math.min(
+      CONST.rwSlotWidth,
+      (LAYOUT.reward.width - CONST.rwPaddingX * 2) / cols,
+    );
 
     for (let i = 0; i < count; i++) {
       const rw = rewards[i];
@@ -625,7 +643,9 @@ export class RewardUi extends BaseUi {
       // itemId 가 그대로 텍스처 키. 없으면 기본 아이콘으로 대체.
       const iconKey = scene.textures.exists(rw.itemId) ? rw.itemId : TEXTURE.ICON_CANDY;
       target.add(
-        addImage(scene, iconKey, undefined, slotX, rowY + CONST.rwIconOffY * k).setScale(4 * k),
+        addImage(scene, iconKey, undefined, slotX, rowY + CONST.rwIconOffY * k).setScale(
+          CONST.rwIconScale * k,
+        ),
       );
       target.add(
         addText(
@@ -633,7 +653,7 @@ export class RewardUi extends BaseUi {
           slotX + 8,
           rowY + CONST.rwQtyOffY * k,
           `x${rw.quantity}`,
-          Math.round(50 * k),
+          Math.round(CONST.rwQtyFontSize * k),
           '100',
           'left',
           TEXTSTYLE.WHITE,
@@ -641,19 +661,26 @@ export class RewardUi extends BaseUi {
         ),
       );
       const itemName = i18next.t(`item:${rw.itemId}.name`, { defaultValue: rw.itemId });
-      target.add(
-        addText(
-          scene,
-          slotX,
-          rowY + CONST.rwNameOffY * k,
-          itemName,
-          Math.round(30 * k),
-          '100',
-          'center',
-          TEXTSTYLE.WHITE,
-          TEXTSHADOW.GRAY,
-        ),
+      const nameFontSize = Math.round(CONST.rwNameFontSize * k);
+      const nameText = addText(
+        scene,
+        slotX,
+        rowY + CONST.rwNameOffY * k,
+        '',
+        nameFontSize,
+        '100',
+        'center',
+        TEXTSTYLE.WHITE,
+        TEXTSHADOW.GRAY,
       );
+      this.setFittedText(
+        nameText,
+        itemName,
+        nameFontSize,
+        CONST.rwNameMinFontSize,
+        slotWidth - CONST.rwNameGapX,
+      );
+      target.add(nameText);
     }
   }
 
@@ -662,19 +689,7 @@ export class RewardUi extends BaseUi {
     this.partyRows = [];
 
     // 패널 타이틀
-    target.add(
-      addText(
-        scene,
-        0,
-        CONST.partyTitleY,
-        i18next.t('battle:rewardPartyExp', { defaultValue: 'PARTY EXP' }),
-        56,
-        '120',
-        'center',
-        TEXTSTYLE.YELLOW,
-        TEXTSHADOW.DARK_YELLOW,
-      ),
-    );
+    this.addSectionTitle(target, CONST.partyTitleY, i18next.t('battle:rewardPartyExp'));
 
     const expById = new Map((data.partyExp ?? []).map((e) => [e.id, e]));
     if (expById.size === 0) return;
@@ -691,6 +706,22 @@ export class RewardUi extends BaseUi {
     });
   }
 
+  private addSectionTitle(target: Phaser.GameObjects.Container, y: number, label: string): void {
+    target.add(
+      addText(
+        this.scene,
+        0,
+        y,
+        label,
+        56,
+        '120',
+        'center',
+        TEXTSTYLE.YELLOW,
+        TEXTSHADOW.DARK_YELLOW,
+      ),
+    );
+  }
+
   private buildPartyRow(
     snap: PartySnapshotEntry,
     entry: PartyExpReward,
@@ -699,6 +730,26 @@ export class RewardUi extends BaseUi {
     target: Phaser.GameObjects.Container,
   ): PartyExpRow | null {
     const scene = this.scene as GameScene;
+    const pokemonData = scene.getMasterData().getPokemonData(snap.pokedexId);
+    const rank: PokemonRank = snap.tier
+      ? (snap.tier as PokemonRank)
+      : (pokemonData?.rank ?? 'common');
+
+    target.add(
+      addWindow(
+        scene,
+        RANK_WINDOW[rank],
+        cellX,
+        rowY + CONST.partyBoxY,
+        CONST.partyBoxWidth,
+        CONST.partyBoxHeight,
+        CONST.partyBoxScale,
+        CONST.partyBoxSlice,
+        CONST.partyBoxSlice,
+        CONST.partyBoxSlice,
+        CONST.partyBoxSlice,
+      ),
+    );
 
     // 포켓몬 아이콘 (icon atlas는 ${pokedex}_0 형태의 첫 프레임을 사용)
     const tex = getPokemonTexture('icon', snap.pokedexId, { isShiny: snap.isShiny }, scene);
@@ -713,13 +764,58 @@ export class RewardUi extends BaseUi {
     );
     target.add(icon);
 
-    // 레벨 라벨 (시작값 = 캡쳐 직전 레벨)
-    const levelText = addText(
+    const nameText = addText(
       scene,
+      cellX + CONST.partyNameX,
+      rowY + CONST.partyNameY,
+      '',
+      CONST.partyNameFontSize,
+      '100',
+      'left',
+      TEXTSTYLE.WHITE,
+      TEXTSHADOW.GRAY,
+    );
+    this.setFittedText(
+      nameText,
+      snap.nickname ?? getPokemonI18Name(snap.pokedexId),
+      CONST.partyNameFontSize,
+      CONST.partyNameMinFontSize,
+      CONST.partyNameMaxWidth,
+    );
+    nameText.setColor(RANK_COLOR[rank]);
+    target.add(nameText);
+
+    const genderText = addText(
+      scene,
+      cellX + CONST.partyGenderX,
+      rowY + CONST.partyGenderY,
+      SYMBOL_MALE,
+      CONST.partyNameFontSize,
+      '100',
+      'left',
+      TEXTSTYLE.WHITE,
+      TEXTSHADOW.GRAY,
+    ).setOrigin(1, 0.5);
+    updatePokemonGenderIcon(snap.gender, genderText);
+    target.add(genderText);
+
+    // 레벨 라벨 (시작값 = 캡쳐 직전 레벨)
+    const lvIcon = addImage(
+      scene,
+      TEXTURE.ICON_LV,
+      undefined,
       cellX + CONST.partyLevelX,
       rowY + CONST.partyLevelY,
-      `Lv.${snap.level}`,
-      40,
+    )
+      .setOrigin(0, 0.5)
+      .setScale(CONST.partyLvIconScale);
+    target.add(lvIcon);
+    const levelText = addText(
+      scene,
+      cellX + CONST.partyLevelX + lvIcon.displayWidth + CONST.partyLvIconGap,
+      rowY + CONST.partyLevelY,
+      `${snap.level}`,
+      32,
       '100',
       'left',
       TEXTSTYLE.WHITE,
@@ -733,15 +829,14 @@ export class RewardUi extends BaseUi {
       cellX + CONST.partyGainedX,
       rowY + CONST.partyGainedY,
       entry.gained > 0 ? `+${entry.gained}` : '',
-      36,
+      32,
       '100',
       'center',
       TEXTSTYLE.YELLOW,
       TEXTSHADOW.GRAY,
-    );
+    ).setOrigin(1, 0.5);
     target.add(gainedText);
 
-    const pokemonData = scene.getMasterData().getPokemonData(snap.pokedexId);
     const group: GrowthGroup = pokemonData?.growthGroup ?? 'medium_fast';
 
     const expBar = new ExpBarContainer(
@@ -808,12 +903,22 @@ export class RewardUi extends BaseUi {
   ): TrainerExpRow {
     const scene = this.scene as GameScene;
 
-    const levelText = addText(
+    const lvIcon = addImage(
       scene,
+      TEXTURE.ICON_LV,
+      undefined,
       CONST.trainerLevelX,
       CONST.trainerLevelY,
-      `Lv.${before.level}`,
-      50,
+    )
+      .setOrigin(0, 0.5)
+      .setScale(CONST.trainerLvIconScale);
+    target.add(lvIcon);
+    const levelText = addText(
+      scene,
+      CONST.trainerLevelX + lvIcon.displayWidth + CONST.trainerLvIconGap,
+      CONST.trainerLevelY,
+      `${before.level}`,
+      CONST.trainerTextFontSize,
       '100',
       'left',
       TEXTSTYLE.WHITE,
@@ -828,11 +933,10 @@ export class RewardUi extends BaseUi {
       '',
       CONST.trainerRankFontSize,
       '100',
-      'center',
+      'left',
       TEXTSTYLE.WHITE,
       TEXTSHADOW.GRAY,
     );
-    rankText.setOrigin(0.5, 0.5);
     this.setFittedRankText(rankText, trainerRankLabel(before.level));
     target.add(rankText);
 
@@ -841,12 +945,12 @@ export class RewardUi extends BaseUi {
       CONST.trainerGainedX,
       CONST.trainerGainedY,
       reward.gained > 0 ? `+${reward.gained}` : '',
-      36,
+      CONST.trainerTextFontSize,
       '100',
       'center',
       TEXTSTYLE.YELLOW,
       TEXTSHADOW.GRAY,
-    );
+    ).setOrigin(1, 0.5);
     target.add(gainedText);
 
     const expBar = new ExpBarContainer(
@@ -952,17 +1056,38 @@ export class RewardUi extends BaseUi {
   }
 
   private snapRowToFinal(row: PartyExpRow): void {
-    row.levelText.setText(`Lv.${row.afterLevel}`);
+    row.levelText.setText(`${row.afterLevel}`);
     row.expBar.setProgress(row.afterLevel, row.afterExp, row.group);
   }
 
   private setFittedRankText(text: Phaser.GameObjects.Text, label: string): void {
-    let size = CONST.trainerRankFontSize;
+    this.setFittedText(
+      text,
+      label,
+      CONST.trainerRankFontSize,
+      CONST.trainerRankMinFontSize,
+      CONST.trainerRankMaxWidth,
+    );
+  }
+
+  private setFittedText(
+    text: Phaser.GameObjects.Text,
+    label: string,
+    fontSize: number,
+    minFontSize: number,
+    maxWidth: number,
+  ): void {
+    let size = fontSize;
     text.setFontSize(size);
     text.setText(label);
-    while (text.width > CONST.trainerRankMaxWidth && size > CONST.trainerRankMinFontSize) {
+    while (text.width > maxWidth && size > minFontSize) {
       size -= 2;
       text.setFontSize(size);
+    }
+    let chars = Array.from(label);
+    while (text.width > maxWidth && chars.length > 1) {
+      chars = chars.slice(0, -1);
+      text.setText(`${chars.join('')}…`);
     }
   }
 
@@ -970,7 +1095,7 @@ export class RewardUi extends BaseUi {
     this.scene.tweens.killTweensOf([row.levelText, row.rankText]);
     row.levelText.setScale(1);
     row.rankText.setScale(1).setAlpha(1).setY(CONST.trainerRankY).setColor(TEXTCOLOR.WHITE);
-    row.levelText.setText(`Lv.${row.afterLevel}`);
+    row.levelText.setText(`${row.afterLevel}`);
     this.setFittedRankText(row.rankText, trainerRankLabel(row.afterLevel));
     const atMax = row.afterExpMax <= 0;
     row.expBar.setRatio(atMax ? 1 : row.afterExp / row.afterExpMax, atMax);
@@ -979,7 +1104,7 @@ export class RewardUi extends BaseUi {
   private async flashLevelUp(levelText: Phaser.GameObjects.Text, newLevel: number): Promise<void> {
     const scene = this.scene as GameScene;
     scene.getAudio().playEffect(SFX.EXP_FULL);
-    levelText.setText(`Lv.${newLevel}`);
+    levelText.setText(`${newLevel}`);
     await new Promise<void>((resolve) => {
       this.scene.tweens.add({
         targets: levelText,

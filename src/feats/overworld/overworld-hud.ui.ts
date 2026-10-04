@@ -48,6 +48,8 @@ const PROFILE_LEVEL_X = -5;
 const PROFILE_LEVEL_Y = +88;
 const PROFILE_RANK_Y = +88;
 const PROFILE_LEVEL_FONT_SIZE = 50;
+const PROFILE_LV_ICON_SCALE = 3;
+const PROFILE_LV_ICON_GAP = 4;
 const PROFILE_RANK_FONT_SIZE = 38;
 
 const TIME_ICON_MAP: Record<string, TEXTURE> = {
@@ -160,6 +162,7 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
   private profileOutfit!: GSprite;
   private profileHair!: GSprite;
   private profileNameText!: GText;
+  private profileLevelIcon!: GImage;
   private profileLevelText!: GText;
   private profileRankText!: GText;
   private profileExpBar!: ExpBarContainer;
@@ -633,6 +636,16 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
       TEXTSTROKE.GRAY,
     );
 
+    this.profileLevelIcon = addImage(
+      this.scene,
+      TEXTURE.ICON_LV,
+      undefined,
+      PROFILE_LEVEL_X,
+      PROFILE_LEVEL_Y,
+    )
+      .setOrigin(0, 0.5)
+      .setScale(PROFILE_LV_ICON_SCALE);
+
     this.profileLevelText = addText(
       this.scene,
       PROFILE_LEVEL_X,
@@ -640,7 +653,7 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
       '',
       PROFILE_LEVEL_FONT_SIZE,
       '100',
-      'center',
+      'left',
       TEXTSTYLE.WHITE,
       TEXTSHADOW.NONE,
       TEXTSTROKE.GRAY,
@@ -674,6 +687,7 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
       this.profileAvatarContainer,
       this.profileNameText,
       this.profileExpBar,
+      this.profileLevelIcon,
       this.profileLevelText,
       this.profileRankText,
     ]);
@@ -683,10 +697,20 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
   private refreshTrainer(): void {
     const trainer = this.scene.getUser()?.getProfile()?.trainer;
     if (!trainer) return;
-    this.profileLevelText?.setText(`Lv.${trainer.level}`);
+    this.profileLevelText?.setText(`${trainer.level}`);
+    this.layoutProfileLevel();
     this.profileRankText?.setText(trainerRankLabel(trainer.level));
     const atMax = trainer.expMax <= 0;
     this.profileExpBar?.setRatio(atMax ? 1 : trainer.exp / trainer.expMax, atMax);
+  }
+
+  private layoutProfileLevel(): void {
+    if (!this.profileLevelIcon || !this.profileLevelText) return;
+    const iconWidth = this.profileLevelIcon.displayWidth;
+    const totalWidth = iconWidth + PROFILE_LV_ICON_GAP + this.profileLevelText.width;
+    const left = PROFILE_LEVEL_X - totalWidth / 2;
+    this.profileLevelIcon.setX(left);
+    this.profileLevelText.setX(left + iconWidth + PROFILE_LV_ICON_GAP);
   }
 
   refreshProfile(): void {

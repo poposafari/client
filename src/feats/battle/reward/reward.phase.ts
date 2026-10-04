@@ -12,6 +12,7 @@ export interface PartySnapshotEntry {
   isShiny: boolean;
   gender: number;
   nickname: string | null;
+  tier: string | null;
 }
 
 export interface RewardContext {

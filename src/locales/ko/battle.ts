@@ -37,4 +37,7 @@ export const battle: TranslationBattle = {
   safariBall: '사파리 볼',
   safariLeft: '{{count}}개 남음',
   rewardExpGained: '획득 경험치',
+  rewardPartyExp: '파티 경험치',
+  rewardPlayerExp: '플레이어 경험치',
+  rewardItems: '보상 아이템',
 };

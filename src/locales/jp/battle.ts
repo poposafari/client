@@ -35,4 +35,7 @@ export const battle: TranslationBattle = {
   safariBall: 'サファリボール',
   safariLeft: 'のこり {{count}}こ',
   rewardExpGained: 'けいけんち',
+  rewardPartyExp: 'パーティけいけんち',
+  rewardPlayerExp: 'プレイヤーけいけんち',
+  rewardItems: 'もらったどうぐ',
 };

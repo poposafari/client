@@ -35,4 +35,7 @@ export const battle: TranslationBattle = {
   safariBall: 'SAFARI BALL',
   safariLeft: 'RESTE {{count}}',
   rewardExpGained: "Points d'Exp. gagnés",
+  rewardPartyExp: 'Exp. Équipe',
+  rewardPlayerExp: 'Exp. Joueur',
+  rewardItems: 'Objets obtenus',
 };

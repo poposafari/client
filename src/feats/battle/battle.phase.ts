@@ -128,6 +128,7 @@ export class BattlePhase implements IGamePhase {
           isShiny: p.isShiny,
           gender: p.gender,
           nickname: p.nickname,
+          tier: p.tier ?? null,
         }));
 
         // API 호출을 애니메이션 전에 수행하여 결과에 따라 shake 횟수를 결정한다.
