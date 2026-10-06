@@ -13,13 +13,14 @@ import {
   TrainerProgress,
 } from '@poposafari/types';
 import { MasterData } from './master.data.ts';
+import { PC_GRID_PER_BOX, PC_MAX_BOX } from '@poposafari/feats/pc/pc.const';
 
 export interface ItemBagEntry {
   quantity: number;
   register: boolean;
 }
 
-export const MAX_POKEMON_BOX_CAPACITY = 900;
+export const MAX_POKEMON_BOX_CAPACITY = PC_MAX_BOX * PC_GRID_PER_BOX;
 export const MAX_PARTY_SIZE = 6;
 
 //사파리존 무료 티켓 리젠 주기(8시간)
@@ -233,7 +234,7 @@ export class UserManager {
     this.pokemonBoxCount = Math.max(0, (this.pokemonBoxCount ?? 0) + delta);
   }
 
-  /** 박스 900칸과 파티 6칸이 모두 가득 차야 true. 둘 중 한 곳이라도 빈 슬롯이 있으면 포획 가능. */
+  /** 박스 전체 칸과 파티 6칸이 모두 가득 차야 true. 둘 중 한 곳이라도 빈 슬롯이 있으면 포획 가능. */
   isPokemonBoxFull(): boolean {
     return (
       (this.pokemonBoxCount ?? 0) >= MAX_POKEMON_BOX_CAPACITY &&
