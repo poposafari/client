@@ -17,6 +17,7 @@ export const option: TranslationOption = {
   battleBgm: '배틀 배경음',
   battleBgmValue: '배경음',
   battleBgmSpeed: '배틀 배경음 배속 적용',
+  minimap: '미니맵',
   on: '켜기',
   off: '끄기',
   speedNormal: '보통',

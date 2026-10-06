@@ -26,9 +26,13 @@ import {
   getOutfitTextureKey,
   getSkinTextureKey,
 } from './overworld-costume-keys';
+import { MinimapContainer, MinimapPointProvider } from './minimap.container';
 import { PartyHoverTooltip } from './party-hover-tooltip';
 
 const MAX_QUICK_SLOT_SIZE = 6;
+
+const MINIMAP_X = +810;
+const MINIMAP_Y = -390;
 
 const PROFILE_ORIGIN_X = -860;
 const PROFILE_ORIGIN_Y = +350;
@@ -167,6 +171,8 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
   private profileRankText!: GText;
   private profileExpBar!: ExpBarContainer;
 
+  private minimap!: MinimapContainer;
+
   private timeTickEvent: Phaser.Time.TimerEvent | null = null;
 
   private unsubscribeParty: (() => void) | null = null;
@@ -199,6 +205,7 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
     this.createXY();
     this.createInfo();
     this.createProfile();
+    this.createMinimap();
 
     this.add([
       this.toggleIconContainer,
@@ -208,6 +215,7 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
       this.xyText,
       this.infoList,
       this.profileContainer,
+      this.minimap,
     ]);
 
     this.tooltipManager = new HudTooltipManager(this.scene, this);
@@ -469,7 +477,7 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
       partyBonusOffsetY: -20,
       partyBonusSize: 25,
     });
-    this.partyList.setPosition(+905, 0);
+    this.partyList.setPosition(+905, +100);
     this.partyList.refresh();
   }
 
@@ -542,6 +550,18 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
       TEXTSTYLE.WHITE,
       TEXTSHADOW.GRAY,
     ).setOrigin(0.5, 0.5);
+  }
+
+  private createMinimap() {
+    this.minimap = new MinimapContainer(this.scene, MINIMAP_X, MINIMAP_Y);
+  }
+
+  setMinimapOtherPlayerProvider(provider: MinimapPointProvider): void {
+    this.minimap?.setOtherPlayerProvider(provider);
+  }
+
+  setMinimapBlockingTileProvider(provider: MinimapPointProvider): void {
+    this.minimap?.setBlockingTileProvider(provider);
   }
 
   private createInfo() {
@@ -830,6 +850,8 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
 
     const moneyRow = this.infoList.getRow('money');
     if (moneyRow) moneyRow.text.setText(`${MONEY_SYMBOL} ${money}`);
+
+    this.minimap?.refresh(mapKey, tileX, tileY);
 
     this.refreshMapToggleVisibility();
   }

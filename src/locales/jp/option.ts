@@ -15,6 +15,7 @@ export const option: TranslationOption = {
   battleBgm: 'バトル BGM',
   battleBgmValue: 'BGM',
   battleBgmSpeed: 'バトルBGMに ばいそくを てきよう',
+  minimap: 'ミニマップ',
   on: 'オン',
   off: 'オフ',
   speedNormal: 'ふつう',

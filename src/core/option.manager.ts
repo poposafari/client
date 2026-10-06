@@ -4,6 +4,8 @@ import { debugLog } from '@poposafari/utils';
 
 export const LanguageItmes = ['en', 'ko', 'jp', 'fr', 'es'];
 
+const REMOVED_OPTION_KEYS = ['minimap_shape'];
+
 export class OptionManager {
   private option: Record<OptionKey, any> = {
     [OptionKey.TEXT_SPEED]: 2,
@@ -17,6 +19,7 @@ export class OptionManager {
     [OptionKey.BATTLE_BGM]: 0,
     [OptionKey.BATTLE_BGM_SPEED]: 0,
     [OptionKey.BATTLE_SPEED]: 0,
+    [OptionKey.MINIMAP]: 0,
   };
 
   private readonly WINDOWS = [
@@ -49,6 +52,14 @@ export class OptionManager {
 
     if (parsed !== null && typeof parsed === 'object' && !Array.isArray(parsed)) {
       delete (parsed as Record<string, unknown>)[LANGUAGE_KEY];
+      for (const key of REMOVED_OPTION_KEYS) {
+        delete (parsed as Record<string, unknown>)[key];
+      }
+      for (const key of this.REQUIRED_OPTION_KEYS) {
+        if (!Object.prototype.hasOwnProperty.call(parsed, key)) {
+          parsed[key] = this.option[key];
+        }
+      }
     }
 
     if (!this.validateCache(parsed)) {
@@ -91,6 +102,8 @@ export class OptionManager {
         return value >= 0 && value <= 1;
       case OptionKey.BATTLE_SPEED:
         return value >= 0 && value <= 2;
+      case OptionKey.MINIMAP:
+        return value >= 0 && value <= 1;
       default:
         return false;
     }

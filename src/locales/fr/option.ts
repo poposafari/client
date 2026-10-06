@@ -15,6 +15,7 @@ export const option: TranslationOption = {
   battleBgm: 'Musique de combat',
   battleBgmValue: 'Musique',
   battleBgmSpeed: 'Accélérer la musique de combat',
+  minimap: 'Minicarte',
   on: 'Activé',
   off: 'Désactivé',
   speedNormal: 'Normale',

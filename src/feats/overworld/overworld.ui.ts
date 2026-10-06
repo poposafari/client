@@ -1727,6 +1727,10 @@ export class OverworldUi extends BaseUi {
 
     this.hud = new OverworldHudUI(this.scene);
     this.hud.create();
+    this.hud.setMinimapOtherPlayerProvider(() =>
+      [...this.otherPlayers.values()].map((p) => ({ x: p.getTileX(), y: p.getTileY() })),
+    );
+    this.hud.setMinimapBlockingTileProvider(() => this.mapView?.getBlockingTilePositions() ?? []);
     this.hud.show();
     this.syncRunningToggleIcon();
 

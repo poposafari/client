@@ -100,6 +100,7 @@ export const enum TEXTURE {
   ICON_DAY_1 = 'icon_day_1',
   ICON_DUSK_1 = 'icon_dusk_1',
   ICON_NIGHT_1 = 'icon_night_1',
+  HUD_CIRCLE = 'hud_circle',
   ICON_POKEDEX = 'icon_pokedex',
   ICON_PC = 'icon_pc',
   ICON_BAG_M = 'icon_bag_male',

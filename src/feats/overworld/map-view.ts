@@ -296,6 +296,18 @@ export class MapView {
     return type === 'snow_1' || type === 'sand_1';
   }
 
+  getBlockingTilePositions(): { x: number; y: number }[] {
+    const positions: { x: number; y: number }[] = [];
+    if (!this.map) return positions;
+
+    for (let y = 0; y < this.map.height; y++) {
+      for (let x = 0; x < this.map.width; x++) {
+        if (this.hasBlockingTileAt(x, y)) positions.push({ x, y });
+      }
+    }
+    return positions;
+  }
+
   getLightTilePositions(): { x: number; y: number }[] {
     const positions: { x: number; y: number }[] = [];
     if (!this.map) return positions;
