@@ -445,7 +445,7 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
       partyBonusOffsetY: -20,
       partyBonusSize: 25,
     });
-    this.partyList.setPosition(+905, +100);
+    this.partyList.setPosition(+905, 0);
     this.partyList.refresh();
   }
 
