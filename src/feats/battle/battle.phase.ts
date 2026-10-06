@@ -166,6 +166,7 @@ export class BattlePhase implements IGamePhase {
         }
 
         if (outcome.kind === 'level_cap') {
+          await this.ui.playBallReboundAnim();
           this.restoreSafariBall();
           await this.ui.showLevelCapTalk();
           return this.transition({ kind: 'idle' });

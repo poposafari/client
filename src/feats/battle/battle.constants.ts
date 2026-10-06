@@ -121,6 +121,20 @@ export const THROW_ITEM = {
   durationMs: 500,
 };
 
+export const BALL_REBOUND = {
+  targetX: THROW_ITEM.startX - 80,
+  targetY: THROW_ITEM.startY + 40,
+  peakHeight: -260,
+  durationMs: 550,
+  fadeMs: 150,
+  flashMs: 70,
+  wildLeanAngle: -14,
+  wildLungeX: -30,
+  wildLeanMs: 110,
+  wildHoldMs: 120,
+  wildRecoverMs: 280,
+};
+
 export const BALL_ANIM = {
   enterShrinkMs: 500,
   enterExpandMs: 500,

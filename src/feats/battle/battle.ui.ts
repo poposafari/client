@@ -12,6 +12,7 @@ import { displayBattleIntro } from './anim/battle-intro';
 import {
   playBallCatch,
   playBallFail,
+  playBallRebound,
   playBallThrow,
   playFeedThrow,
   playMudThrow,
@@ -218,6 +219,10 @@ export class BattleUi {
 
   async playBallThrow(shakeCount: number = 3): Promise<void> {
     await playBallThrow(this.scene, this.sprite, shakeCount);
+  }
+
+  async playBallReboundAnim(): Promise<void> {
+    await playBallRebound(this.scene, this.sprite);
   }
 
   async playResult(outcome: CatchResult): Promise<void> {

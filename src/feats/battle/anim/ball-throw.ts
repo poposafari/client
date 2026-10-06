@@ -2,7 +2,13 @@ import type { GameScene } from '@poposafari/scenes/game.scene';
 import { DEPTH, EASE, SFX, TEXTURE } from '@poposafari/types';
 import { addImage } from '@poposafari/utils';
 import type { BattleSpriteUi } from '../ui/battle-sprite.ui';
-import { BALL_ANIM, THROW_ITEM, WILD_SHADOW, WILD_SPRITE } from '../battle.constants';
+import {
+  BALL_ANIM,
+  BALL_REBOUND,
+  THROW_ITEM,
+  WILD_SHADOW,
+  WILD_SPRITE,
+} from '../battle.constants';
 import { resolveCryKey } from '@poposafari/core/master.data.ts';
 import { delay, getBattleSpeed, refreshBattleSpeed, scaled, tweenAsync } from './timing';
 
@@ -360,46 +366,32 @@ async function playBallExitParticles(scene: GameScene, sprite: BattleSpriteUi): 
   particles.forEach((p) => p.img.destroy());
 }
 
-/**
- * 사파리볼 던지기 풀 시퀀스: ready → throw → enter → drop → shake.
- *
- * 결과(catch/fail)는 Step 4 에서 BattlePhase.checking 응답 후 별도로
- * runCatch / runFail 을 호출한다.
- */
-export async function playBallThrow(
-  scene: GameScene,
-  sprite: BattleSpriteUi,
-  shakeCount: number = 3,
-): Promise<void> {
-  refreshBattleSpeed(scene);
-  const throwItem = sprite.getThrowItem();
-  const wild = sprite.getWildSprite();
-  const wildShadow = sprite.getWildShadow();
-
-  // 애니메이션 lazy 등록
-  if (!scene.anims.exists(BALL_THROW_ANIM_KEY)) {
-    const frameNames = scene.textures
-      .get(TEXTURE.SAFARI_BALL_THROW)
-      .getFrameNames()
-      .filter((name) => name !== '__BASE')
-      .sort((a, b) => {
-        const na = parseInt(a.replace(/\D+/g, ''), 10);
-        const nb = parseInt(b.replace(/\D+/g, ''), 10);
-        if (Number.isNaN(na) || Number.isNaN(nb)) return a.localeCompare(b);
-        return na - nb;
-      });
-    scene.anims.create({
-      key: BALL_THROW_ANIM_KEY,
-      frames: frameNames.map((frame) => ({ key: TEXTURE.SAFARI_BALL_THROW, frame })),
-      frameRate: 30,
-      repeat: -1,
+function ensureBallThrowAnim(scene: GameScene): void {
+  if (scene.anims.exists(BALL_THROW_ANIM_KEY)) return;
+  const frameNames = scene.textures
+    .get(TEXTURE.SAFARI_BALL_THROW)
+    .getFrameNames()
+    .filter((name) => name !== '__BASE')
+    .sort((a, b) => {
+      const na = parseInt(a.replace(/\D+/g, ''), 10);
+      const nb = parseInt(b.replace(/\D+/g, ''), 10);
+      if (Number.isNaN(na) || Number.isNaN(nb)) return a.localeCompare(b);
+      return na - nb;
     });
-  }
+  scene.anims.create({
+    key: BALL_THROW_ANIM_KEY,
+    frames: frameNames.map((frame) => ({ key: TEXTURE.SAFARI_BALL_THROW, frame })),
+    frameRate: 30,
+    repeat: -1,
+  });
+}
 
-  // 1. ready — SAFARI_BALL_THROW 아뜰라스로 설정하고 애니메이션 재생
+async function throwBallToWild(scene: GameScene, sprite: BattleSpriteUi): Promise<void> {
+  const throwItem = sprite.getThrowItem();
+
+  ensureBallThrowAnim(scene);
   throwItem.setTexture(TEXTURE.SAFARI_BALL_THROW);
 
-  // 2. player_back 던지기 모션 → 포물선 투척
   await sprite.playPlayerBackThrowAnim();
   scene.getAudio().playEffect(SFX.THROW, { rate: getBattleSpeed() });
   throwItem.setVisible(true);
@@ -417,6 +409,95 @@ export async function playBallThrow(
     THROW_ITEM.durationMs,
   );
   sprite.resetPlayerBackFrame();
+}
+
+export async function playBallRebound(scene: GameScene, sprite: BattleSpriteUi): Promise<void> {
+  refreshBattleSpeed(scene);
+  const throwItem = sprite.getThrowItem();
+  const wild = sprite.getWildSprite();
+  const wildShadow = sprite.getWildShadow();
+  const wildBaseX = wild.x;
+  const shadowBaseX = wildShadow.x;
+
+  await throwBallToWild(scene, sprite);
+  scene.getAudio().playEffect(SFX.BALL_DROP, { rate: getBattleSpeed() });
+
+  wild.setTintFill(0xffffff);
+  scene.time.delayedCall(scaled(BALL_REBOUND.flashMs), () => wild.clearTint());
+
+  await Promise.all([
+    tweenAsync(scene, {
+      targets: wild,
+      angle: BALL_REBOUND.wildLeanAngle,
+      x: wildBaseX + BALL_REBOUND.wildLungeX,
+      duration: BALL_REBOUND.wildLeanMs,
+      ease: EASE.QUAD_EASEOUT,
+    }),
+    tweenAsync(scene, {
+      targets: wildShadow,
+      x: shadowBaseX + BALL_REBOUND.wildLungeX,
+      duration: BALL_REBOUND.wildLeanMs,
+      ease: EASE.QUAD_EASEOUT,
+    }),
+  ]);
+
+  const wildRecover = Promise.all([
+    tweenAsync(scene, {
+      targets: wild,
+      angle: 0,
+      x: wildBaseX,
+      delay: BALL_REBOUND.wildHoldMs,
+      duration: BALL_REBOUND.wildRecoverMs,
+      ease: EASE.SINE_EASEINOUT,
+    }),
+    tweenAsync(scene, {
+      targets: wildShadow,
+      x: shadowBaseX,
+      delay: BALL_REBOUND.wildHoldMs,
+      duration: BALL_REBOUND.wildRecoverMs,
+      ease: EASE.SINE_EASEINOUT,
+    }),
+  ]);
+
+  await Promise.all([
+    throwParabola(
+      scene,
+      throwItem,
+      THROW_ITEM.endX,
+      THROW_ITEM.endY,
+      BALL_REBOUND.targetX,
+      BALL_REBOUND.targetY,
+      BALL_REBOUND.peakHeight,
+      BALL_REBOUND.durationMs,
+    ),
+    wildRecover,
+  ]);
+  wild.setAngle(0).clearTint();
+  wild.x = wildBaseX;
+  wildShadow.x = shadowBaseX;
+  scene.getAudio().playEffect(SFX.BALL_DROP, { rate: getBattleSpeed() });
+
+  await tweenAsync(scene, { targets: throwItem, alpha: 0, duration: BALL_REBOUND.fadeMs });
+  resetThrowItem(throwItem);
+}
+
+/**
+ * 사파리볼 던지기 풀 시퀀스: ready → throw → enter → drop → shake.
+ *
+ * 결과(catch/fail)는 Step 4 에서 BattlePhase.checking 응답 후 별도로
+ * runCatch / runFail 을 호출한다.
+ */
+export async function playBallThrow(
+  scene: GameScene,
+  sprite: BattleSpriteUi,
+  shakeCount: number = 3,
+): Promise<void> {
+  refreshBattleSpeed(scene);
+  const throwItem = sprite.getThrowItem();
+  const wild = sprite.getWildSprite();
+  const wildShadow = sprite.getWildShadow();
+
+  await throwBallToWild(scene, sprite);
 
   // 3. 도착 후 애니메이션 정지 → 0.5초 동안 첫 프레임 유지
   throwItem.stop();
