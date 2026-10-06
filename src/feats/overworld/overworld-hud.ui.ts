@@ -26,12 +26,16 @@ import {
   getOutfitTextureKey,
   getSkinTextureKey,
 } from './overworld-costume-keys';
-import { MinimapContainer, MinimapPointProvider } from './minimap.container';
+import {
+  HUD_CIRCLE_HOLE_RADIUS,
+  MinimapContainer,
+  MinimapPointProvider,
+} from './minimap.container';
 import { PartyHoverTooltip } from './party-hover-tooltip';
 
 const MAX_QUICK_SLOT_SIZE = 6;
 
-const MINIMAP_X = +810;
+const MINIMAP_X = -810;
 const MINIMAP_Y = -390;
 
 const PROFILE_ORIGIN_X = -860;
@@ -57,10 +61,10 @@ const PROFILE_LV_ICON_GAP = 4;
 const PROFILE_RANK_FONT_SIZE = 38;
 
 const TIME_ICON_MAP: Record<string, TEXTURE> = {
-  dawn: TEXTURE.ICON_DAWN,
-  day: TEXTURE.ICON_DAY,
-  dusk: TEXTURE.ICON_DUSK,
-  night: TEXTURE.ICON_NIGHT,
+  dawn: TEXTURE.ICON_DAWN_1,
+  day: TEXTURE.ICON_DAY_1,
+  dusk: TEXTURE.ICON_DUSK_1,
+  night: TEXTURE.ICON_NIGHT_1,
 };
 
 const WEATHER_ICON_MAP: Record<string, TEXTURE> = {
@@ -117,6 +121,15 @@ const LOCATION_BANNER = {
   labelFontSize: 70,
 } as const;
 
+const ENV_BADGE = {
+  frameScale: 1.5,
+  fillAlpha: 0.5,
+  timeOffset: { x: 93, y: 102 },
+  weatherOffset: { x: -85, y: 102 },
+  timeIconScale: 2,
+  weatherIconScale: 0.75,
+} as const;
+
 const TOGGLE_ICON_LAYOUT = {
   iconWidth: 70,
   spacing: 40,
@@ -150,12 +163,11 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
 
   private timeContainer!: GContainer;
   private timeIcon!: GImage;
-  private timeLabelText!: GText;
-  private timeText!: GText;
+  private timeFrame!: GImage;
 
   private weatherContainer!: GContainer;
   private weatherIcon!: GImage;
-  private weatherText!: GText;
+  private weatherFrame!: GImage;
 
   private xyText!: GText;
 
@@ -172,8 +184,6 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
   private profileExpBar!: ExpBarContainer;
 
   private minimap!: MinimapContainer;
-
-  private timeTickEvent: Phaser.Time.TimerEvent | null = null;
 
   private unsubscribeParty: (() => void) | null = null;
 
@@ -210,12 +220,12 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
     this.add([
       this.toggleIconContainer,
       this.partyList,
-      this.timeContainer,
-      this.weatherContainer,
       this.xyText,
       this.infoList,
       this.profileContainer,
       this.minimap,
+      this.timeContainer,
+      this.weatherContainer,
     ]);
 
     this.tooltipManager = new HudTooltipManager(this.scene, this);
@@ -230,72 +240,29 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
     // (포획/화석/PC/가방 등 모든 파티 변경이 setParty()를 거치므로 갱신 누락이 없다.)
     this.unsubscribeParty = this.scene.getUser()?.onPartyChanged(this.onPartyChanged) ?? null;
 
-    this.timeTickEvent = this.scene.time.addEvent({
-      delay: 1000,
-      loop: true,
-      callback: () => {
-        this.refreshRemainingTime();
-        this.refreshRemainingWeather();
-      },
-      callbackScope: this,
-    });
-
     this.once('destroy', () => {
       this.scene.events.off(GameEvent.GAME_TIME_CHANGED, this.onGameTimeChanged, this);
       this.scene.events.off(GameEvent.WEATHER_CHANGED, this.onWeatherChanged, this);
       this.scene.events.off(GameEvent.PROFILE_CHANGED, this.onProfileChanged, this);
       this.unsubscribeParty?.();
       this.unsubscribeParty = null;
-      this.timeTickEvent?.remove(false);
-      this.timeTickEvent = null;
       this.clearLocationBanner();
       this.tooltipManager?.destroy();
       this.partyHoverTooltip?.destroy();
     });
 
     this.updateTime(DayNightFilter.getCurrentTimeLabel());
-    this.refreshRemainingTime();
 
     const initialWeather = this.scene.getWeatherState()?.weather;
     this.updateWeather(initialWeather);
-    this.refreshRemainingWeather();
   }
 
   private onGameTimeChanged = (timeOfDay: string): void => {
     this.updateTime(timeOfDay);
-    this.refreshRemainingTime();
   };
 
   private onWeatherChanged = (state: { weather: string }): void => {
     this.updateWeather(state?.weather);
-    this.refreshRemainingWeather();
-  };
-
-  private refreshRemainingTime = (): void => {
-    const remaining = this.scene.getGameTimeRemainingMs();
-    if (!this.timeText) return;
-    if (remaining === null) return;
-    const totalSec = Math.ceil(remaining / 1000);
-    const mm = Math.floor(totalSec / 60)
-      .toString()
-      .padStart(2, '0');
-    const ss = (totalSec % 60).toString().padStart(2, '0');
-    this.timeText.setText(`${mm}:${ss}`);
-  };
-
-  private refreshRemainingWeather = (): void => {
-    const remaining = this.scene.getWeatherRemainingMs();
-    if (!this.weatherText) return;
-    if (remaining === null) {
-      this.weatherText.setText('--:--');
-      return;
-    }
-    const totalSec = Math.ceil(remaining / 1000);
-    const mm = Math.floor(totalSec / 60)
-      .toString()
-      .padStart(2, '0');
-    const ss = (totalSec % 60).toString().padStart(2, '0');
-    this.weatherText.setText(`${mm}:${ss}`);
   };
 
   private onPartyChanged = (): void => {
@@ -341,9 +308,10 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
 
     if (this.mapIcon) this.tooltipManager.register(this.mapIcon, 'etc:tooltip_map');
 
-    if (this.timeIcon) this.tooltipManager.register(this.timeIcon, () => this.getTimeTooltipText());
-    if (this.weatherIcon)
-      this.tooltipManager.register(this.weatherIcon, () => this.getWeatherTooltipText());
+    if (this.timeFrame)
+      this.tooltipManager.register(this.timeFrame, () => this.getTimeTooltipText());
+    if (this.weatherFrame)
+      this.tooltipManager.register(this.weatherFrame, () => this.getWeatherTooltipText());
 
     const locationRow = this.infoList?.getRow('location');
     if (locationRow) this.tooltipManager.register(locationRow.image, 'etc:tooltip_location');
@@ -487,51 +455,51 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
 
   private createQuickSlot() {}
 
+  private createEnvBadge(
+    offset: { readonly x: number; readonly y: number },
+    texture: TEXTURE,
+    iconScale: number,
+  ): { container: GContainer; icon: GImage; frame: GImage } {
+    const container = addContainer(
+      this.scene,
+      DEPTH.HUD,
+      MINIMAP_X + offset.x,
+      MINIMAP_Y + offset.y,
+    );
+
+    const bg = this.scene.add.graphics();
+    bg.fillStyle(0x000000, ENV_BADGE.fillAlpha);
+    bg.fillCircle(0, 0, HUD_CIRCLE_HOLE_RADIUS * ENV_BADGE.frameScale);
+
+    const icon = addImage(this.scene, texture, undefined, 0, 0).setScale(iconScale);
+    const frame = addImage(this.scene, TEXTURE.HUD_CIRCLE, undefined, 0, 0).setScale(
+      ENV_BADGE.frameScale,
+    );
+    container.add([bg, icon, frame]);
+
+    return { container, icon, frame };
+  }
+
   private createTime() {
-    this.timeContainer = addContainer(this.scene, DEPTH.HUD, -810, -390);
-    this.timeIcon = addImage(this.scene, TEXTURE.ICON_NIGHT, undefined, 0, 0).setScale(4.8);
-    this.timeLabelText = addText(
-      this.scene,
-      0,
-      +48,
-      i18next.t('etc:timeUntilNext'),
-      30,
-      '100',
-      'center',
-      TEXTSTYLE.WHITE,
-      TEXTSHADOW.GRAY,
-    ).setOrigin(0.5, 0.5);
-    this.timeText = addText(
-      this.scene,
-      0,
-      +82,
-      '00:00',
-      50,
-      '100',
-      'center',
-      TEXTSTYLE.YELLOW,
-      TEXTSHADOW.GRAY,
-    ).setOrigin(0.5, 0.5);
-    this.timeContainer.add([this.timeIcon, this.timeLabelText, this.timeText]);
+    const { container, icon, frame } = this.createEnvBadge(
+      ENV_BADGE.timeOffset,
+      TEXTURE.ICON_DAY_1,
+      ENV_BADGE.timeIconScale,
+    );
+    this.timeContainer = container;
+    this.timeIcon = icon;
+    this.timeFrame = frame;
   }
 
   private createWeather() {
-    this.weatherContainer = addContainer(this.scene, DEPTH.HUD, -810, -140);
-    this.weatherIcon = addImage(this.scene, TEXTURE.ICON_SUNNY, undefined, 0, 0).setScale(2);
-    this.weatherText = addText(
-      this.scene,
-      0,
-      0,
-      '--:--',
-      30,
-      '100',
-      'center',
-      TEXTSTYLE.YELLOW,
-      TEXTSHADOW.GRAY,
-    )
-      .setOrigin(0.5, 0.5)
-      .setVisible(false);
-    this.weatherContainer.add([this.weatherIcon, this.weatherText]);
+    const { container, icon, frame } = this.createEnvBadge(
+      ENV_BADGE.weatherOffset,
+      TEXTURE.ICON_SUNNY,
+      ENV_BADGE.weatherIconScale,
+    );
+    this.weatherContainer = container;
+    this.weatherIcon = icon;
+    this.weatherFrame = frame;
   }
 
   private createXY() {
@@ -542,7 +510,7 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
     this.xyText = addText(
       this.scene,
       -810,
-      -230,
+      -205,
       `x:${x}, y:${y}`,
       40,
       '100',
@@ -590,7 +558,7 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
       rowGap: 3,
       imageSize: 45,
     });
-    this.infoList.setPosition(-950, -90);
+    this.infoList.setPosition(-950, -160);
   }
 
   private createProfile() {
@@ -841,8 +809,6 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
   }
 
   refreshInfo(mapKey: string, tileX: number, tileY: number, money: number): void {
-    this.timeLabelText?.setText(i18next.t('etc:timeUntilNext'));
-
     const loc = this.infoList.getRow('location');
     if (loc) loc.text.setText(mapKey ? i18next.t(`map:${mapKey}`) : '');
 
@@ -859,7 +825,7 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
   updateTime(timeOfDay?: string): void {
     if (!this.timeIcon) return;
     if (timeOfDay) {
-      const texture = TIME_ICON_MAP[timeOfDay] ?? TEXTURE.ICON_DAY;
+      const texture = TIME_ICON_MAP[timeOfDay] ?? TEXTURE.ICON_DAY_1;
       this.timeIcon.setTexture(texture);
     }
   }
