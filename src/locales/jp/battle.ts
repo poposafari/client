@@ -18,6 +18,7 @@ export const battle: TranslationBattle = {
   messageCaughtNew: 'やったー！\n{{name}}を つかまえた！',
   messageBallEscape: 'あっ！ ポケモンが\nボールから でてしまった！',
   messageWatching: '{{name}}は\nようすを うかがっている。',
+  messageLevelCap: 'つよすぎて まだ\nつかまえられない！...',
   messageThrewFeedNew: '{{nickname}}は\nエサを なげた。',
   messageEatingFocus: '{{name}}は\nエサを むちゅうで たべている。',
   messageThrewMudNew: '{{nickname}}は\nどろを なげた。',

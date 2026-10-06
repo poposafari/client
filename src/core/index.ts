@@ -9,3 +9,4 @@ export * from './option.manager';
 export * from './keybind.manager';
 export * from './pokemon-exp-curve';
 export * from './party-bonus';
+export * from './level-cap';

@@ -18,6 +18,7 @@ export const battle: TranslationBattle = {
   messageCaughtNew: 'Gotcha!\n{{name}} was caught!',
   messageBallEscape: 'Oh no! The Pokémon\nbroke free of the ball!',
   messageWatching: '{{name}} is\nwatching carefully.',
+  messageLevelCap: "It's too strong\nto catch yet!...",
   messageThrewFeedNew: '{{nickname}} threw\nsome Bait.',
   messageEatingFocus: '{{name}} is\nbusy eating!',
   messageThrewMudNew: '{{nickname}} threw\nsome Mud.',

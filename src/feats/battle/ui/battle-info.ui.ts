@@ -19,6 +19,7 @@ import {
   getPokemonI18Name,
   updatePokemonGenderIcon,
 } from '@poposafari/utils';
+import { isCatchLevelCapped } from '@poposafari/core/level-cap';
 import { partyMemberCaptureBonus, resolvePokemonTier } from '@poposafari/core/party-bonus';
 import type { BattleAction, BattleContext, BattleModifiers } from '../battle.types';
 import { LOCATION_HUD, PLAYER_HUD, TIMER_HUD, WILD_HUD } from '../battle.constants';
@@ -176,6 +177,9 @@ export class BattleInfoUi extends Phaser.GameObjects.Container {
       TEXTSTYLE.BLACK,
       TEXTSHADOW.GRAY,
     );
+    if (isCatchLevelCapped(scene.getUser(), ctx.locationLabel, ctx.wild.level)) {
+      this.wildLevelText.setColor(TEXTCOLOR.RED);
+    }
     this.wildHudContainer.add(this.wildLevelText);
 
     const isPokedexRegistered =

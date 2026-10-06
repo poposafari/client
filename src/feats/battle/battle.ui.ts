@@ -382,6 +382,10 @@ export class BattleUi {
     });
   }
 
+  async showLevelCapTalk(): Promise<void> {
+    await this.showTalk('battle:messageLevelCap');
+  }
+
   /** "{{name}}은(는)\n먹이를 먹는데 푹 빠졌다." — talk 메시지. */
   async showEatingFocusTalk(): Promise<void> {
     await this.showTalk('battle:messageEatingFocus', {

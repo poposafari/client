@@ -1,4 +1,5 @@
 import { type IGamePhase } from '@poposafari/core';
+import { MAX_POKEMON_BOX_CAPACITY } from '@poposafari/core/user.manager';
 import { GameEvent, type GameScene } from '@poposafari/scenes/game.scene';
 import { BattleUi } from './battle.ui';
 import type { BattleContext, BattleModifiers, BattleState, CatchResult } from './battle.types';
@@ -30,6 +31,15 @@ export class BattlePhase implements IGamePhase {
     return (
       this.ctx.locationLabel === 's000' && this.scene.getUser()?.getProfile().hasStarter === true
     );
+  }
+
+  private restoreSafariBall(): void {
+    const user = this.scene.getUser();
+    if (!user) return;
+    const entry = user.getItemBag()?.get('safari-ball');
+    const restored = (entry?.quantity ?? 0) + 1;
+    user.updateItemQuantity('safari-ball', restored);
+    this.ui.updateSafariBallCount(restored);
   }
 
   private isBattleTutorialEnabled(): boolean {
@@ -148,17 +158,17 @@ export class BattlePhase implements IGamePhase {
           outcome = res ? toCatchResult(res) : { kind: 'fail' };
         } catch (e) {
           if (e instanceof ApiError && e.code === ErrorCode.POKEMON_BOX_FULL) {
-            const u = this.scene.getUser();
-            if (u) {
-              const entry = u.getItemBag()?.get('safari-ball');
-              const restored = (entry?.quantity ?? 0) + 1;
-              u.updateItemQuantity('safari-ball', restored);
-              this.ui.updateSafariBallCount(restored);
-              u.setPokemonBoxCount(900);
-            }
+            this.restoreSafariBall();
+            this.scene.getUser()?.setPokemonBoxCount(MAX_POKEMON_BOX_CAPACITY);
             await this.scene.getMessage('talk').showMessage(i18next.t('safari:boxFull'));
           }
           outcome = { kind: 'fail' };
+        }
+
+        if (outcome.kind === 'level_cap') {
+          this.restoreSafariBall();
+          await this.ui.showLevelCapTalk();
+          return this.transition({ kind: 'idle' });
         }
 
         const shakeCount = outcome.kind === 'caught' ? 3 : Math.floor(Math.random() * 4);

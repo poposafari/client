@@ -42,7 +42,8 @@ export type CatchResult =
       userExp: UserExpReward | null;
     }
   | { kind: 'fail' }
-  | { kind: 'flee' };
+  | { kind: 'flee' }
+  | { kind: 'level_cap' };
 
 export type BattleState =
   | { kind: 'intro' }
@@ -78,7 +79,8 @@ export type SafariCatchRes =
       userExp?: UserExpReward;
     }
   | { result: 'fail' }
-  | { result: 'flee' };
+  | { result: 'flee' }
+  | { result: 'level_cap' };
 
 export function toCatchResult(res: SafariCatchRes): CatchResult {
   switch (res.result) {
@@ -94,5 +96,7 @@ export function toCatchResult(res: SafariCatchRes): CatchResult {
       return { kind: 'fail' };
     case 'flee':
       return { kind: 'flee' };
+    case 'level_cap':
+      return { kind: 'level_cap' };
   }
 }

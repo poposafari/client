@@ -20,6 +20,7 @@ export const battle: TranslationBattle = {
   messageCaughtNew: '신난다-\n{{name, 을/를}} 붙잡았다!',
   messageBallEscape: '안돼! 포켓몬이\n볼에서 나와버렸다!',
   messageWatching: '{{name, 은/는}}\n상황을 살피고 있다.',
+  messageLevelCap: '너무 강해\n아직 잡을 수 없다!...',
   messageThrewFeedNew: '{{nickname, 은/는}}\n먹이를 던졌다.',
   messageEatingFocus: '{{name, 은/는}}\n먹이를 먹는데 푹 빠졌다.',
   messageThrewMudNew: '{{nickname, 은/는}}\n진흙을 던졌다.',

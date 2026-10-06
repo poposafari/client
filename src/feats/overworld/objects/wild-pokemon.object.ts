@@ -1,3 +1,4 @@
+import { isCatchLevelCapped } from '@poposafari/core/level-cap';
 import { GameEvent, GameScene } from '@poposafari/scenes';
 import type { SafariWildInfo } from '@poposafari/scenes';
 import { ANIMATION, DEPTH, SFX, TEXTCOLOR, TEXTURE, type PokemonRank } from '@poposafari/types';
@@ -75,6 +76,7 @@ export class WildPokemonObject extends MovableObject {
   };
 
   private readonly onProfileChanged = (): void => {
+    this.refreshLevelLabelColor();
     if (this.isPokedexRegistered) return;
     this.isPokedexRegistered =
       this.scene.getUser()?.isPokedexRegistered(String(this.wild.pokedexId)) ?? false;
@@ -147,6 +149,7 @@ export class WildPokemonObject extends MovableObject {
     this.levelLabel.setOrigin(0.5, 0.5);
     this.levelLabel.setDepth(DEPTH.MESSAGE);
     this.levelLabel.setVisible(false);
+    this.refreshLevelLabelColor();
 
     this.scene.events.on('player_tile_moved', this.onPlayerTileMoved);
     this.scene.events.on(GameEvent.PROFILE_CHANGED, this.onProfileChanged);
@@ -321,6 +324,11 @@ export class WildPokemonObject extends MovableObject {
       this.name.x - this.name.displayWidth / 2 - OWNED_ICON_GAP,
       this.name.y,
     );
+  }
+
+  private refreshLevelLabelColor(): void {
+    const capped = isCatchLevelCapped(this.scene.getUser(), this.mapId, this.wild.level);
+    this.levelLabel.setColor(capped ? TEXTCOLOR.RED : TEXTCOLOR.WHITE);
   }
 
   private syncLevelLabel(): void {
