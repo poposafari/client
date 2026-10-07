@@ -38,6 +38,8 @@ const OWNED_ICON_SCALE = 1.3;
 const OWNED_ICON_GAP = 6;
 const LEVEL_LABEL_FONT_SIZE = 12;
 const LEVEL_LABEL_OFFSET_Y = 20;
+const GUMMI_ICON_SCALE = 2.0;
+const GUMMI_ICON_GAP = 0;
 
 export class WildPokemonObject extends MovableObject {
   private readonly wild: SafariWildInfo;
@@ -62,6 +64,8 @@ export class WildPokemonObject extends MovableObject {
   private lastTimerLabel = '';
   private shinySprite: Phaser.GameObjects.Sprite | null = null;
   private ownedIcon: Phaser.GameObjects.Image | null = null;
+  private gummiIcon: Phaser.GameObjects.Image;
+  private gummiIconKey: string | null = null;
   /** 이름 위에 얹는 "Lv.{레벨}" 라벨. 색상을 이름과 독립적으로 바꿀 수 있게 별도 객체로 둔다. */
   private levelLabel: Phaser.GameObjects.Text;
   private isPokedexRegistered = false;
@@ -151,6 +155,12 @@ export class WildPokemonObject extends MovableObject {
     this.levelLabel.setVisible(false);
     this.refreshLevelLabelColor();
 
+    this.gummiIcon = addImage(scene, TEXTURE.BLANK, undefined, tileX, tileY)
+      .setOrigin(0.5, 1)
+      .setScale(GUMMI_ICON_SCALE);
+    this.gummiIcon.setDepth(DEPTH.MESSAGE);
+    this.gummiIcon.setVisible(false);
+
     this.scene.events.on('player_tile_moved', this.onPlayerTileMoved);
     this.scene.events.on(GameEvent.PROFILE_CHANGED, this.onProfileChanged);
     this.shadow.setVisible(true).setScale(3);
@@ -173,6 +183,8 @@ export class WildPokemonObject extends MovableObject {
       );
       this.shinySprite.play(ANIMATION.OVERWORLD_SHINY);
     }
+
+    this.syncGummiIcon();
   }
 
   setExpiresAt(expiresAt: number | undefined): void {
@@ -195,6 +207,10 @@ export class WildPokemonObject extends MovableObject {
 
   getLevelLabel(): Phaser.GameObjects.Text {
     return this.levelLabel;
+  }
+
+  getGummiIcon(): Phaser.GameObjects.Image {
+    return this.gummiIcon;
   }
 
   isDespawning(): boolean {
@@ -278,6 +294,7 @@ export class WildPokemonObject extends MovableObject {
       this.refreshTimer();
       this.syncOwnedIcon();
       this.syncLevelLabel();
+      this.syncGummiIcon();
       return;
     }
 
@@ -306,6 +323,7 @@ export class WildPokemonObject extends MovableObject {
     this.syncShinyOverlay();
     this.syncOwnedIcon();
     this.syncLevelLabel();
+    this.syncGummiIcon();
   }
 
   private syncShinyOverlay(): void {
@@ -336,6 +354,18 @@ export class WildPokemonObject extends MovableObject {
     this.levelLabel.setVisible(visible);
     if (!visible) return;
     this.levelLabel.setPosition(this.name.x, this.name.y - LEVEL_LABEL_OFFSET_Y);
+  }
+
+  private syncGummiIcon(): void {
+    const bait = this.wild.bait ?? null;
+    if (bait !== this.gummiIconKey) {
+      this.gummiIconKey = bait;
+      if (bait) this.gummiIcon.setTexture(bait);
+    }
+    const visible = bait !== null && this.name.visible;
+    this.gummiIcon.setVisible(visible);
+    if (!visible) return;
+    this.gummiIcon.setPosition(this.name.x, this.name.y - LEVEL_LABEL_OFFSET_Y - GUMMI_ICON_GAP);
   }
 
   /** 타이머 텍스트를 갱신. 이름표 바로 아래 위치를 따라다니게 한다.
@@ -413,6 +443,7 @@ export class WildPokemonObject extends MovableObject {
     this.ownedIcon?.destroy();
     this.ownedIcon = null;
     this.levelLabel.destroy();
+    this.gummiIcon.destroy();
     super.destroy();
   }
 
@@ -426,6 +457,7 @@ export class WildPokemonObject extends MovableObject {
     this.name.setVisible(Math.max(dx, dy) <= NAME_VISIBLE_RANGE);
     this.syncOwnedIcon();
     this.syncLevelLabel();
+    this.syncGummiIcon();
   }
 
   private beginNewCycle(): void {

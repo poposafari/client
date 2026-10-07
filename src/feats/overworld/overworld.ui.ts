@@ -856,6 +856,7 @@ export class OverworldUi extends BaseUi {
       this.nameContainer.add(obj.getName());
       this.nameContainer.add(obj.getTimerText());
       this.nameContainer.add(obj.getLevelLabel());
+      this.nameContainer.add(obj.getGummiIcon());
       const owned = obj.getOwnedIcon();
       if (owned) this.nameContainer.add(owned);
 
@@ -942,6 +943,7 @@ export class OverworldUi extends BaseUi {
     this.nameContainer.add(obj.getName());
     this.nameContainer.add(obj.getTimerText());
     this.nameContainer.add(obj.getLevelLabel());
+    this.nameContainer.add(obj.getGummiIcon());
     if (ownedIcon) this.nameContainer.add(ownedIcon);
 
     this.refreshWildBlockingRefs();
@@ -1054,6 +1056,7 @@ export class OverworldUi extends BaseUi {
     if (ownedIcon) fadeTargets.push(ownedIcon);
     const levelLabel = obj instanceof WildPokemonObject ? obj.getLevelLabel() : null;
     if (levelLabel) fadeTargets.push(levelLabel);
+    if (obj instanceof WildPokemonObject) fadeTargets.push(obj.getGummiIcon());
     this.scene.tweens.add({
       targets: fadeTargets,
       alpha: 0,
