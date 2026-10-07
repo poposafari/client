@@ -271,6 +271,8 @@ export class LoadingPhase implements IGamePhase {
             break;
         }
         this.scene.loadImage(`move_${moveName}`, 'ui/items', `move_${moveKey}`);
+      } else if (this.scene.getMasterData().getItemData(item)?.category === 'gummi') {
+        this.scene.loadImage(item, 'ui/items/gummies', item);
       } else {
         this.scene.loadImage(item, 'ui/items', item);
       }

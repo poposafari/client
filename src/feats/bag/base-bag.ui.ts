@@ -17,6 +17,7 @@ import { addImage, addText, screenFadeIn } from '@poposafari/utils';
 import i18next from '@poposafari/i18n';
 import { ItemDetailContainer } from '@poposafari/containers/item-detail.container';
 import { MenuListUi } from '../menu/menu-list.ui';
+import { BagPocket, toBagPocket } from './bag.constants';
 
 export interface BagEntry {
   itemId: string;
@@ -25,7 +26,7 @@ export interface BagEntry {
 }
 
 export interface BagSelection {
-  category: ItemCategory;
+  category: BagPocket;
   entry: BagEntry;
 }
 
@@ -104,7 +105,7 @@ export abstract class BaseBagUi extends BaseUi implements IInputHandler, IRefres
   protected menuList!: MenuListUi;
 
   protected categoryIndex = 0;
-  protected entriesByCategory: Record<ItemCategory, BagEntry[]> = {
+  protected entriesByCategory: Record<BagPocket, BagEntry[]> = {
     pokeball: [],
     candy: [],
     etc: [],
@@ -126,7 +127,7 @@ export abstract class BaseBagUi extends BaseUi implements IInputHandler, IRefres
 
   // --- 서브클래스 훅 ---
   protected abstract getBackgroundTexture(): TEXTURE;
-  protected abstract getCategories(): ItemCategory[];
+  protected abstract getCategories(): BagPocket[];
   protected filterEntry(_entry: BagEntry): boolean {
     return true;
   }
@@ -295,7 +296,7 @@ export abstract class BaseBagUi extends BaseUi implements IInputHandler, IRefres
       if (!this.filterEntry(e)) continue;
       const cat = masterLookup(e.itemId);
       if (!cat) continue;
-      this.entriesByCategory[cat].push(e);
+      this.entriesByCategory[toBagPocket(cat)].push(e);
     }
     if (this.visible) this.renderCurrentCategory();
   }
@@ -338,7 +339,7 @@ export abstract class BaseBagUi extends BaseUi implements IInputHandler, IRefres
     this.menuList.hide();
   }
 
-  private currentCategory(): ItemCategory {
+  private currentCategory(): BagPocket {
     return this.getCategories()[this.categoryIndex];
   }
 

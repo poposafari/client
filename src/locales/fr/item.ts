@@ -839,4 +839,94 @@ export const item: TranslationItem = {
     name: 'Alliage Métal',
     description: "Un alliage métallique spécial.\nExposer Duralugon à cet alliage le fait évoluer.",
   },
+  'normal-gummi': {
+    name: 'Gelée Normal',
+    description:
+      'Lancez-la au Parc Safari pour augmenter le taux de capture.\nPlus efficace sur les Pokémon de type Normal.',
+  },
+  'fire-gummi': {
+    name: 'Gelée Feu',
+    description:
+      'Lancez-la au Parc Safari pour augmenter le taux de capture.\nPlus efficace sur les Pokémon de type Feu.',
+  },
+  'water-gummi': {
+    name: 'Gelée Eau',
+    description:
+      'Lancez-la au Parc Safari pour augmenter le taux de capture.\nPlus efficace sur les Pokémon de type Eau.',
+  },
+  'grass-gummi': {
+    name: 'Gelée Plante',
+    description:
+      'Lancez-la au Parc Safari pour augmenter le taux de capture.\nPlus efficace sur les Pokémon de type Plante.',
+  },
+  'electric-gummi': {
+    name: 'Gelée Électrik',
+    description:
+      'Lancez-la au Parc Safari pour augmenter le taux de capture.\nPlus efficace sur les Pokémon de type Électrik.',
+  },
+  'ice-gummi': {
+    name: 'Gelée Glace',
+    description:
+      'Lancez-la au Parc Safari pour augmenter le taux de capture.\nPlus efficace sur les Pokémon de type Glace.',
+  },
+  'fighting-gummi': {
+    name: 'Gelée Combat',
+    description:
+      'Lancez-la au Parc Safari pour augmenter le taux de capture.\nPlus efficace sur les Pokémon de type Combat.',
+  },
+  'poison-gummi': {
+    name: 'Gelée Poison',
+    description:
+      'Lancez-la au Parc Safari pour augmenter le taux de capture.\nPlus efficace sur les Pokémon de type Poison.',
+  },
+  'ground-gummi': {
+    name: 'Gelée Sol',
+    description:
+      'Lancez-la au Parc Safari pour augmenter le taux de capture.\nPlus efficace sur les Pokémon de type Sol.',
+  },
+  'flying-gummi': {
+    name: 'Gelée Vol',
+    description:
+      'Lancez-la au Parc Safari pour augmenter le taux de capture.\nPlus efficace sur les Pokémon de type Vol.',
+  },
+  'psychic-gummi': {
+    name: 'Gelée Psy',
+    description:
+      'Lancez-la au Parc Safari pour augmenter le taux de capture.\nPlus efficace sur les Pokémon de type Psy.',
+  },
+  'bug-gummi': {
+    name: 'Gelée Insecte',
+    description:
+      'Lancez-la au Parc Safari pour augmenter le taux de capture.\nPlus efficace sur les Pokémon de type Insecte.',
+  },
+  'rock-gummi': {
+    name: 'Gelée Roche',
+    description:
+      'Lancez-la au Parc Safari pour augmenter le taux de capture.\nPlus efficace sur les Pokémon de type Roche.',
+  },
+  'ghost-gummi': {
+    name: 'Gelée Spectre',
+    description:
+      'Lancez-la au Parc Safari pour augmenter le taux de capture.\nPlus efficace sur les Pokémon de type Spectre.',
+  },
+  'dragon-gummi': {
+    name: 'Gelée Dragon',
+    description:
+      'Lancez-la au Parc Safari pour augmenter le taux de capture.\nPlus efficace sur les Pokémon de type Dragon.',
+  },
+  'dark-gummi': {
+    name: 'Gelée Ténèbres',
+    description:
+      'Lancez-la au Parc Safari pour augmenter le taux de capture.\nPlus efficace sur les Pokémon de type Ténèbres.',
+  },
+  'steel-gummi': {
+    name: 'Gelée Acier',
+    description:
+      'Lancez-la au Parc Safari pour augmenter le taux de capture.\nPlus efficace sur les Pokémon de type Acier.',
+  },
+  'fairy-gummi': {
+    name: 'Gelée Fée',
+    description:
+      'Lancez-la au Parc Safari pour augmenter le taux de capture.\nPlus efficace sur les Pokémon de type Fée.',
+  },
 };

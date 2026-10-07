@@ -779,4 +779,76 @@ export const item: TranslationItem = {
     name: '복합금속',
     description: '두랄루돈에게 사용하면\n진화하는 특별한 복합금속.',
   },
+  'normal-gummi': {
+    name: '노말 구미',
+    description: '사파리존에서 던지면 포획률이 오른다.\n노말타입 포켓몬에게 특히 잘 듣는다.',
+  },
+  'fire-gummi': {
+    name: '불 구미',
+    description: '사파리존에서 던지면 포획률이 오른다.\n불타입 포켓몬에게 특히 잘 듣는다.',
+  },
+  'water-gummi': {
+    name: '물 구미',
+    description: '사파리존에서 던지면 포획률이 오른다.\n물타입 포켓몬에게 특히 잘 듣는다.',
+  },
+  'grass-gummi': {
+    name: '풀 구미',
+    description: '사파리존에서 던지면 포획률이 오른다.\n풀타입 포켓몬에게 특히 잘 듣는다.',
+  },
+  'electric-gummi': {
+    name: '전기 구미',
+    description: '사파리존에서 던지면 포획률이 오른다.\n전기타입 포켓몬에게 특히 잘 듣는다.',
+  },
+  'ice-gummi': {
+    name: '얼음 구미',
+    description: '사파리존에서 던지면 포획률이 오른다.\n얼음타입 포켓몬에게 특히 잘 듣는다.',
+  },
+  'fighting-gummi': {
+    name: '격투 구미',
+    description: '사파리존에서 던지면 포획률이 오른다.\n격투타입 포켓몬에게 특히 잘 듣는다.',
+  },
+  'poison-gummi': {
+    name: '독 구미',
+    description: '사파리존에서 던지면 포획률이 오른다.\n독타입 포켓몬에게 특히 잘 듣는다.',
+  },
+  'ground-gummi': {
+    name: '땅 구미',
+    description: '사파리존에서 던지면 포획률이 오른다.\n땅타입 포켓몬에게 특히 잘 듣는다.',
+  },
+  'flying-gummi': {
+    name: '비행 구미',
+    description: '사파리존에서 던지면 포획률이 오른다.\n비행타입 포켓몬에게 특히 잘 듣는다.',
+  },
+  'psychic-gummi': {
+    name: '에스퍼 구미',
+    description: '사파리존에서 던지면 포획률이 오른다.\n에스퍼타입 포켓몬에게 특히 잘 듣는다.',
+  },
+  'bug-gummi': {
+    name: '벌레 구미',
+    description: '사파리존에서 던지면 포획률이 오른다.\n벌레타입 포켓몬에게 특히 잘 듣는다.',
+  },
+  'rock-gummi': {
+    name: '바위 구미',
+    description: '사파리존에서 던지면 포획률이 오른다.\n바위타입 포켓몬에게 특히 잘 듣는다.',
+  },
+  'ghost-gummi': {
+    name: '고스트 구미',
+    description: '사파리존에서 던지면 포획률이 오른다.\n고스트타입 포켓몬에게 특히 잘 듣는다.',
+  },
+  'dragon-gummi': {
+    name: '드래곤 구미',
+    description: '사파리존에서 던지면 포획률이 오른다.\n드래곤타입 포켓몬에게 특히 잘 듣는다.',
+  },
+  'dark-gummi': {
+    name: '악 구미',
+    description: '사파리존에서 던지면 포획률이 오른다.\n악타입 포켓몬에게 특히 잘 듣는다.',
+  },
+  'steel-gummi': {
+    name: '강철 구미',
+    description: '사파리존에서 던지면 포획률이 오른다.\n강철타입 포켓몬에게 특히 잘 듣는다.',
+  },
+  'fairy-gummi': {
+    name: '페어리 구미',
+    description: '사파리존에서 던지면 포획률이 오른다.\n페어리타입 포켓몬에게 특히 잘 듣는다.',
+  },
 };

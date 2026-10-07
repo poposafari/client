@@ -1,6 +1,6 @@
-import { GameAction, ItemCategory, TEXTSHADOW, TEXTSTYLE, TEXTURE } from '@poposafari/types';
+import { GameAction, TEXTSHADOW, TEXTSTYLE, TEXTURE } from '@poposafari/types';
 import { BaseBagUi } from './base-bag.ui';
-import { BAG_CATEGORIES } from './bag.constants';
+import { BAG_CATEGORIES, BagPocket } from './bag.constants';
 import { KeyGuideBarContainer } from '@poposafari/containers/key-guide-bar.container';
 import i18next from '@poposafari/i18n';
 
@@ -13,7 +13,7 @@ export class BagUi extends BaseBagUi {
       : TEXTURE.BG_BAG_M;
   }
 
-  protected getCategories(): ItemCategory[] {
+  protected getCategories(): BagPocket[] {
     return BAG_CATEGORIES;
   }
 

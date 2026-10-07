@@ -776,4 +776,94 @@ export const item: TranslationItem = {
     name: 'Aleación Metal',
     description: 'Una aleación de metal especial.\nExpón a Duraludon a ella para que evolucione.',
   },
+  'normal-gummi': {
+    name: 'Gominola Normal',
+    description:
+      'Lánzala en la Zona Safari para subir la tasa de captura.\nFunciona mejor con Pokémon de tipo Normal.',
+  },
+  'fire-gummi': {
+    name: 'Gominola Fuego',
+    description:
+      'Lánzala en la Zona Safari para subir la tasa de captura.\nFunciona mejor con Pokémon de tipo Fuego.',
+  },
+  'water-gummi': {
+    name: 'Gominola Agua',
+    description:
+      'Lánzala en la Zona Safari para subir la tasa de captura.\nFunciona mejor con Pokémon de tipo Agua.',
+  },
+  'grass-gummi': {
+    name: 'Gominola Planta',
+    description:
+      'Lánzala en la Zona Safari para subir la tasa de captura.\nFunciona mejor con Pokémon de tipo Planta.',
+  },
+  'electric-gummi': {
+    name: 'Gominola Eléctrico',
+    description:
+      'Lánzala en la Zona Safari para subir la tasa de captura.\nFunciona mejor con Pokémon de tipo Eléctrico.',
+  },
+  'ice-gummi': {
+    name: 'Gominola Hielo',
+    description:
+      'Lánzala en la Zona Safari para subir la tasa de captura.\nFunciona mejor con Pokémon de tipo Hielo.',
+  },
+  'fighting-gummi': {
+    name: 'Gominola Lucha',
+    description:
+      'Lánzala en la Zona Safari para subir la tasa de captura.\nFunciona mejor con Pokémon de tipo Lucha.',
+  },
+  'poison-gummi': {
+    name: 'Gominola Veneno',
+    description:
+      'Lánzala en la Zona Safari para subir la tasa de captura.\nFunciona mejor con Pokémon de tipo Veneno.',
+  },
+  'ground-gummi': {
+    name: 'Gominola Tierra',
+    description:
+      'Lánzala en la Zona Safari para subir la tasa de captura.\nFunciona mejor con Pokémon de tipo Tierra.',
+  },
+  'flying-gummi': {
+    name: 'Gominola Volador',
+    description:
+      'Lánzala en la Zona Safari para subir la tasa de captura.\nFunciona mejor con Pokémon de tipo Volador.',
+  },
+  'psychic-gummi': {
+    name: 'Gominola Psíquico',
+    description:
+      'Lánzala en la Zona Safari para subir la tasa de captura.\nFunciona mejor con Pokémon de tipo Psíquico.',
+  },
+  'bug-gummi': {
+    name: 'Gominola Bicho',
+    description:
+      'Lánzala en la Zona Safari para subir la tasa de captura.\nFunciona mejor con Pokémon de tipo Bicho.',
+  },
+  'rock-gummi': {
+    name: 'Gominola Roca',
+    description:
+      'Lánzala en la Zona Safari para subir la tasa de captura.\nFunciona mejor con Pokémon de tipo Roca.',
+  },
+  'ghost-gummi': {
+    name: 'Gominola Fantasma',
+    description:
+      'Lánzala en la Zona Safari para subir la tasa de captura.\nFunciona mejor con Pokémon de tipo Fantasma.',
+  },
+  'dragon-gummi': {
+    name: 'Gominola Dragón',
+    description:
+      'Lánzala en la Zona Safari para subir la tasa de captura.\nFunciona mejor con Pokémon de tipo Dragón.',
+  },
+  'dark-gummi': {
+    name: 'Gominola Siniestro',
+    description:
+      'Lánzala en la Zona Safari para subir la tasa de captura.\nFunciona mejor con Pokémon de tipo Siniestro.',
+  },
+  'steel-gummi': {
+    name: 'Gominola Acero',
+    description:
+      'Lánzala en la Zona Safari para subir la tasa de captura.\nFunciona mejor con Pokémon de tipo Acero.',
+  },
+  'fairy-gummi': {
+    name: 'Gominola Hada',
+    description:
+      'Lánzala en la Zona Safari para subir la tasa de captura.\nFunciona mejor con Pokémon de tipo Hada.',
+  },
 };

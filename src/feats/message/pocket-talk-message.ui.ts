@@ -2,6 +2,7 @@ import i18next from '@poposafari/i18n';
 import { GameScene } from '@poposafari/scenes';
 import { GameAction, ItemCategory, SFX, TEXTSHADOW, TEXTSTYLE, TEXTURE } from '@poposafari/types';
 import { addImage, addText } from '@poposafari/utils';
+import { toBagPocket } from '@poposafari/feats/bag/bag.constants';
 import { TalkMessageUi } from './talk-message.ui';
 
 const ICON_SCALE = 3;
@@ -105,7 +106,8 @@ export class PocketTalkMessageUi extends TalkMessageUi {
       this.inputLocked = false;
     });
 
-    const categoryLabel = i18next.t(`bag:category.${params.category}`);
+    const pocket = toBagPocket(params.category);
+    const categoryLabel = i18next.t(`bag:category.${pocket}`);
     this.line1Full = i18next.t('safari:pickedItemPocket.line1', {
       name: params.name,
       item: params.item,
@@ -119,7 +121,7 @@ export class PocketTalkMessageUi extends TalkMessageUi {
     this.line2Text.setText('');
     this.endCursor.setVisible(false);
 
-    this.categoryIcon.setTexture(`icon_pocket_${params.category}`);
+    this.categoryIcon.setTexture(`icon_pocket_${pocket}`);
     this.categoryIcon.setScale(ICON_SCALE);
     this.categoryIcon.setVisible(false);
 

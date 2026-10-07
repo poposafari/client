@@ -776,4 +776,94 @@ export const item: TranslationItem = {
     name: 'Metal Alloy',
     description: 'A special metal alloy.\nExpose Duraludon to it to make it evolve.',
   },
+  'normal-gummi': {
+    name: 'Normal Gummi',
+    description:
+      'Throw it in the Safari Zone to raise the catch rate.\nWorks best on Normal-type Pokémon.',
+  },
+  'fire-gummi': {
+    name: 'Fire Gummi',
+    description:
+      'Throw it in the Safari Zone to raise the catch rate.\nWorks best on Fire-type Pokémon.',
+  },
+  'water-gummi': {
+    name: 'Water Gummi',
+    description:
+      'Throw it in the Safari Zone to raise the catch rate.\nWorks best on Water-type Pokémon.',
+  },
+  'grass-gummi': {
+    name: 'Grass Gummi',
+    description:
+      'Throw it in the Safari Zone to raise the catch rate.\nWorks best on Grass-type Pokémon.',
+  },
+  'electric-gummi': {
+    name: 'Electric Gummi',
+    description:
+      'Throw it in the Safari Zone to raise the catch rate.\nWorks best on Electric-type Pokémon.',
+  },
+  'ice-gummi': {
+    name: 'Ice Gummi',
+    description:
+      'Throw it in the Safari Zone to raise the catch rate.\nWorks best on Ice-type Pokémon.',
+  },
+  'fighting-gummi': {
+    name: 'Fighting Gummi',
+    description:
+      'Throw it in the Safari Zone to raise the catch rate.\nWorks best on Fighting-type Pokémon.',
+  },
+  'poison-gummi': {
+    name: 'Poison Gummi',
+    description:
+      'Throw it in the Safari Zone to raise the catch rate.\nWorks best on Poison-type Pokémon.',
+  },
+  'ground-gummi': {
+    name: 'Ground Gummi',
+    description:
+      'Throw it in the Safari Zone to raise the catch rate.\nWorks best on Ground-type Pokémon.',
+  },
+  'flying-gummi': {
+    name: 'Flying Gummi',
+    description:
+      'Throw it in the Safari Zone to raise the catch rate.\nWorks best on Flying-type Pokémon.',
+  },
+  'psychic-gummi': {
+    name: 'Psychic Gummi',
+    description:
+      'Throw it in the Safari Zone to raise the catch rate.\nWorks best on Psychic-type Pokémon.',
+  },
+  'bug-gummi': {
+    name: 'Bug Gummi',
+    description:
+      'Throw it in the Safari Zone to raise the catch rate.\nWorks best on Bug-type Pokémon.',
+  },
+  'rock-gummi': {
+    name: 'Rock Gummi',
+    description:
+      'Throw it in the Safari Zone to raise the catch rate.\nWorks best on Rock-type Pokémon.',
+  },
+  'ghost-gummi': {
+    name: 'Ghost Gummi',
+    description:
+      'Throw it in the Safari Zone to raise the catch rate.\nWorks best on Ghost-type Pokémon.',
+  },
+  'dragon-gummi': {
+    name: 'Dragon Gummi',
+    description:
+      'Throw it in the Safari Zone to raise the catch rate.\nWorks best on Dragon-type Pokémon.',
+  },
+  'dark-gummi': {
+    name: 'Dark Gummi',
+    description:
+      'Throw it in the Safari Zone to raise the catch rate.\nWorks best on Dark-type Pokémon.',
+  },
+  'steel-gummi': {
+    name: 'Steel Gummi',
+    description:
+      'Throw it in the Safari Zone to raise the catch rate.\nWorks best on Steel-type Pokémon.',
+  },
+  'fairy-gummi': {
+    name: 'Fairy Gummi',
+    description:
+      'Throw it in the Safari Zone to raise the catch rate.\nWorks best on Fairy-type Pokémon.',
+  },
 };

@@ -1,13 +1,19 @@
 import { ItemCategory } from '@poposafari/types';
 
-export const BAG_CATEGORIES: ItemCategory[] = ['pokeball', 'candy', 'etc', 'sellable', 'tms_hms', 'key'];
+export type BagPocket = Exclude<ItemCategory, 'gummi'>;
+
+export const BAG_CATEGORIES: BagPocket[] = ['pokeball', 'candy', 'etc', 'sellable', 'tms_hms', 'key'];
+
+export function toBagPocket(category: ItemCategory): BagPocket {
+  return category === 'gummi' ? 'etc' : category;
+}
 
 export interface BagAction {
   key: 'give' | 'use' | 'register' | 'deregister' | 'cancel';
   i18n: string;
 }
 
-export const BAG_ACTIONS: Record<ItemCategory, BagAction[]> = {
+export const BAG_ACTIONS: Record<BagPocket, BagAction[]> = {
   pokeball: [
     { key: 'give', i18n: 'bag:action.give' },
     { key: 'cancel', i18n: 'bag:action.cancel' },

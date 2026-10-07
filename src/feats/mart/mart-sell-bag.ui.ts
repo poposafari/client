@@ -1,7 +1,8 @@
 import { InputManager } from '@poposafari/core';
 import { MasterData } from '@poposafari/core/master.data.ts';
 import { GameScene } from '@poposafari/scenes';
-import { ItemCategory, TEXTSTYLE, TEXTURE } from '@poposafari/types';
+import { TEXTSTYLE, TEXTURE } from '@poposafari/types';
+import { BagPocket } from '@poposafari/feats/bag/bag.constants';
 import {
   BagCategoryIconLayout,
   BagDetailLayout,
@@ -12,7 +13,7 @@ import {
   BaseBagUi,
 } from '@poposafari/feats/bag/base-bag.ui';
 
-const SELL_CATEGORIES: ItemCategory[] = ['pokeball', 'candy', 'etc', 'sellable', 'tms_hms'];
+const SELL_CATEGORIES: BagPocket[] = ['pokeball', 'candy', 'etc', 'sellable', 'tms_hms'];
 
 export class MartSellBagUi extends BaseBagUi {
   private masterData: MasterData;
@@ -26,7 +27,7 @@ export class MartSellBagUi extends BaseBagUi {
     return TEXTURE.BG_MART_SELL;
   }
 
-  protected getCategories(): ItemCategory[] {
+  protected getCategories(): BagPocket[] {
     return SELL_CATEGORIES;
   }
 

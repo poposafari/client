@@ -1668,5 +1668,185 @@
     "sellPrice": 50,
     "sellable": false,
     "tier": "legendary"
+  },
+  "normal-gummi": {
+    "id": "normal-gummi",
+    "buyPrice": 500,
+    "category": "gummi",
+    "comment": "노말 구미",
+    "purchasable": true,
+    "sellPrice": 80,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "fire-gummi": {
+    "id": "fire-gummi",
+    "buyPrice": 500,
+    "category": "gummi",
+    "comment": "불 구미",
+    "purchasable": true,
+    "sellPrice": 80,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "water-gummi": {
+    "id": "water-gummi",
+    "buyPrice": 500,
+    "category": "gummi",
+    "comment": "물 구미",
+    "purchasable": true,
+    "sellPrice": 80,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "grass-gummi": {
+    "id": "grass-gummi",
+    "buyPrice": 500,
+    "category": "gummi",
+    "comment": "풀 구미",
+    "purchasable": true,
+    "sellPrice": 80,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "electric-gummi": {
+    "id": "electric-gummi",
+    "buyPrice": 500,
+    "category": "gummi",
+    "comment": "전기 구미",
+    "purchasable": true,
+    "sellPrice": 80,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "ice-gummi": {
+    "id": "ice-gummi",
+    "buyPrice": 500,
+    "category": "gummi",
+    "comment": "얼음 구미",
+    "purchasable": true,
+    "sellPrice": 80,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "fighting-gummi": {
+    "id": "fighting-gummi",
+    "buyPrice": 500,
+    "category": "gummi",
+    "comment": "격투 구미",
+    "purchasable": true,
+    "sellPrice": 80,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "poison-gummi": {
+    "id": "poison-gummi",
+    "buyPrice": 500,
+    "category": "gummi",
+    "comment": "독 구미",
+    "purchasable": true,
+    "sellPrice": 80,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "ground-gummi": {
+    "id": "ground-gummi",
+    "buyPrice": 500,
+    "category": "gummi",
+    "comment": "땅 구미",
+    "purchasable": true,
+    "sellPrice": 80,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "flying-gummi": {
+    "id": "flying-gummi",
+    "buyPrice": 500,
+    "category": "gummi",
+    "comment": "비행 구미",
+    "purchasable": true,
+    "sellPrice": 80,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "psychic-gummi": {
+    "id": "psychic-gummi",
+    "buyPrice": 500,
+    "category": "gummi",
+    "comment": "에스퍼 구미",
+    "purchasable": true,
+    "sellPrice": 80,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "bug-gummi": {
+    "id": "bug-gummi",
+    "buyPrice": 500,
+    "category": "gummi",
+    "comment": "벌레 구미",
+    "purchasable": true,
+    "sellPrice": 80,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "rock-gummi": {
+    "id": "rock-gummi",
+    "buyPrice": 500,
+    "category": "gummi",
+    "comment": "바위 구미",
+    "purchasable": true,
+    "sellPrice": 80,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "ghost-gummi": {
+    "id": "ghost-gummi",
+    "buyPrice": 500,
+    "category": "gummi",
+    "comment": "고스트 구미",
+    "purchasable": true,
+    "sellPrice": 80,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "dragon-gummi": {
+    "id": "dragon-gummi",
+    "buyPrice": 500,
+    "category": "gummi",
+    "comment": "드래곤 구미",
+    "purchasable": true,
+    "sellPrice": 80,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "dark-gummi": {
+    "id": "dark-gummi",
+    "buyPrice": 500,
+    "category": "gummi",
+    "comment": "악 구미",
+    "purchasable": true,
+    "sellPrice": 80,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "steel-gummi": {
+    "id": "steel-gummi",
+    "buyPrice": 500,
+    "category": "gummi",
+    "comment": "강철 구미",
+    "purchasable": true,
+    "sellPrice": 80,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "fairy-gummi": {
+    "id": "fairy-gummi",
+    "buyPrice": 500,
+    "category": "gummi",
+    "comment": "페어리 구미",
+    "purchasable": true,
+    "sellPrice": 80,
+    "sellable": true,
+    "tier": "rare"
   }
 }
