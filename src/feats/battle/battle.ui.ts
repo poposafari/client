@@ -8,6 +8,7 @@ import { BattleSpriteUi } from './ui/battle-sprite.ui';
 import { BattleInfoUi } from './ui/battle-info.ui';
 import { BattleIdleUi } from './ui/battle-idle.ui';
 import { BattleIdleMessageUi } from './ui/battle-idle-message.ui';
+import { BattleGummiDetailUi } from './ui/battle-gummi-detail.ui';
 import { displayBattleIntro } from './anim/battle-intro';
 import {
   playBallCatch,
@@ -19,9 +20,10 @@ import {
 } from './anim/ball-throw';
 import { EncounterTransition } from '@poposafari/utils/encounter-transition';
 import { getBattleBgmSpeed, refreshBattleSpeed } from './anim/timing';
-import { PLAYER_HUD, resolveBattleTime } from './battle.constants';
-import { BGM, OptionKey, SFX, type PokemonRank } from '@poposafari/types';
+import { GUMMI_MENU, PLAYER_HUD, resolveBattleTime } from './battle.constants';
+import { BGM, OptionKey, SFX, type IMenuItem, type PokemonRank } from '@poposafari/types';
 import { getPokemonI18Name } from '@poposafari/utils';
+import { MenuListUi } from '@poposafari/feats/menu/menu-list.ui';
 
 export class BattleUi {
   private base!: BattleBaseUi;
@@ -29,11 +31,13 @@ export class BattleUi {
   private info!: BattleInfoUi;
   private idle!: BattleIdleUi;
   private idleMessage!: BattleIdleMessageUi;
+  private gummiMenu: MenuListUi | null = null;
+  private gummiDetail: BattleGummiDetailUi | null = null;
 
   private built = false;
   private ctx!: BattleContext;
   private firstIdlePrompt = true;
-  private currentModifiers: import('./battle.types').BattleModifiers = { bait: false, rock: false };
+  private currentModifiers: BattleModifiers = { bait: null, rock: false };
   private pendingTransition: EncounterTransition | null = null;
   private isPlayingIntro = false;
   private timeChangedDuringIntro = false;
@@ -133,6 +137,12 @@ export class BattleUi {
     try {
       this.idle.hide();
     } catch {}
+
+    this.gummiMenu?.hide();
+    this.gummiMenu?.destroy();
+    this.gummiMenu = null;
+    this.gummiDetail?.destroy();
+    this.gummiDetail = null;
   }
 
   async playIntro(): Promise<void> {
@@ -199,6 +209,48 @@ export class BattleUi {
     this.info?.updateRateDisplay(this.currentModifiers);
   }
 
+  setFeedDisabled(disabled: boolean): void {
+    this.idle?.setFeedDisabled(disabled);
+  }
+
+  async pickGummi(gummies: { itemId: string; quantity: number }[]): Promise<string | null> {
+    if (gummies.length === 0) return null;
+    if (!this.gummiMenu) {
+      this.gummiMenu = new MenuListUi(this.scene, this.scene.getInputManager(), {
+        x: GUMMI_MENU.x,
+        y: GUMMI_MENU.y,
+        visibleCount: GUMMI_MENU.visibleCount,
+        itemHeight: 0,
+        showCancel: true,
+      });
+      this.gummiMenu.onCursorMove = (_i, item) => this.focusGummi(item.key);
+    }
+    if (!this.gummiDetail) {
+      this.gummiDetail = new BattleGummiDetailUi(this.scene);
+    }
+    const items: IMenuItem[] = gummies.map(({ itemId, quantity }) => ({
+      key: itemId,
+      label: i18next.t(`item:${itemId}.name`),
+      count: `x${quantity}`,
+    }));
+    this.focusGummi(items[0].key);
+    const selected = await this.gummiMenu.waitForSelect(items);
+    this.gummiMenu.hide();
+    this.gummiDetail.hide();
+    this.info?.clearRatePreview();
+    return selected?.key ?? null;
+  }
+
+  private focusGummi(itemId: string): void {
+    if (itemId === 'cancel') {
+      this.info?.clearRatePreview();
+      this.gummiDetail?.hide();
+      return;
+    }
+    this.info?.previewGummi(this.currentModifiers, itemId);
+    this.gummiDetail?.showItem(itemId);
+  }
+
   /** 루트 커맨드 입력 대기. BattleIdleUi 로 위임. */
   async waitForCommand(): Promise<BattleAction> {
     this.idle.setOnCursorChange((action) => {
@@ -209,8 +261,8 @@ export class BattleUi {
     return result;
   }
 
-  async playFeed(): Promise<void> {
-    await playFeedThrow(this.scene, this.sprite);
+  async playFeed(itemId: string): Promise<void> {
+    await playFeedThrow(this.scene, this.sprite, itemId);
   }
 
   async playMud(): Promise<void> {

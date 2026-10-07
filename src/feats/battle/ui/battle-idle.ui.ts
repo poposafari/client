@@ -31,7 +31,7 @@ export class BattleIdleUi extends BaseUi implements IInputHandler {
 
   private cursorIndex = 0;
   private resolver: ((action: BattleAction) => void) | null = null;
-  private ballDisabled = false;
+  private readonly disabledSlots = [false, false, false, false];
   private onCursorChange: ((action: BattleAction) => void) | null = null;
 
   constructor(scene: GameScene, inputManager: InputManager) {
@@ -131,11 +131,16 @@ export class BattleIdleUi extends BaseUi implements IInputHandler {
   }
 
   setBallDisabled(disabled: boolean): void {
-    this.ballDisabled = disabled;
-    const ballText = this.menuTexts[0];
-    if (ballText) {
-      ballText.setColor(disabled ? TEXTCOLOR.GRAY : TEXTCOLOR.WHITE);
-    }
+    this.setSlotDisabled(0, disabled);
+  }
+
+  setFeedDisabled(disabled: boolean): void {
+    this.setSlotDisabled(1, disabled);
+  }
+
+  private setSlotDisabled(index: number, disabled: boolean): void {
+    this.disabledSlots[index] = disabled;
+    this.menuTexts[index]?.setColor(disabled ? TEXTCOLOR.GRAY : TEXTCOLOR.WHITE);
   }
 
   // ── 내부 ───────────────────────────────────────
@@ -156,7 +161,7 @@ export class BattleIdleUi extends BaseUi implements IInputHandler {
   }
 
   private confirmSelection(): void {
-    if (this.cursorIndex === 0 && this.ballDisabled) {
+    if (this.disabledSlots[this.cursorIndex]) {
       this.scene.getAudio().playEffect(SFX.BUZZER);
       return;
     }

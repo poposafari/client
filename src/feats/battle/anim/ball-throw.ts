@@ -744,11 +744,16 @@ export async function playBallFail(
   wild.y = savedY;
 }
 
-/** FEED 연출: safari_bait 던지기 + 이모트. */
-export async function playFeedThrow(scene: GameScene, sprite: BattleSpriteUi): Promise<void> {
+/** FEED 연출: 고른 구미 아이템 던지기. */
+export async function playFeedThrow(
+  scene: GameScene,
+  sprite: BattleSpriteUi,
+  itemId: string,
+): Promise<void> {
   refreshBattleSpeed(scene);
   const throwItem = sprite.getThrowItem();
-  throwItem.setTexture('safari_bait');
+  const baseScale = throwItem.scaleX;
+  throwItem.setTexture(itemId).setScale(THROW_ITEM.gummiScale);
 
   await sprite.playPlayerBackThrowAnim();
   scene.getAudio().playEffect(SFX.THROW, { rate: getBattleSpeed() });
@@ -766,6 +771,7 @@ export async function playFeedThrow(scene: GameScene, sprite: BattleSpriteUi): P
   sprite.resetPlayerBackFrame();
 
   resetThrowItem(throwItem);
+  throwItem.setScale(baseScale);
 }
 
 /** MUD 연출: safari_rock 던지기 + 야생 shake + 분노 이모트. */

@@ -26,6 +26,7 @@ export const error: TranslationError = {
   SAFARI_WILD_NOT_FOUND: 'やせいポケモンが みつかりません。',
   SAFARI_WILD_ALREADY_CAUGHT: 'このポケモンは すでに つかまえられました。',
   SAFARI_WILD_ALREADY_FLED: 'このポケモンは すでに にげました。',
+  SAFARI_WILD_ALREADY_BAITED: 'このポケモンは すでに グミを たべています。',
   SAFARI_BALL_NOT_FOUND: 'サファリボールが ありません。',
   POKEMON_NOT_FOUND: 'ポケモンが みつかりません。',
   EVOLUTION_NOT_AVAILABLE: 'このポケモンは しんかできません。',

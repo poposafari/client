@@ -25,6 +25,7 @@ export const error: TranslationError = {
   SAFARI_WILD_NOT_FOUND: 'Wild pokemon not found.',
   SAFARI_WILD_ALREADY_CAUGHT: 'This pokemon has already been caught.',
   SAFARI_WILD_ALREADY_FLED: 'This pokemon has already fled.',
+  SAFARI_WILD_ALREADY_BAITED: 'This pokemon is already eating a gummi.',
   SAFARI_BALL_NOT_FOUND: 'You have no safari balls left.',
   POKEMON_NOT_FOUND: 'Pokemon not found.',
   EVOLUTION_NOT_AVAILABLE: 'This pokemon cannot evolve.',

@@ -102,6 +102,20 @@ export const COMMAND_MENU = {
   messageText: { x: -1540, y: -75 },
 };
 
+export const GUMMI_MENU = {
+  x: 1617,
+  y: 476,
+  visibleCount: 5,
+};
+
+export const GUMMI_DETAIL = {
+  y: 405,
+  height: 270,
+  fontSize: 75,
+  icon: { x: -820, scale: 6 },
+  desc: { x: -680, wrapWidth: 1600 },
+};
+
 // ───────── 하단 baseWindow (메시지 영역) ─────────
 export const BASE_WINDOW = {
   x: 0,
@@ -119,6 +133,7 @@ export const THROW_ITEM = {
   endY: -190,
   peakHeight: -310,
   durationMs: 500,
+  gummiScale: 4.2,
 };
 
 export const BALL_REBOUND = {

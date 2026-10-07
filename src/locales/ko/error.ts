@@ -27,6 +27,7 @@ export const error: TranslationError = {
   SAFARI_WILD_NOT_FOUND: '해당 야생 포켓몬을 찾을 수 없습니다.',
   SAFARI_WILD_ALREADY_CAUGHT: '이미 잡힌 포켓몬입니다.',
   SAFARI_WILD_ALREADY_FLED: '이미 도망간 포켓몬입니다.',
+  SAFARI_WILD_ALREADY_BAITED: '이미 구미를 먹고 있는 포켓몬입니다.',
   SAFARI_BALL_NOT_FOUND: '사파리 볼이 부족합니다.',
   POKEMON_NOT_FOUND: '해당 포켓몬을 찾을 수 없습니다.',
   EVOLUTION_NOT_AVAILABLE: '진화할 수 없는 포켓몬입니다.',

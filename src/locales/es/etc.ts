@@ -122,8 +122,8 @@ export const etc: TranslationEtc = {
     'Primero, «Bola» significa lanzar una Safari Ball\npara capturar al Pokémon.',
   s000_tutorial_ball_1:
     'En la Safari, solo usas Safari Balls\npara capturar Pokémon, no combates normales.',
-  s000_tutorial_feed_0: '«Cebo» reduce la probabilidad de que huya,\npero también,',
-  s000_tutorial_feed_1: 'reduce la tasa de captura.\nÚsalo con sensatez.',
+  s000_tutorial_feed_0: '«Cebo» significa lanzar una gominola\npara subir la tasa de captura.',
+  s000_tutorial_feed_1: 'Si la gominola es del mismo tipo\nque el Pokémon, sube todavía más.',
   s000_tutorial_mud_0: '«Barro» aumenta la tasa de captura,\npero',
   s000_tutorial_mud_1: 'también enfada al Pokémon,\naumentando la probabilidad de que huya.',
   s000_tutorial_run_0: '«Huir» significa abandonar el combate\ny escapar a salvo.',

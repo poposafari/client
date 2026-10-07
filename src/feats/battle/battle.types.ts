@@ -1,7 +1,7 @@
 import type { SafariWildInfo } from '@poposafari/scenes/game.scene';
 import type { UserExpReward } from '@poposafari/types';
 
-export type BattleModifiers = { bait: boolean; rock: boolean };
+export type BattleModifiers = { bait: string | null; rock: boolean };
 export type BattleAction = { type: 'ball' } | { type: 'feed' } | { type: 'mud' } | { type: 'run' };
 
 /** POST /api/safari/wilds/:uid/catch 응답 매핑.*/

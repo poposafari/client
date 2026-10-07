@@ -124,8 +124,8 @@ export const etc: TranslationEtc = {
     "D'abord, « Ball » signifie lancer une Safari Ball\npour capturer le Pokémon.",
   s000_tutorial_ball_1:
     'Dans le Safari, vous utilisez seulement des Safari Balls\npour capturer, sans combat classique.',
-  s000_tutorial_feed_0: '« Appât » réduit les chances de fuite\nmais aussi,',
-  s000_tutorial_feed_1: 'il réduit le taux de capture.\nUtilisez-le avec discernement.',
+  s000_tutorial_feed_0: '« Appât » consiste à lancer une gelée\npour augmenter le taux de capture.',
+  s000_tutorial_feed_1: "Une gelée du même type que le Pokémon\nl'augmente encore plus.",
   s000_tutorial_mud_0: '« Boue » augmente le taux de capture,\nmais',
   s000_tutorial_mud_1: 'elle met aussi le Pokémon en colère,\naugmentant les chances de fuite.',
   s000_tutorial_run_0: "« Fuite » signifie abandonner le combat\net s'échapper sans risque.",

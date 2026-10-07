@@ -120,8 +120,8 @@ export const etc: TranslationEtc = {
   s000_tutorial_ball_0: 'First, "Ball" means throwing a Safari Ball\nto catch the Pokémon.',
   s000_tutorial_ball_1:
     'In the Safari, you only use Safari Balls\nto catch Pokémon, not regular battles.',
-  s000_tutorial_feed_0: '"Bait" lowers the chance of fleeing\nbut also,',
-  s000_tutorial_feed_1: 'lowers the catch rate.\nUse it wisely.',
+  s000_tutorial_feed_0: '"Bait" means throwing a Gummi\nto raise the catch rate.',
+  s000_tutorial_feed_1: "A Gummi that matches the Pokémon's type\nraises it even more.",
   s000_tutorial_mud_0: '"Mud" raises the catch rate,\nbut',
   s000_tutorial_mud_1: 'it also makes the Pokémon angry,\nincreasing the chance to flee.',
   s000_tutorial_run_0: '"Run" means giving up the battle\nand escaping safely.',

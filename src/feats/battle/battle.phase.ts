@@ -9,14 +9,18 @@ import { BattleTutorialPhase } from './tutorial/battle-tutorial.phase';
 import { ApiError, BGM, ErrorCode, MAP, OptionKey, SFX } from '@poposafari/types';
 import i18next from '@poposafari/i18n';
 import { screenFadeOut } from '@poposafari/utils/screen-fade';
+import { showApiErrorAsTalk } from '@poposafari/utils';
 import { getBattleBgmSpeed, getBattleSpeed } from './anim/timing';
+
+type ThrowOutcome = 'stay' | 'flee' | 'cancel';
 
 export class BattlePhase implements IGamePhase {
   private readonly ui: BattleUi;
   private state: BattleState = { kind: 'intro' };
-  private modifiers: BattleModifiers = { bait: false, rock: false };
+  private modifiers: BattleModifiers;
   /** 튜토리얼 phase를 첫 idle 진입 시 1회만 push하기 위한 플래그. */
   private tutorialShown = false;
+  private exited = false;
 
   private partySnapshot: PartySnapshotEntry[] = [];
 
@@ -25,6 +29,7 @@ export class BattlePhase implements IGamePhase {
     private readonly ctx: BattleContext,
   ) {
     this.ui = new BattleUi(scene);
+    this.modifiers = { bait: ctx.wild.bait ?? null, rock: ctx.wild.rock };
   }
 
   private isS000Tutorial(): boolean {
@@ -42,6 +47,17 @@ export class BattlePhase implements IGamePhase {
     this.ui.updateSafariBallCount(restored);
   }
 
+  private async ensureItemBag(): Promise<void> {
+    const user = this.scene.getUser();
+    if (!user || user.isItemBagLoaded()) return;
+    try {
+      const bag = await this.scene.getApi().getItemBag();
+      if (bag) user.hydrateItemBag(bag);
+    } catch (e) {
+      if (!this.exited) await showApiErrorAsTalk(this.scene, e);
+    }
+  }
+
   private isBattleTutorialEnabled(): boolean {
     return this.scene.getOption().getOption(OptionKey.BATTLE_TUTORIAL) === 0;
   }
@@ -51,6 +67,7 @@ export class BattlePhase implements IGamePhase {
   }
 
   exit(): void {
+    this.exited = true;
     this.ui.hide();
   }
 
@@ -63,6 +80,8 @@ export class BattlePhase implements IGamePhase {
   }
 
   private async run(): Promise<void> {
+    await this.ensureItemBag();
+    if (this.exited) return;
     await this.ui.show(this.ctx);
     await this.ui.playPreIntro();
     await this.transition({ kind: 'intro' });
@@ -84,6 +103,7 @@ export class BattlePhase implements IGamePhase {
 
       case 'idle': {
         this.ui.setModifiers(this.modifiers);
+        this.ui.setFeedDisabled(this.isFeedDisabled());
 
         if (!this.tutorialShown && this.isBattleTutorialEnabled()) {
           this.tutorialShown = true;
@@ -97,23 +117,12 @@ export class BattlePhase implements IGamePhase {
           case 'ball':
             return this.transition({ kind: 'throwing', action });
           case 'feed': {
-            this.modifiers = { bait: true, rock: false };
-            const fled = await this.handleBaitOrRock('bait');
-            if (fled) {
-              return this.transition({ kind: 'exiting', reason: 'flee_wild' });
-            }
-            this.ui.incrementTurn();
-            return this.transition({ kind: 'idle' });
+            const itemId = await this.ui.pickGummi(this.getOwnedGummies());
+            if (!itemId) return this.transition({ kind: 'idle' });
+            return this.afterThrow(await this.handleFeed(itemId));
           }
-          case 'mud': {
-            this.modifiers = { bait: false, rock: true };
-            const fled = await this.handleBaitOrRock('rock');
-            if (fled) {
-              return this.transition({ kind: 'exiting', reason: 'flee_wild' });
-            }
-            this.ui.incrementTurn();
-            return this.transition({ kind: 'idle' });
-          }
+          case 'mud':
+            return this.afterThrow(await this.handleMud());
           case 'run':
             return this.transition({ kind: 'exiting', reason: 'flee_player' });
         }
@@ -344,39 +353,94 @@ export class BattlePhase implements IGamePhase {
     }
   }
 
-  private async handleBaitOrRock(kind: 'bait' | 'rock'): Promise<boolean> {
-    if (kind === 'bait') {
-      await this.ui.showThrewFeedIdle();
-      await this.ui.playFeed();
-      await this.ui.playWildEat();
-    } else {
-      await this.ui.showThrewMudIdle();
-      await this.ui.playMud();
-      await this.ui.playWildAngry();
-    }
+  private getOwnedGummies(): { itemId: string; quantity: number }[] {
+    return (
+      this.scene.getUser()?.getItemBagByCategory(this.scene.getMasterData(), 'gummi') ?? []
+    ).filter((g) => g.quantity > 0);
+  }
 
-    let result: 'stay' | 'flee' = 'stay';
+  private isFeedDisabled(): boolean {
+    return (
+      this.ctx.locationLabel === 's000' ||
+      this.modifiers.bait !== null ||
+      this.getOwnedGummies().length === 0
+    );
+  }
+
+  private async afterThrow(outcome: ThrowOutcome): Promise<void> {
+    if (outcome === 'flee') {
+      return this.transition({ kind: 'exiting', reason: 'flee_wild' });
+    }
+    if (outcome === 'stay') this.ui.incrementTurn();
+    return this.transition({ kind: 'idle' });
+  }
+
+  private async handleFeed(itemId: string): Promise<ThrowOutcome> {
+    let res;
     try {
-      const api = this.scene.getApi();
-      const res =
-        kind === 'bait'
-          ? await api.safariBait(this.ctx.wild.uid)
-          : await api.safariRock(this.ctx.wild.uid);
-      if (res?.result === 'flee') result = 'flee';
-    } catch {}
-
-    if (kind === 'bait') {
-      await this.ui.showEatingFocusTalk();
-    } else {
-      await this.ui.showAngryTalk();
+      res = await this.scene.getApi().safariBait(this.ctx.wild.uid, itemId);
+    } catch (e) {
+      return this.handleThrowError(e, itemId);
     }
+    if (!res) return this.handleThrowError(null);
 
+    this.scene.getUser()?.updateItemQuantity(res.itemId, res.quantity);
+    if (res.result === 'stay') this.applyModifiers({ bait: res.itemId, rock: false });
+
+    await this.ui.showThrewFeedIdle();
+    await this.ui.playFeed(res.itemId);
+    await this.ui.playWildEat();
+    await this.ui.showEatingFocusTalk();
+    return this.showThrowResult(res.result);
+  }
+
+  private async handleMud(): Promise<ThrowOutcome> {
+    let res;
+    try {
+      res = await this.scene.getApi().safariRock(this.ctx.wild.uid);
+    } catch (e) {
+      return this.handleThrowError(e);
+    }
+    if (!res) return this.handleThrowError(null);
+
+    if (res.result === 'stay') this.applyModifiers({ bait: null, rock: true });
+
+    await this.ui.showThrewMudIdle();
+    await this.ui.playMud();
+    await this.ui.playWildAngry();
+    await this.ui.showAngryTalk();
+    return this.showThrowResult(res.result);
+  }
+
+  private async showThrowResult(result: 'stay' | 'flee'): Promise<ThrowOutcome> {
     if (result === 'flee') {
       await this.ui.showWildFledTalk();
-      return true;
+      return 'flee';
     }
     await this.ui.showWatchingTalk();
-    return false;
+    return 'stay';
+  }
+
+  private async handleThrowError(e: unknown, itemId?: string): Promise<ThrowOutcome> {
+    if (
+      e instanceof ApiError &&
+      (e.code === ErrorCode.SAFARI_WILD_ALREADY_FLED ||
+        e.code === ErrorCode.SAFARI_WILD_ALREADY_CAUGHT)
+    ) {
+      await this.ui.showWildFledTalk();
+      return 'flee';
+    }
+    if (itemId && e instanceof ApiError && e.code === ErrorCode.ITEM_INSUFFICIENT_QUANTITY) {
+      this.scene.getUser()?.updateItemQuantity(itemId, 0);
+    }
+    await showApiErrorAsTalk(this.scene, e);
+    return 'cancel';
+  }
+
+  private applyModifiers(modifiers: BattleModifiers): void {
+    this.modifiers = modifiers;
+    this.ctx.wild.bait = modifiers.bait;
+    this.ctx.wild.rock = modifiers.rock;
   }
 
   /** 디버그/테스트용. */
