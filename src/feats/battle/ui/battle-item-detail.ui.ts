@@ -2,9 +2,9 @@ import type { GameScene } from '@poposafari/scenes/game.scene';
 import { ItemDetailContainer } from '@poposafari/containers/item-detail.container';
 import { DEPTH } from '@poposafari/types';
 import { addWindow } from '@poposafari/utils';
-import { GUMMI_DETAIL } from '../battle.constants';
+import { ITEM_DETAIL } from '../battle.constants';
 
-export class BattleGummiDetailUi extends Phaser.GameObjects.Container {
+export class BattleItemDetailUi extends Phaser.GameObjects.Container {
   private readonly window: GWindow;
   private readonly detail: ItemDetailContainer;
 
@@ -20,9 +20,9 @@ export class BattleGummiDetailUi extends Phaser.GameObjects.Container {
       scene,
       scene.getOption().getWindow(),
       0,
-      GUMMI_DETAIL.y,
+      ITEM_DETAIL.y,
       width,
-      GUMMI_DETAIL.height,
+      ITEM_DETAIL.height,
       3,
       16,
       16,
@@ -30,16 +30,16 @@ export class BattleGummiDetailUi extends Phaser.GameObjects.Container {
       16,
     );
     this.detail = new ItemDetailContainer(scene, {
-      icon: { x: GUMMI_DETAIL.icon.x, y: GUMMI_DETAIL.y, scale: GUMMI_DETAIL.icon.scale },
-      name: { x: 0, y: 0, fontSize: GUMMI_DETAIL.fontSize, visible: false },
+      icon: { x: ITEM_DETAIL.icon.x, y: ITEM_DETAIL.y, scale: ITEM_DETAIL.icon.scale },
+      name: { x: 0, y: 0, fontSize: ITEM_DETAIL.fontSize, visible: false },
       desc: {
-        x: GUMMI_DETAIL.desc.x,
-        y: GUMMI_DETAIL.y,
-        fontSize: GUMMI_DETAIL.fontSize,
+        x: ITEM_DETAIL.desc.x,
+        y: ITEM_DETAIL.y,
+        fontSize: ITEM_DETAIL.fontSize,
         visible: true,
       },
     });
-    this.detail.getDesc().setOrigin(0, 0.5).setWordWrapWidth(GUMMI_DETAIL.desc.wrapWidth);
+    this.detail.getDesc().setOrigin(0, 0.5).setWordWrapWidth(ITEM_DETAIL.desc.wrapWidth);
     this.add([this.window, this.detail]);
   }
 

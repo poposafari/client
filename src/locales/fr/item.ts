@@ -929,4 +929,13 @@ export const item: TranslationItem = {
     description:
       'Lancez-la au Parc Safari pour augmenter le taux de capture.\nPlus efficace sur les Pokémon de type Fée.',
   },
+  mud: {
+    name: 'Boue',
+    description:
+      'Lancez-la au Parc Safari pour augmenter le taux de capture,\nmais le taux de fuite augmente aussi.',
+  },
+  balm: {
+    name: 'Baume',
+    description: 'Lancez-le au Parc Safari pour calmer un Pokémon\net réduire son taux de fuite.',
+  },
 };

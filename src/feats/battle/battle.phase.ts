@@ -3,7 +3,7 @@ import { MAX_POKEMON_BOX_CAPACITY } from '@poposafari/core/user.manager';
 import { GameEvent, type GameScene } from '@poposafari/scenes/game.scene';
 import { BattleUi } from './battle.ui';
 import type { BattleContext, BattleModifiers, BattleState, CatchResult } from './battle.types';
-import { toCatchResult } from './battle.types';
+import { applyItemToModifiers, toCatchResult } from './battle.types';
 import { RewardPhase, type PartySnapshotEntry } from './reward/reward.phase';
 import { BattleTutorialPhase } from './tutorial/battle-tutorial.phase';
 import { ApiError, BGM, ErrorCode, MAP, OptionKey, SFX } from '@poposafari/types';
@@ -29,7 +29,7 @@ export class BattlePhase implements IGamePhase {
     private readonly ctx: BattleContext,
   ) {
     this.ui = new BattleUi(scene);
-    this.modifiers = { bait: ctx.wild.bait ?? null, rock: ctx.wild.rock };
+    this.modifiers = { feed: ctx.wild.feed ?? null, mud: ctx.wild.mud, balm: ctx.wild.balm };
   }
 
   private isS000Tutorial(): boolean {
@@ -104,6 +104,7 @@ export class BattlePhase implements IGamePhase {
       case 'idle': {
         this.ui.setModifiers(this.modifiers);
         this.ui.setFeedDisabled(this.isFeedDisabled());
+        this.ui.setToolDisabled(this.isToolDisabled());
 
         if (!this.tutorialShown && this.isBattleTutorialEnabled()) {
           this.tutorialShown = true;
@@ -117,12 +118,15 @@ export class BattlePhase implements IGamePhase {
           case 'ball':
             return this.transition({ kind: 'throwing', action });
           case 'feed': {
-            const itemId = await this.ui.pickGummi(this.getOwnedGummies());
+            const itemId = await this.ui.pickItem(this.getOwnedGummies());
             if (!itemId) return this.transition({ kind: 'idle' });
             return this.afterThrow(await this.handleFeed(itemId));
           }
-          case 'mud':
-            return this.afterThrow(await this.handleMud());
+          case 'tool': {
+            const itemId = await this.ui.pickItem(this.getToolEntries());
+            if (!itemId) return this.transition({ kind: 'idle' });
+            return this.afterThrow(await this.handleTool(itemId));
+          }
           case 'run':
             return this.transition({ kind: 'exiting', reason: 'flee_player' });
         }
@@ -362,9 +366,31 @@ export class BattlePhase implements IGamePhase {
   private isFeedDisabled(): boolean {
     return (
       this.ctx.locationLabel === 's000' ||
-      this.modifiers.bait !== null ||
+      this.modifiers.feed !== null ||
       this.getOwnedGummies().length === 0
     );
+  }
+
+  private getOwnedTools(): { itemId: string; quantity: number }[] {
+    return (
+      this.scene.getUser()?.getItemBagByCategory(this.scene.getMasterData(), 'tool') ?? []
+    ).filter((t) => t.quantity > 0);
+  }
+
+  private getToolEntries(): { itemId: string; quantity: number; disabled: boolean }[] {
+    return this.getOwnedTools().map(({ itemId, quantity }) => ({
+      itemId,
+      quantity,
+      disabled: this.isToolApplied(itemId),
+    }));
+  }
+
+  private isToolApplied(itemId: string): boolean {
+    return (itemId === 'mud' && this.modifiers.mud) || (itemId === 'balm' && this.modifiers.balm);
+  }
+
+  private isToolDisabled(): boolean {
+    return this.ctx.locationLabel === 's000' || this.getOwnedTools().length === 0;
   }
 
   private async afterThrow(outcome: ThrowOutcome): Promise<void> {
@@ -378,14 +404,15 @@ export class BattlePhase implements IGamePhase {
   private async handleFeed(itemId: string): Promise<ThrowOutcome> {
     let res;
     try {
-      res = await this.scene.getApi().safariBait(this.ctx.wild.uid, itemId);
+      res = await this.scene.getApi().safariFeed(this.ctx.wild.uid, itemId);
     } catch (e) {
       return this.handleThrowError(e, itemId);
     }
     if (!res) return this.handleThrowError(null);
 
     this.scene.getUser()?.updateItemQuantity(res.itemId, res.quantity);
-    if (res.result === 'stay') this.applyModifiers({ bait: res.itemId, rock: false });
+    if (res.result === 'stay')
+      this.applyModifiers(applyItemToModifiers(this.modifiers, res.itemId));
 
     await this.ui.showThrewFeedIdle();
     await this.ui.playFeed(res.itemId);
@@ -394,21 +421,27 @@ export class BattlePhase implements IGamePhase {
     return this.showThrowResult(res.result);
   }
 
-  private async handleMud(): Promise<ThrowOutcome> {
+  private async handleTool(itemId: string): Promise<ThrowOutcome> {
     let res;
     try {
-      res = await this.scene.getApi().safariRock(this.ctx.wild.uid);
+      res = await this.scene.getApi().safariUseItem(this.ctx.wild.uid, itemId);
     } catch (e) {
-      return this.handleThrowError(e);
+      return this.handleThrowError(e, itemId);
     }
     if (!res) return this.handleThrowError(null);
 
-    if (res.result === 'stay') this.applyModifiers({ bait: null, rock: true });
+    this.scene.getUser()?.updateItemQuantity(res.itemId, res.quantity);
+    if (res.result === 'stay')
+      this.applyModifiers(applyItemToModifiers(this.modifiers, res.itemId));
 
-    await this.ui.showThrewMudIdle();
-    await this.ui.playMud();
-    await this.ui.playWildAngry();
-    await this.ui.showAngryTalk();
+    await this.ui.showThrewToolIdle(res.itemId);
+    await this.ui.playTool(res.itemId);
+    if (res.itemId === 'mud') {
+      await this.ui.playWildAngry();
+      await this.ui.showAngryTalk();
+    } else if (res.result === 'stay') {
+      await this.ui.showCalmTalk();
+    }
     return this.showThrowResult(res.result);
   }
 
@@ -439,8 +472,9 @@ export class BattlePhase implements IGamePhase {
 
   private applyModifiers(modifiers: BattleModifiers): void {
     this.modifiers = modifiers;
-    this.ctx.wild.bait = modifiers.bait;
-    this.ctx.wild.rock = modifiers.rock;
+    this.ctx.wild.feed = modifiers.feed;
+    this.ctx.wild.mud = modifiers.mud;
+    this.ctx.wild.balm = modifiers.balm;
   }
 
   /** 디버그/테스트용. */

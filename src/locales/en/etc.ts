@@ -122,8 +122,9 @@ export const etc: TranslationEtc = {
     'In the Safari, you only use Safari Balls\nto catch Pokémon, not regular battles.',
   s000_tutorial_feed_0: '"Bait" means throwing a Gummi\nto raise the catch rate.',
   s000_tutorial_feed_1: "A Gummi that matches the Pokémon's type\nraises it even more.",
-  s000_tutorial_mud_0: '"Mud" raises the catch rate,\nbut',
-  s000_tutorial_mud_1: 'it also makes the Pokémon angry,\nincreasing the chance to flee.',
+  s000_tutorial_tool_0: '"Tool" means throwing Mud or Balm\nto change how the Pokémon behaves.',
+  s000_tutorial_tool_1:
+    'Mud raises both the catch and flee rates,\nwhile Balm lowers the flee rate.',
   s000_tutorial_run_0: '"Run" means giving up the battle\nand escaping safely.',
   deleteAccount_0:
     'Starting a NEW GAME will delete all your\nrecords so far, including your account.',

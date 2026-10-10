@@ -21,7 +21,8 @@ import {
 } from '@poposafari/utils';
 import { isCatchLevelCapped } from '@poposafari/core/level-cap';
 import { partyMemberCaptureBonus, resolvePokemonTier } from '@poposafari/core/party-bonus';
-import type { BattleAction, BattleContext, BattleModifiers } from '../battle.types';
+import { applyItemToModifiers } from '../battle.types';
+import type { BattleContext, BattleModifiers } from '../battle.types';
 import { LOCATION_HUD, PLAYER_HUD, TIMER_HUD, WILD_HUD } from '../battle.constants';
 import { HudTooltipManager } from '@poposafari/feats/overworld/hud-tooltip.manager';
 import i18next from 'i18next';
@@ -78,12 +79,11 @@ export class BattleInfoUi extends Phaser.GameObjects.Container {
   private locationLabel: string = '';
   private currentTime: string = '';
 
-  private battleTurn: number = 1;
   private battleTurnText!: GText;
 
   private timerText!: GText;
   private timerLabel!: GText;
-  private timerWild: BattleContext['wild'] | null = null;
+  private wild: BattleContext['wild'] | null = null;
   private lastTimerLabel = '';
   private timerStage: TimerStage | null = null;
   private timerPulse: Phaser.Tweens.Tween | null = null;
@@ -99,14 +99,16 @@ export class BattleInfoUi extends Phaser.GameObjects.Container {
 
   private tooltipManager?: HudTooltipManager;
   /** catch rate 툴팁이 현재 표시값과 동일한 분해를 보여주도록, 마지막 표시 modifiers를 보관. */
-  private currentModifiers: BattleModifiers = { bait: null, rock: false };
+  private currentModifiers: BattleModifiers = { feed: null, mud: false, balm: false };
   private wildTypes: string[] = [];
 
   private static readonly CAPTURE_RATE_CAP = 0.999;
   private static readonly FLEE_RATE_CAP = 0.9;
   private static readonly GUMMI_MATCH_CAPTURE_MUL = 1.5;
   private static readonly GUMMI_MISMATCH_CAPTURE_MUL = 1.15;
-  private static readonly MUD_MUL = 1.5;
+  private static readonly MUD_CAPTURE_MUL = 1.5;
+  private static readonly MUD_FLEE_MUL = 1.5;
+  private static readonly BALM_FLEE_MUL = 0.7;
 
   private static readonly WILD_NAME_FONT_SIZE = 80;
   private static readonly WILD_NAME_MIN_FONT_SIZE = 44;
@@ -132,6 +134,7 @@ export class BattleInfoUi extends Phaser.GameObjects.Container {
     const scene = this.scene as GameScene;
     const { height } = scene.cameras.main;
     const { width: camW } = scene.cameras.main;
+    this.wild = ctx.wild;
 
     // ── 야생 HUD ───────────────────────────────────
     this.wildHudContainer = addContainer(scene, 0, WILD_HUD.x, height / 2 + WILD_HUD.yOffset);
@@ -284,7 +287,11 @@ export class BattleInfoUi extends Phaser.GameObjects.Container {
     this.rateContainer.add(this.fleeArrowIcon);
 
     this.add(this.rateContainer);
-    this.updateRateDisplay({ bait: ctx.wild.bait ?? null, rock: ctx.wild.rock });
+    this.updateRateDisplay({
+      feed: ctx.wild.feed ?? null,
+      mud: ctx.wild.mud,
+      balm: ctx.wild.balm,
+    });
 
     const tooltipLayer = addContainer(scene, DEPTH.HUD + 2, camW / 2, height / 2);
     this.add(tooltipLayer);
@@ -385,7 +392,6 @@ export class BattleInfoUi extends Phaser.GameObjects.Container {
 
     this.add(this.locationContainer);
 
-    this.timerWild = ctx.wild;
     this.timerLabel = addText(
       scene,
       camW / 2,
@@ -490,11 +496,11 @@ export class BattleInfoUi extends Phaser.GameObjects.Container {
   }
 
   private buildTurnString(): string {
-    return i18next.t('battle:turn', { turn: this.battleTurn });
+    return i18next.t('battle:turn', { turn: this.wild?.turn ?? 1 });
   }
 
   incrementTurn(): void {
-    this.battleTurn++;
+    if (this.wild) this.wild.turn++;
     this.battleTurnText?.setText(this.buildTurnString());
   }
 
@@ -502,7 +508,7 @@ export class BattleInfoUi extends Phaser.GameObjects.Container {
     if (!this.timerText) return;
     if (this.timerStopped) return;
 
-    const expiresAt = this.timerWild?.expiresAt;
+    const expiresAt = this.wild?.expiresAt;
 
     if (expiresAt == null) {
       if (this.timerText.visible) this.setTimerVisible(false);
@@ -647,12 +653,25 @@ export class BattleInfoUi extends Phaser.GameObjects.Container {
   }
 
   private modifierMultipliers(modifiers: BattleModifiers): {
+    feedMul: number;
+    mudCaptureMul: number;
+    mudFleeMul: number;
+    balmFleeMul: number;
     captureMul: number;
     fleeMul: number;
   } {
-    if (modifiers.bait) return { captureMul: this.gummiCaptureMul(modifiers.bait), fleeMul: 1.0 };
-    if (modifiers.rock) return { captureMul: BattleInfoUi.MUD_MUL, fleeMul: BattleInfoUi.MUD_MUL };
-    return { captureMul: 1.0, fleeMul: 1.0 };
+    const feedMul = modifiers.feed ? this.gummiCaptureMul(modifiers.feed) : 1.0;
+    const mudCaptureMul = modifiers.mud ? BattleInfoUi.MUD_CAPTURE_MUL : 1.0;
+    const mudFleeMul = modifiers.mud ? BattleInfoUi.MUD_FLEE_MUL : 1.0;
+    const balmFleeMul = modifiers.balm ? BattleInfoUi.BALM_FLEE_MUL : 1.0;
+    return {
+      feedMul,
+      mudCaptureMul,
+      mudFleeMul,
+      balmFleeMul,
+      captureMul: feedMul * mudCaptureMul,
+      fleeMul: mudFleeMul * balmFleeMul,
+    };
   }
 
   private gummiCaptureMul(itemId: string): number {
@@ -673,8 +692,14 @@ export class BattleInfoUi extends Phaser.GameObjects.Container {
     return { capture, flee };
   }
 
+  private appendRateDelta(result: string, key: string, delta: number): string {
+    const rate = (Math.abs(delta) * 100).toFixed(1);
+    const sign = delta >= 0 ? '+' : '-';
+    return `${result} ${sign} ${i18next.t(key, { rate })}`;
+  }
+
   private buildCatchRateTooltip(): string {
-    const { captureMul } = this.modifierMultipliers(this.currentModifiers);
+    const { feedMul, mudCaptureMul } = this.modifierMultipliers(this.currentModifiers);
     const base = (this.baseCapture * 100).toFixed(1);
 
     let result = i18next.t('battle:catchRateBase', { rate: base });
@@ -684,32 +709,43 @@ export class BattleInfoUi extends Phaser.GameObjects.Container {
       result += ` + ${i18next.t('battle:catchRatePartyBonus', { rate: displayBonus.toFixed(1) })}`;
     }
 
-    const modifierKey = this.currentModifiers.bait
-      ? 'battle:catchRateFeed'
-      : this.currentModifiers.rock
-        ? 'battle:catchRateMud'
-        : null;
-    if (modifierKey) {
-      const delta = this.baseCapture * (captureMul - 1);
-      const rate = (Math.abs(delta) * 100).toFixed(1);
-      const sign = delta >= 0 ? '+' : '-';
-      result += ` ${sign} ${i18next.t(modifierKey, { rate })}`;
+    if (this.currentModifiers.feed) {
+      result = this.appendRateDelta(
+        result,
+        'battle:catchRateFeed',
+        this.baseCapture * (feedMul - 1),
+      );
+    }
+    if (this.currentModifiers.mud) {
+      result = this.appendRateDelta(
+        result,
+        'battle:catchRateMud',
+        this.baseCapture * feedMul * (mudCaptureMul - 1),
+      );
     }
 
     return result;
   }
 
   private buildFleeRateTooltip(): string {
-    const { fleeMul } = this.modifierMultipliers(this.currentModifiers);
+    const { mudFleeMul, balmFleeMul } = this.modifierMultipliers(this.currentModifiers);
     const base = (this.baseFlee * 100).toFixed(1);
 
     let result = i18next.t('battle:fleeRateBase', { rate: base });
 
-    if (this.currentModifiers.rock) {
-      const delta = this.baseFlee * (fleeMul - 1);
-      const rate = (Math.abs(delta) * 100).toFixed(1);
-      const sign = delta >= 0 ? '+' : '-';
-      result += ` ${sign} ${i18next.t('battle:catchRateMud', { rate })}`;
+    if (this.currentModifiers.mud) {
+      result = this.appendRateDelta(
+        result,
+        'battle:catchRateMud',
+        this.baseFlee * (mudFleeMul - 1),
+      );
+    }
+    if (this.currentModifiers.balm) {
+      result = this.appendRateDelta(
+        result,
+        'battle:fleeRateBalm',
+        this.baseFlee * mudFleeMul * (balmFleeMul - 1),
+      );
     }
 
     return result;
@@ -724,29 +760,17 @@ export class BattleInfoUi extends Phaser.GameObjects.Container {
     );
     this.fleeRateText?.setText(i18next.t('battle:fleeRate', { rate: (flee * 100).toFixed(1) }));
     this.clearRatePreview();
-    this.updateWildGummiIcon(modifiers.bait);
+    this.updateWildGummiIcon(modifiers.feed);
   }
 
-  private updateWildGummiIcon(bait: string | null): void {
+  private updateWildGummiIcon(feed: string | null): void {
     if (!this.wildGummiIcon) return;
-    if (bait) this.wildGummiIcon.setTexture(bait);
-    this.wildGummiIcon.setVisible(bait !== null);
+    if (feed) this.wildGummiIcon.setTexture(feed);
+    this.wildGummiIcon.setVisible(feed !== null);
   }
 
-  /**
-   * 커서가 가리키는 액션에 따른 예상 확률 프리뷰를 표시한다.
-   * 현재 확률 → 예상 확률 비교를 보여준다.
-   */
-  updateRatePreview(modifiers: BattleModifiers, hoveredAction: BattleAction): void {
-    if (hoveredAction.type === 'mud') {
-      this.showRatePreview(modifiers, { bait: null, rock: true });
-    } else {
-      this.clearRatePreview();
-    }
-  }
-
-  previewGummi(modifiers: BattleModifiers, itemId: string): void {
-    this.showRatePreview(modifiers, { bait: itemId, rock: false });
+  previewItem(modifiers: BattleModifiers, itemId: string): void {
+    this.showRatePreview(modifiers, applyItemToModifiers(modifiers, itemId));
   }
 
   clearRatePreview(): void {

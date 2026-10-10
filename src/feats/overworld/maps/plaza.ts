@@ -463,6 +463,8 @@ export const p003Config: MapConfig = {
         'dark-gummi',
         'steel-gummi',
         'fairy-gummi',
+        'mud',
+        'balm',
         'move_surf',
         'move_fly',
         'move_ancient-power',

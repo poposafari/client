@@ -126,8 +126,10 @@ export const etc: TranslationEtc = {
     'Dans le Safari, vous utilisez seulement des Safari Balls\npour capturer, sans combat classique.',
   s000_tutorial_feed_0: '« Appât » consiste à lancer une gelée\npour augmenter le taux de capture.',
   s000_tutorial_feed_1: "Une gelée du même type que le Pokémon\nl'augmente encore plus.",
-  s000_tutorial_mud_0: '« Boue » augmente le taux de capture,\nmais',
-  s000_tutorial_mud_1: 'elle met aussi le Pokémon en colère,\naugmentant les chances de fuite.',
+  s000_tutorial_tool_0:
+    '« Outil » consiste à lancer de la boue\nou du baume pour influencer le Pokémon.',
+  s000_tutorial_tool_1:
+    'La boue augmente les taux de capture\net de fuite. Le baume réduit la fuite.',
   s000_tutorial_run_0: "« Fuite » signifie abandonner le combat\net s'échapper sans risque.",
   deleteAccount_0:
     'Lancer une NOUVELLE PARTIE supprimera toutes vos\ndonnées jusqu’ici, y compris votre compte.',

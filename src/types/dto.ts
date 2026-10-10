@@ -182,9 +182,9 @@ export interface CreateUserReq {
   };
 }
 
-// ── 사파리 베잇/락 (POST /api/safari/wilds/:uid/bait|rock) ──
-export type SafariBaitRes = { result: 'flee' | 'stay'; itemId: string; quantity: number };
-export type SafariRockRes = { result: 'flee' | 'stay' };
+// ── 사파리 먹이/도구 (POST /api/safari/wilds/:uid/feed|use) ──
+export type SafariFeedRes = { result: 'flee' | 'stay'; itemId: string; quantity: number };
+export type SafariUseItemRes = { result: 'flee' | 'stay'; itemId: string; quantity: number };
 
 export interface SafariCatchCaughtPokemon {
   id: number;

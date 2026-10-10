@@ -14,8 +14,8 @@ const TUTORIAL_LINES = [
   'etc:s000_tutorial_ball_1',
   'etc:s000_tutorial_feed_0',
   'etc:s000_tutorial_feed_1',
-  'etc:s000_tutorial_mud_0',
-  'etc:s000_tutorial_mud_1',
+  'etc:s000_tutorial_tool_0',
+  'etc:s000_tutorial_tool_1',
   'etc:s000_tutorial_run_0',
 ];
 

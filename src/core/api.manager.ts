@@ -19,8 +19,8 @@ import {
   RestoreFossilRes,
   SafariTicketStatusRes,
   SafariTicketClaimRes,
-  SafariBaitRes,
-  SafariRockRes,
+  SafariFeedRes,
+  SafariUseItemRes,
   SafariCatchRes,
   TownMapEntry,
 } from '@poposafari/types/dto';
@@ -376,16 +376,17 @@ export class ApiManager {
   }
 
   /** FEED: 구미 투척. 구미 1개를 차감하고 {result, itemId, quantity(남은 개수)} 반환. */
-  async safariBait(uid: string, itemId: string): Promise<SafariBaitRes | null> {
-    const res = await this.client.post<ApiResponse<SafariBaitRes>>(`/safari/wilds/${uid}/bait`, {
+  async safariFeed(uid: string, itemId: string): Promise<SafariFeedRes | null> {
+    const res = await this.client.post<ApiResponse<SafariFeedRes>>(`/safari/wilds/${uid}/feed`, {
       itemId,
     });
     return res.data.success ? res.data.data : null;
   }
 
-  /** MUD: 진흙 투척. 서버는 flee 확률만 계산 후 {result:'flee'|'stay'} 반환. */
-  async safariRock(uid: string): Promise<SafariRockRes | null> {
-    const res = await this.client.post<ApiResponse<SafariRockRes>>(`/safari/wilds/${uid}/rock`);
+  async safariUseItem(uid: string, itemId: string): Promise<SafariUseItemRes | null> {
+    const res = await this.client.post<ApiResponse<SafariUseItemRes>>(`/safari/wilds/${uid}/use`, {
+      itemId,
+    });
     return res.data.success ? res.data.data : null;
   }
 

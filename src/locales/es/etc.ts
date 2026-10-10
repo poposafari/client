@@ -124,8 +124,9 @@ export const etc: TranslationEtc = {
     'En la Safari, solo usas Safari Balls\npara capturar Pokémon, no combates normales.',
   s000_tutorial_feed_0: '«Cebo» significa lanzar una gominola\npara subir la tasa de captura.',
   s000_tutorial_feed_1: 'Si la gominola es del mismo tipo\nque el Pokémon, sube todavía más.',
-  s000_tutorial_mud_0: '«Barro» aumenta la tasa de captura,\npero',
-  s000_tutorial_mud_1: 'también enfada al Pokémon,\naumentando la probabilidad de que huya.',
+  s000_tutorial_tool_0:
+    '«Objeto» significa lanzar barro o bálsamo\npara cambiar el estado del Pokémon.',
+  s000_tutorial_tool_1: 'El barro sube las tasas de captura\ny de huida; el bálsamo baja la huida.',
   s000_tutorial_run_0: '«Huir» significa abandonar el combate\ny escapar a salvo.',
   deleteAccount_0:
     'Empezar una NUEVA PARTIDA eliminará todos tus\nregistros hasta ahora, incluida tu cuenta.',

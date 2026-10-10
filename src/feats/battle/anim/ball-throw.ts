@@ -774,27 +774,9 @@ export async function playFeedThrow(
   throwItem.setScale(baseScale);
 }
 
-/** MUD 연출: safari_rock 던지기 + 야생 shake + 분노 이모트. */
+/** MUD 연출: mud 아이콘 던지기 + 야생 shake + 분노 이모트. */
 export async function playMudThrow(scene: GameScene, sprite: BattleSpriteUi): Promise<void> {
-  refreshBattleSpeed(scene);
-  const throwItem = sprite.getThrowItem();
-  throwItem.setTexture('safari_rock');
-
-  await sprite.playPlayerBackThrowAnim();
-  scene.getAudio().playEffect(SFX.THROW, { rate: getBattleSpeed() });
-  throwItem.setVisible(true);
-  await throwParabola(
-    scene,
-    throwItem,
-    THROW_ITEM.startX,
-    THROW_ITEM.startY,
-    THROW_ITEM.endX,
-    THROW_ITEM.endY,
-    THROW_ITEM.peakHeight,
-    THROW_ITEM.durationMs,
-  );
-  sprite.resetPlayerBackFrame();
-  resetThrowItem(throwItem);
+  await playFeedThrow(scene, sprite, 'mud');
 
   // 야생 shake
   const wild = sprite.getWildSprite();

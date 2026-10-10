@@ -866,4 +866,13 @@ export const item: TranslationItem = {
     description:
       'Throw it in the Safari Zone to raise the catch rate.\nWorks best on Fairy-type Pokémon.',
   },
+  mud: {
+    name: 'Mud',
+    description:
+      'Throw it in the Safari Zone to raise the catch rate,\nbut the flee rate rises too.',
+  },
+  balm: {
+    name: 'Balm',
+    description: 'Throw it in the Safari Zone to calm a Pokémon\nand lower its flee rate.',
+  },
 };

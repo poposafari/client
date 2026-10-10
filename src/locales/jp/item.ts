@@ -973,4 +973,12 @@ export const item: TranslationItem = {
     description:
       'サファリゾーンで なげると ほかくりつが あがる。\nフェアリータイプの ポケモンに とくに よく きく。',
   },
+  mud: {
+    name: 'どろ',
+    description: 'サファリゾーンで なげると ほかくりつが あがるが、\nにげる かくりつも あがる。',
+  },
+  balm: {
+    name: 'しずめだま',
+    description: 'サファリゾーンで なげると ポケモンが おちついて\nにげる かくりつが さがる。',
+  },
 };

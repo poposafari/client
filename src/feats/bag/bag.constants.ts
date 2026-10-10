@@ -1,11 +1,11 @@
 import { ItemCategory } from '@poposafari/types';
 
-export type BagPocket = Exclude<ItemCategory, 'gummi'>;
+export type BagPocket = Exclude<ItemCategory, 'gummi' | 'tool'>;
 
 export const BAG_CATEGORIES: BagPocket[] = ['pokeball', 'candy', 'etc', 'sellable', 'tms_hms', 'key'];
 
 export function toBagPocket(category: ItemCategory): BagPocket {
-  return category === 'gummi' ? 'etc' : category;
+  return category === 'gummi' || category === 'tool' ? 'etc' : category;
 }
 
 export interface BagAction {

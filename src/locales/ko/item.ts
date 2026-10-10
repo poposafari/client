@@ -851,4 +851,12 @@ export const item: TranslationItem = {
     name: '페어리 구미',
     description: '사파리존에서 던지면 포획률이 오른다.\n페어리타입 포켓몬에게 특히 잘 듣는다.',
   },
+  mud: {
+    name: '진흙',
+    description: '사파리존에서 던지면 포획률이 오르지만,\n도주율도 함께 오른다.',
+  },
+  balm: {
+    name: '진정환',
+    description: '사파리존에서 던지면 포켓몬이 진정되어\n도주율이 내려간다.',
+  },
 };

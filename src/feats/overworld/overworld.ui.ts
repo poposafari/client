@@ -1039,7 +1039,7 @@ export class OverworldUi extends BaseUi {
     }
 
     // 배틀 중이라도 overworld의 wild 오브젝트만 페이드아웃.
-    // 배틀 UI는 그대로 유지하고, 사용자가 볼/bait/rock을 사용하면 서버가 flee로 응답하는 기획.
+    // 배틀 UI는 그대로 유지하고, 사용자가 볼/feed/mud/balm을 사용하면 서버가 flee로 응답하는 기획.
 
     const pos = { x: obj.getTilePos().x, y: obj.getTilePos().y };
     const sprite = obj.getSprite();

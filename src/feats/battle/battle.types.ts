@@ -1,8 +1,19 @@
 import type { SafariWildInfo } from '@poposafari/scenes/game.scene';
 import type { UserExpReward } from '@poposafari/types';
 
-export type BattleModifiers = { bait: string | null; rock: boolean };
-export type BattleAction = { type: 'ball' } | { type: 'feed' } | { type: 'mud' } | { type: 'run' };
+export type BattleModifiers = { feed: string | null; mud: boolean; balm: boolean };
+export type BattleAction = { type: 'ball' } | { type: 'feed' } | { type: 'tool' } | { type: 'run' };
+
+export function applyItemToModifiers(modifiers: BattleModifiers, itemId: string): BattleModifiers {
+  switch (itemId) {
+    case 'mud':
+      return { ...modifiers, mud: true };
+    case 'balm':
+      return { ...modifiers, balm: true };
+    default:
+      return { ...modifiers, feed: itemId };
+  }
+}
 
 /** POST /api/safari/wilds/:uid/catch 응답 매핑.*/
 export type RewardItem = { itemId: string; quantity: number };

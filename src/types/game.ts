@@ -109,7 +109,15 @@ export interface UserProfile {
 }
 
 export type ItemTier = 'common' | 'rare' | 'epic' | 'legendary';
-export type ItemCategory = 'pokeball' | 'tms_hms' | 'etc' | 'key' | 'candy' | 'sellable' | 'gummi';
+export type ItemCategory =
+  | 'pokeball'
+  | 'tms_hms'
+  | 'etc'
+  | 'key'
+  | 'candy'
+  | 'sellable'
+  | 'gummi'
+  | 'tool';
 export type ItemData = {
   id: string;
   comment: string;

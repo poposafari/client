@@ -1848,5 +1848,25 @@
     "sellPrice": 80,
     "sellable": true,
     "tier": "rare"
+  },
+  "mud": {
+    "id": "mud",
+    "buyPrice": 500,
+    "category": "tool",
+    "comment": "진흙",
+    "purchasable": true,
+    "sellPrice": 80,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "balm": {
+    "id": "balm",
+    "buyPrice": 700,
+    "category": "tool",
+    "comment": "진정환",
+    "purchasable": true,
+    "sellPrice": 80,
+    "sellable": true,
+    "tier": "rare"
   }
 }

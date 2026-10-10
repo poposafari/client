@@ -57,8 +57,10 @@ export interface SafariWildInfo {
   nature: string;
   ability: string;
   caught: number;
-  bait: string | null;
-  rock: boolean;
+  feed: string | null;
+  mud: boolean;
+  balm: boolean;
+  turn: number;
   caughtCount: number;
   /** 클라이언트에서 최초 스폰 시 결정된 좌표. 재진입 시 그대로 재사용. */
   x?: number;

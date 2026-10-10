@@ -18,7 +18,7 @@ import { COMMAND_MENU } from '../battle.constants';
 const LABEL_KEYS = [
   'battle:selectBall',
   'battle:selectFeed',
-  'battle:selectMud',
+  'battle:selectTool',
   'battle:selectRun',
 ] as const;
 
@@ -32,7 +32,6 @@ export class BattleIdleUi extends BaseUi implements IInputHandler {
   private cursorIndex = 0;
   private resolver: ((action: BattleAction) => void) | null = null;
   private readonly disabledSlots = [false, false, false, false];
-  private onCursorChange: ((action: BattleAction) => void) | null = null;
 
   constructor(scene: GameScene, inputManager: InputManager) {
     super(scene, inputManager, DEPTH.MESSAGE_TOP + 1);
@@ -86,13 +85,8 @@ export class BattleIdleUi extends BaseUi implements IInputHandler {
     this.refreshCursor();
   }
 
-  setOnCursorChange(cb: ((action: BattleAction) => void) | null): void {
-    this.onCursorChange = cb;
-  }
-
   waitForInput(): Promise<BattleAction> {
     this.show();
-    this.onCursorChange?.(this.indexToAction(this.cursorIndex));
     return new Promise<BattleAction>((resolve) => {
       this.resolver = resolve;
     });
@@ -138,6 +132,10 @@ export class BattleIdleUi extends BaseUi implements IInputHandler {
     this.setSlotDisabled(1, disabled);
   }
 
+  setToolDisabled(disabled: boolean): void {
+    this.setSlotDisabled(2, disabled);
+  }
+
   private setSlotDisabled(index: number, disabled: boolean): void {
     this.disabledSlots[index] = disabled;
     this.menuTexts[index]?.setColor(disabled ? TEXTCOLOR.GRAY : TEXTCOLOR.WHITE);
@@ -151,7 +149,6 @@ export class BattleIdleUi extends BaseUi implements IInputHandler {
     if (col < 0 || col > 1 || row < 0 || row > 1) return;
     this.cursorIndex = row * 2 + col;
     this.refreshCursor();
-    this.onCursorChange?.(this.indexToAction(this.cursorIndex));
   }
 
   private refreshCursor(): void {
@@ -176,7 +173,7 @@ export class BattleIdleUi extends BaseUi implements IInputHandler {
       case 1:
         return { type: 'feed' };
       case 2:
-        return { type: 'mud' };
+        return { type: 'tool' };
       case 3:
       default:
         return { type: 'run' };

@@ -96,19 +96,19 @@ export const COMMAND_MENU = {
   slots: [
     { x: -260, y: -35 }, // 0: BALL
     { x: -30, y: -35 }, // 1: FEED
-    { x: -260, y: +35 }, // 2: MUD
+    { x: -260, y: +35 }, // 2: TOOL
     { x: -30, y: +35 }, // 3: RUN
   ] as const,
   messageText: { x: -1540, y: -75 },
 };
 
-export const GUMMI_MENU = {
+export const ITEM_MENU = {
   x: 1617,
   y: 476,
   visibleCount: 5,
 };
 
-export const GUMMI_DETAIL = {
+export const ITEM_DETAIL = {
   y: 405,
   height: 270,
   fontSize: 75,

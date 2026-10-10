@@ -357,12 +357,12 @@ export class WildPokemonObject extends MovableObject {
   }
 
   private syncGummiIcon(): void {
-    const bait = this.wild.bait ?? null;
-    if (bait !== this.gummiIconKey) {
-      this.gummiIconKey = bait;
-      if (bait) this.gummiIcon.setTexture(bait);
+    const feed = this.wild.feed ?? null;
+    if (feed !== this.gummiIconKey) {
+      this.gummiIconKey = feed;
+      if (feed) this.gummiIcon.setTexture(feed);
     }
-    const visible = bait !== null && this.name.visible;
+    const visible = feed !== null && this.name.visible;
     this.gummiIcon.setVisible(visible);
     if (!visible) return;
     this.gummiIcon.setPosition(this.name.x, this.name.y - LEVEL_LABEL_OFFSET_Y - GUMMI_ICON_GAP);

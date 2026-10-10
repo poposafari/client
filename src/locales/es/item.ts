@@ -866,4 +866,13 @@ export const item: TranslationItem = {
     description:
       'Lánzala en la Zona Safari para subir la tasa de captura.\nFunciona mejor con Pokémon de tipo Hada.',
   },
+  mud: {
+    name: 'Barro',
+    description:
+      'Lánzalo en la Zona Safari para subir la tasa de captura,\npero también sube la tasa de huida.',
+  },
+  balm: {
+    name: 'Bálsamo',
+    description: 'Lánzalo en la Zona Safari para calmar a un Pokémon\ny bajar su tasa de huida.',
+  },
 };
