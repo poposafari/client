@@ -1,6 +1,6 @@
 import type { MapConfig } from '@poposafari/core/map.registry';
 import { GameScene } from '@poposafari/scenes';
-import { OptionKey, TEXTURE } from '@poposafari/types';
+import { TEXTURE } from '@poposafari/types';
 import { addImage } from '@poposafari/utils';
 import { OVERWORLD_DOOR } from './maps/door';
 
@@ -87,13 +87,6 @@ export class MinimapContainer extends Phaser.GameObjects.Container {
   }
 
   refresh(mapKey: string, tileX: number, tileY: number): void {
-    const option = this.scene.getOption();
-    if (option.getOption(OptionKey.MINIMAP) === 1) {
-      this.setVisible(false);
-      return;
-    }
-    this.setVisible(true);
-
     const g = this.graphics;
     g.clear();
     this.drawBackground(g);

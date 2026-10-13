@@ -45,7 +45,7 @@ const CATEGORY_KEYS: Record<OptionCategory, string[]> = {
     OptionKey.BATTLE_BGM,
     OptionKey.BATTLE_BGM_SPEED,
   ],
-  screen: [LANGUAGE_KEY, OptionKey.WINDOW, OptionKey.MINIMAP],
+  screen: [LANGUAGE_KEY, OptionKey.WINDOW],
   keyboard: [],
 };
 
@@ -466,11 +466,6 @@ export class OptionUi extends BaseUi {
       case OptionKey.PC_TUTORIAL:
         return {
           label: i18next.t('option:pcTutorial'),
-          values: [i18next.t('option:on'), i18next.t('option:off')],
-        };
-      case OptionKey.MINIMAP:
-        return {
-          label: i18next.t('option:minimap'),
           values: [i18next.t('option:on'), i18next.t('option:off')],
         };
       case LANGUAGE_KEY:

@@ -24,7 +24,6 @@ export enum OptionKey {
   BATTLE_BGM = 'battle_bgm',
   BATTLE_BGM_SPEED = 'battle_bgm_speed',
   BATTLE_SPEED = 'battle_speed',
-  MINIMAP = 'minimap',
 }
 
 export enum Language {

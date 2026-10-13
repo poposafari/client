@@ -15,7 +15,6 @@ export const option: TranslationOption = {
   battleBgm: 'Battle BGM',
   battleBgmValue: 'BGM',
   battleBgmSpeed: 'Speed Up Battle BGM',
-  minimap: 'Minimap',
   on: 'On',
   off: 'Off',
   speedNormal: 'Normal',
