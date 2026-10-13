@@ -131,6 +131,7 @@ export class GameScene extends BaseScene {
   private currentSocketUserId: string | null = null;
 
   private gameTimeState: { phase: string; startedAt: number; duration: number } | null = null;
+  private moonPhase: number | null = null;
   private weatherState: {
     mapId: string;
     weather: string;
@@ -244,8 +245,12 @@ export class GameScene extends BaseScene {
     timeOfDay?: string;
     startedAt?: number;
     duration?: number;
+    moonPhase?: number;
   }): void => {
     if (!payload?.timeOfDay) return;
+    if (typeof payload.moonPhase === 'number') {
+      this.moonPhase = payload.moonPhase;
+    }
     if (typeof payload.startedAt === 'number' && typeof payload.duration === 'number') {
       this.gameTimeState = {
         phase: payload.timeOfDay,
@@ -281,6 +286,14 @@ export class GameScene extends BaseScene {
 
   getGameTimeState(): { phase: string; startedAt: number; duration: number } | null {
     return this.gameTimeState;
+  }
+
+  setMoonPhase(phase: number | null): void {
+    this.moonPhase = phase;
+  }
+
+  getMoonPhase(): number | null {
+    return this.moonPhase;
   }
 
   getGameTimeRemainingMs(): number | null {
@@ -462,6 +475,7 @@ export class GameScene extends BaseScene {
     this.clearPendingRoomState();
     this.setCurrentSocketUserId(null);
     this.setGameTimeState(null);
+    this.setMoonPhase(null);
     this.setWeatherState(null);
 
     this.audio.stopBackground();

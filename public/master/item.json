@@ -9,6 +9,166 @@
     "sellable": true,
     "tier": "common"
   },
+  "beast-ball": {
+    "id": "beast-ball",
+    "buyPrice": 3000,
+    "category": "pokeball",
+    "comment": "비스트볼",
+    "purchasable": true,
+    "sellPrice": 150,
+    "sellable": true,
+    "tier": "epic"
+  },
+  "dive-ball": {
+    "id": "dive-ball",
+    "buyPrice": 1000,
+    "category": "pokeball",
+    "comment": "다이브볼",
+    "purchasable": false,
+    "sellPrice": 50,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "dream-ball": {
+    "id": "dream-ball",
+    "buyPrice": 3000,
+    "category": "pokeball",
+    "comment": "드림볼",
+    "purchasable": false,
+    "sellPrice": 150,
+    "sellable": true,
+    "tier": "epic"
+  },
+  "dusk-ball": {
+    "id": "dusk-ball",
+    "buyPrice": 1000,
+    "category": "pokeball",
+    "comment": "다크볼",
+    "purchasable": true,
+    "sellPrice": 50,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "fast-ball": {
+    "id": "fast-ball",
+    "buyPrice": 1500,
+    "category": "pokeball",
+    "comment": "스피드볼",
+    "purchasable": true,
+    "sellPrice": 75,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "friend-ball": {
+    "id": "friend-ball",
+    "buyPrice": 1500,
+    "category": "pokeball",
+    "comment": "프렌드볼",
+    "purchasable": true,
+    "sellPrice": 75,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "heavy-ball": {
+    "id": "heavy-ball",
+    "buyPrice": 1500,
+    "category": "pokeball",
+    "comment": "헤비볼",
+    "purchasable": true,
+    "sellPrice": 75,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "level-ball": {
+    "id": "level-ball",
+    "buyPrice": 1500,
+    "category": "pokeball",
+    "comment": "레벨볼",
+    "purchasable": true,
+    "sellPrice": 75,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "love-ball": {
+    "id": "love-ball",
+    "buyPrice": 1500,
+    "category": "pokeball",
+    "comment": "러브러브볼",
+    "purchasable": true,
+    "sellPrice": 75,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "lure-ball": {
+    "id": "lure-ball",
+    "buyPrice": 1500,
+    "category": "pokeball",
+    "comment": "루어볼",
+    "purchasable": true,
+    "sellPrice": 75,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "moon-ball": {
+    "id": "moon-ball",
+    "buyPrice": 1500,
+    "category": "pokeball",
+    "comment": "문볼",
+    "purchasable": true,
+    "sellPrice": 75,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "nest-ball": {
+    "id": "nest-ball",
+    "buyPrice": 1000,
+    "category": "pokeball",
+    "comment": "네스트볼",
+    "purchasable": true,
+    "sellPrice": 50,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "net-ball": {
+    "id": "net-ball",
+    "buyPrice": 1000,
+    "category": "pokeball",
+    "comment": "넷트볼",
+    "purchasable": true,
+    "sellPrice": 50,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "quick-ball": {
+    "id": "quick-ball",
+    "buyPrice": 1000,
+    "category": "pokeball",
+    "comment": "퀵볼",
+    "purchasable": true,
+    "sellPrice": 50,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "repeat-ball": {
+    "id": "repeat-ball",
+    "buyPrice": 1000,
+    "category": "pokeball",
+    "comment": "리피트볼",
+    "purchasable": true,
+    "sellPrice": 50,
+    "sellable": true,
+    "tier": "rare"
+  },
+  "timer-ball": {
+    "id": "timer-ball",
+    "buyPrice": 1000,
+    "category": "pokeball",
+    "comment": "타이머볼",
+    "purchasable": true,
+    "sellPrice": 50,
+    "sellable": true,
+    "tier": "rare"
+  },
   "safari-zone-ticket": {
     "id": "safari-zone-ticket",
     "buyPrice": 400,
@@ -1438,6 +1598,16 @@
     "sellPrice": 0,
     "sellable": false,
     "tier": "epic"
+  },
+  "gs-ball": {
+    "id": "gs-ball",
+    "buyPrice": 999999999,
+    "category": "key",
+    "comment": "GS볼",
+    "purchasable": true,
+    "sellPrice": 0,
+    "sellable": false,
+    "tier": "legendary"
   },
   "normal-candy": {
     "id": "normal-candy",

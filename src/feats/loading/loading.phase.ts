@@ -25,6 +25,7 @@ import {
   petEmotionAnimKey,
   petEmotionFramePair,
 } from '../overworld/objects/pet-emotion';
+import { BALL_IDS, ballOpenTexture, ballThrowTexture } from '../battle/ball-rules';
 
 import {
   MAP_MASTER_IDS,
@@ -273,6 +274,8 @@ export class LoadingPhase implements IGamePhase {
         this.scene.loadImage(`move_${moveName}`, 'ui/items', `move_${moveKey}`);
       } else if (this.scene.getMasterData().getItemData(item)?.category === 'gummi') {
         this.scene.loadImage(item, 'ui/items/gummies', item);
+      } else if (item.endsWith('-ball')) {
+        this.scene.loadImage(item, 'ui/items/balls', item);
       } else {
         this.scene.loadImage(item, 'ui/items', item);
       }
@@ -838,8 +841,12 @@ export class LoadingPhase implements IGamePhase {
     this.scene.loadAtlas(TEXTURE.TYPES, 'ui', TEXTURE.TYPES, TEXTURE.TYPES);
     this.scene.loadAtlas(TEXTURE.TYPES_EMPTY, 'ui', TEXTURE.TYPES_EMPTY, TEXTURE.TYPES_EMPTY);
 
-    this.scene.loadAtlas(TEXTURE.SAFARI_BALL_THROW, 'ui/battle', 'safari-ball_0', 'safari-ball_0');
-    this.scene.loadImage(TEXTURE.SAFARI_BALL_OPEN, 'ui/battle', 'safari-ball_1');
+    for (const ballId of BALL_IDS) {
+      const throwKey = ballThrowTexture(ballId);
+      const openKey = ballOpenTexture(ballId);
+      this.scene.loadAtlas(throwKey, 'ui/battle/ball', throwKey, throwKey);
+      this.scene.loadImage(openKey, 'ui/battle/ball', openKey);
+    }
 
     this.scene.loadImage(TEXTURE.GROUND_ITEM, 'ui', 'ground_item');
 

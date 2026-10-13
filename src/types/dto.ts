@@ -201,6 +201,7 @@ export interface SafariCatchCaughtPokemon {
   gridNumber: number | null;
   partySlot: number | null;
   ballId: number;
+  friendship: number;
   caughtLocation: string;
 }
 

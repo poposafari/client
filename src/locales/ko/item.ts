@@ -36,6 +36,74 @@ export const item: TranslationItem = {
     name: '하이퍼볼',
     description: '수퍼볼보다도 더욱 포켓몬을 잡기 쉬워진\n매우 성능이 좋은 볼.',
   },
+  'beast-ball': {
+    name: '비스트볼',
+    description: '울트라비스트를 잡기 위해 만들어진\n특별한 볼.',
+  },
+  'dive-ball': {
+    name: '다이브볼',
+    description: '다이빙하는 장소에 있는 포켓몬을\n잡기 쉬운 볼.',
+  },
+  'dream-ball': {
+    name: '드림볼',
+    description: '드림 월드에서 쓰면\n포켓몬을 잡기 쉬워지는 신기한 볼.',
+  },
+  'dusk-ball': {
+    name: '다크볼',
+    description: '밤이나 어두운 장소에서\n포켓몬을 잡기 쉬워지는 볼.',
+  },
+  'fast-ball': {
+    name: '스피드볼',
+    description: '발이 빠른 포켓몬을\n잡기 쉬운 볼.',
+  },
+  'friend-ball': {
+    name: '프렌드볼',
+    description: '잡은 포켓몬이\n금방 친해지는 볼.',
+  },
+  'heavy-ball': {
+    name: '헤비볼',
+    description: '무거운 포켓몬일수록 잡기 쉬운 볼.\n가벼운 포켓몬은 잡기 어렵다.',
+  },
+  'level-ball': {
+    name: '레벨볼',
+    description: '트레이너 레벨보다 레벨이 낮은\n포켓몬일수록 잡기 쉬운 볼.',
+  },
+  'love-ball': {
+    name: '러브러브볼',
+    description: '맨 앞 포켓몬과 같은 종류이면서\n성별이 다른 포켓몬을 잡기 쉬운 볼.',
+  },
+  'lure-ball': {
+    name: '루어볼',
+    description: '물 위에 있는 포켓몬을\n잡기 쉬운 볼.',
+  },
+  'moon-ball': {
+    name: '문볼',
+    description: '달의돌로 진화하는 포켓몬을 잡기 쉬운 볼.\n보름달이 뜬 밤에는 더욱 잡기 쉽다.',
+  },
+  'nest-ball': {
+    name: '네스트볼',
+    description: '레벨이 낮은 포켓몬일수록\n잡기 쉬운 볼.',
+  },
+  'net-ball': {
+    name: '넷트볼',
+    description: '물타입이나 벌레타입 포켓몬을\n잡기 쉬운 볼.',
+  },
+  'quick-ball': {
+    name: '퀵볼',
+    description: '첫 턴에 던지면\n포켓몬을 잡기 쉬운 볼.',
+  },
+  'repeat-ball': {
+    name: '리피트볼',
+    description: '전에 잡은 적이 있는 포켓몬을\n잡기 쉬운 볼.',
+  },
+  'timer-ball': {
+    name: '타이머볼',
+    description: '턴이 지날수록\n포켓몬을 잡기 쉬워지는 볼.',
+  },
+  'gs-ball': {
+    name: 'GS볼',
+    description: '수수께끼의 볼.\n무엇에 쓰는지 알 수 없다.',
+  },
   'occa-berry': {
     name: '오카열매',
     description: '불꽃 타입 포켓몬이 좋아하는 열매.',

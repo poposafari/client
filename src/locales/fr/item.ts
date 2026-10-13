@@ -37,6 +37,78 @@ export const item: TranslationItem = {
     description:
       'Une Poké Ball très performante dont le taux de réussite est supérieur à celui de la Super Ball.',
   },
+  'beast-ball': {
+    name: 'Ultra Ball',
+    description: 'Une Poké Ball spéciale conçue pour capturer les Ultra-Chimères.',
+  },
+  'dive-ball': {
+    name: 'Scuba Ball',
+    description: 'Une Poké Ball plus efficace sur les Pokémon des lieux de plongée.',
+  },
+  'dream-ball': {
+    name: 'Rêve Ball',
+    description: 'Une Poké Ball étrange, plus efficace dans le Monde des Rêves.',
+  },
+  'dusk-ball': {
+    name: 'Sombre Ball',
+    description: 'Une Poké Ball plus efficace la nuit ou dans les endroits sombres.',
+  },
+  'fast-ball': {
+    name: 'Speed Ball',
+    description: 'Une Poké Ball plus efficace sur les Pokémon rapides.',
+  },
+  'friend-ball': {
+    name: 'Copain Ball',
+    description: 'Une Poké Ball qui rend le Pokémon capturé plus amical.',
+  },
+  'heavy-ball': {
+    name: 'Masse Ball',
+    description:
+      'Une Poké Ball plus efficace sur les Pokémon lourds. Elle est peu efficace sur les Pokémon légers.',
+  },
+  'level-ball': {
+    name: 'Niveau Ball',
+    description:
+      'Une Poké Ball plus efficace sur les Pokémon dont le niveau est inférieur à votre niveau de Dresseur.',
+  },
+  'love-ball': {
+    name: 'Love Ball',
+    description:
+      'Une Poké Ball plus efficace sur les Pokémon de la même espèce et de sexe opposé à votre Pokémon de tête.',
+  },
+  'lure-ball': {
+    name: 'Appât Ball',
+    description: 'Une Poké Ball plus efficace sur les Pokémon qui se trouvent sur l’eau.',
+  },
+  'moon-ball': {
+    name: 'Lune Ball',
+    description:
+      'Une Poké Ball plus efficace sur les Pokémon qui évoluent avec une Pierre Lune, et encore plus les nuits de pleine lune.',
+  },
+  'nest-ball': {
+    name: 'Faiblo Ball',
+    description: 'Une Poké Ball plus efficace sur les Pokémon de bas niveau.',
+  },
+  'net-ball': {
+    name: 'Filet Ball',
+    description: 'Une Poké Ball plus efficace sur les Pokémon de type Eau ou Insecte.',
+  },
+  'quick-ball': {
+    name: 'Rapide Ball',
+    description: 'Une Poké Ball plus efficace si elle est utilisée au premier tour.',
+  },
+  'repeat-ball': {
+    name: 'Bis Ball',
+    description: 'Une Poké Ball plus efficace sur les espèces de Pokémon déjà capturées.',
+  },
+  'timer-ball': {
+    name: 'Chrono Ball',
+    description: 'Une Poké Ball de plus en plus efficace au fil des tours.',
+  },
+  'gs-ball': {
+    name: 'GS Ball',
+    description: 'Une Poké Ball mystérieuse. On ignore à quoi elle sert.',
+  },
   'occa-berry': {
     name: 'Baie Chocco',
     description: 'Tenue, cette Baie affaiblit une attaque ennemie super efficace de type Feu.',

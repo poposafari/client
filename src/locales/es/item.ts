@@ -33,6 +33,77 @@ export const item: TranslationItem = {
     description:
       'Una Ball de gran rendimiento que ofrece una tasa\nde captura mayor que la de una Super Ball.',
   },
+  'beast-ball': {
+    name: 'Ente Ball',
+    description: 'Una Poké Ball especial creada\npara atrapar Ultraentes.',
+  },
+  'dive-ball': {
+    name: 'Buceo Ball',
+    description: 'Una Ball más eficaz con Pokémon\nde zonas de buceo.',
+  },
+  'dream-ball': {
+    name: 'Ensueño Ball',
+    description: 'Una Ball extraña que funciona mejor\nen el Mundo Ensueño.',
+  },
+  'dusk-ball': {
+    name: 'Ocaso Ball',
+    description: 'Una Ball más eficaz de noche\no en lugares oscuros.',
+  },
+  'fast-ball': {
+    name: 'Rapid Ball',
+    description: 'Una Ball más eficaz\ncon Pokémon rápidos.',
+  },
+  'friend-ball': {
+    name: 'Amigo Ball',
+    description: 'Una Ball que hace que el Pokémon\ncapturado se encariñe más.',
+  },
+  'heavy-ball': {
+    name: 'Peso Ball',
+    description:
+      'Una Ball más eficaz cuanto más pesa el Pokémon.\nFunciona mal con Pokémon ligeros.',
+  },
+  'level-ball': {
+    name: 'Nivel Ball',
+    description: 'Una Ball más eficaz con Pokémon de nivel\ninferior a tu nivel de Entrenador.',
+  },
+  'love-ball': {
+    name: 'Amor Ball',
+    description:
+      'Más eficaz con Pokémon de la misma especie\ny distinto sexo que tu Pokémon líder.',
+  },
+  'lure-ball': {
+    name: 'Cebo Ball',
+    description: 'Una Ball más eficaz con Pokémon\nque están sobre el agua.',
+  },
+  'moon-ball': {
+    name: 'Luna Ball',
+    description:
+      'Más eficaz con Pokémon que evolucionan con Piedra Lunar.\nAún más eficaz en noches de luna llena.',
+  },
+  'nest-ball': {
+    name: 'Nido Ball',
+    description: 'Una Ball más eficaz cuanto menor\nes el nivel del Pokémon.',
+  },
+  'net-ball': {
+    name: 'Malla Ball',
+    description: 'Una Ball más eficaz con Pokémon\nde tipo Agua o Bicho.',
+  },
+  'quick-ball': {
+    name: 'Veloz Ball',
+    description: 'Una Ball más eficaz\nsi se usa en el primer turno.',
+  },
+  'repeat-ball': {
+    name: 'Acopio Ball',
+    description: 'Una Ball más eficaz con especies\nde Pokémon ya capturadas.',
+  },
+  'timer-ball': {
+    name: 'Turno Ball',
+    description: 'Una Ball que se vuelve más eficaz\ncuantos más turnos pasan.',
+  },
+  'gs-ball': {
+    name: 'GS Ball',
+    description: 'Una Ball misteriosa.\nSe desconoce su utilidad.',
+  },
   'occa-berry': {
     name: 'Baya Caoca',
     description: 'Una baya que gusta a los Pokémon de tipo Fuego.',

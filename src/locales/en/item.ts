@@ -33,6 +33,78 @@ export const item: TranslationItem = {
     description:
       'An ultra-performance Ball that offers a higher\nPokémon catch rate than a Great Ball.',
   },
+  'beast-ball': {
+    name: 'Beast Ball',
+    description: 'A special Poké Ball designed\nto catch Ultra Beasts.',
+  },
+  'dive-ball': {
+    name: 'Dive Ball',
+    description: 'A Poké Ball that works especially well\non Pokémon in diving spots.',
+  },
+  'dream-ball': {
+    name: 'Dream Ball',
+    description: 'A strange Poké Ball that works especially\nwell in the Dream World.',
+  },
+  'dusk-ball': {
+    name: 'Dusk Ball',
+    description: 'A Poké Ball that makes it easier to catch\nPokémon at night or in dark places.',
+  },
+  'fast-ball': {
+    name: 'Fast Ball',
+    description: 'A Poké Ball that makes it easier\nto catch fast Pokémon.',
+  },
+  'friend-ball': {
+    name: 'Friend Ball',
+    description: 'A Poké Ball that makes the caught Pokémon\nmore friendly.',
+  },
+  'heavy-ball': {
+    name: 'Heavy Ball',
+    description:
+      'A Poké Ball that works better on heavier Pokémon.\nIt works poorly on light Pokémon.',
+  },
+  'level-ball': {
+    name: 'Level Ball',
+    description:
+      'A Poké Ball that works better on Pokémon whose\nlevel is lower than your Trainer level.',
+  },
+  'love-ball': {
+    name: 'Love Ball',
+    description:
+      'Works well on Pokémon of the same species\nbut opposite gender as your lead Pokémon.',
+  },
+  'lure-ball': {
+    name: 'Lure Ball',
+    description: 'A Poké Ball that works well\non Pokémon on the water.',
+  },
+  'moon-ball': {
+    name: 'Moon Ball',
+    description:
+      'Works well on Pokémon that evolve with a Moon Stone.\nIt works even better on full moon nights.',
+  },
+  'nest-ball': {
+    name: 'Nest Ball',
+    description: 'A Poké Ball that works better\nthe lower the Pokémon level.',
+  },
+  'net-ball': {
+    name: 'Net Ball',
+    description: 'A Poké Ball that works especially well\non Water- and Bug-type Pokémon.',
+  },
+  'quick-ball': {
+    name: 'Quick Ball',
+    description: 'A Poké Ball that works well\nif used on the first turn.',
+  },
+  'repeat-ball': {
+    name: 'Repeat Ball',
+    description: 'A Poké Ball that works especially well\non Pokémon species caught before.',
+  },
+  'timer-ball': {
+    name: 'Timer Ball',
+    description: 'A Poké Ball that becomes better\nthe more turns pass.',
+  },
+  'gs-ball': {
+    name: 'GS Ball',
+    description: 'A mysterious Poké Ball.\nIts purpose is unknown.',
+  },
   'occa-berry': {
     name: 'Occa Berry',
     description: 'A Berry that Fire-type Pokémon like.',

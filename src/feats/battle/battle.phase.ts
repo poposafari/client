@@ -11,6 +11,7 @@ import i18next from '@poposafari/i18n';
 import { screenFadeOut } from '@poposafari/utils/screen-fade';
 import { showApiErrorAsTalk } from '@poposafari/utils';
 import { getBattleBgmSpeed, getBattleSpeed } from './anim/timing';
+import { BALL_IDS, SAFARI_BALL_ID } from './ball-rules';
 
 type ThrowOutcome = 'stay' | 'flee' | 'cancel';
 
@@ -38,13 +39,17 @@ export class BattlePhase implements IGamePhase {
     );
   }
 
-  private restoreSafariBall(): void {
+  private restoreBall(ballId: string): void {
     const user = this.scene.getUser();
     if (!user) return;
-    const entry = user.getItemBag()?.get('safari-ball');
-    const restored = (entry?.quantity ?? 0) + 1;
-    user.updateItemQuantity('safari-ball', restored);
-    this.ui.updateSafariBallCount(restored);
+    user.updateItemQuantity(ballId, user.getItemQuantity(ballId) + 1);
+    this.refreshBallHud();
+  }
+
+  private refreshBallHud(): void {
+    const user = this.scene.getUser();
+    const ballId = user?.getLastBallId() ?? SAFARI_BALL_ID;
+    this.ui.updateBallHud(ballId, user?.getItemQuantity(ballId) ?? 0);
   }
 
   private async ensureItemBag(): Promise<void> {
@@ -103,6 +108,7 @@ export class BattlePhase implements IGamePhase {
 
       case 'idle': {
         this.ui.setModifiers(this.modifiers);
+        this.ui.setBallDisabled(this.isBallDisabled());
         this.ui.setFeedDisabled(this.isFeedDisabled());
         this.ui.setToolDisabled(this.isToolDisabled());
 
@@ -115,8 +121,11 @@ export class BattlePhase implements IGamePhase {
         await this.ui.showIdlePrompt();
         const action = await this.ui.waitForCommand();
         switch (action.type) {
-          case 'ball':
-            return this.transition({ kind: 'throwing', action });
+          case 'ball': {
+            const ballId = await this.ui.pickItem(this.getBallEntries());
+            if (!ballId) return this.transition({ kind: 'idle' });
+            return this.transition({ kind: 'throwing', ballId });
+          }
           case 'feed': {
             const itemId = await this.ui.pickItem(this.getOwnedGummies());
             if (!itemId) return this.transition({ kind: 'idle' });
@@ -134,13 +143,14 @@ export class BattlePhase implements IGamePhase {
       }
 
       case 'throwing': {
+        const { ballId } = next;
         const user = this.scene.getUser();
         if (user) {
-          user.decreaseItemQuantity('safari-ball', 1);
-          const entry = user.getItemBag()?.get('safari-ball');
-          this.ui.updateSafariBallCount(entry?.quantity ?? 0);
+          user.decreaseItemQuantity(ballId, 1);
+          user.setLastBallId(ballId);
         }
-        await this.ui.showUsedBallMessage();
+        this.refreshBallHud();
+        await this.ui.showUsedBallMessage(ballId);
 
         // 캡쳐 직전 파티 스냅샷 (Reward UI 의 파티 EXP 연출용)
         this.partySnapshot = (this.scene.getUser()?.getParty() ?? []).map((p) => ({
@@ -157,7 +167,9 @@ export class BattlePhase implements IGamePhase {
         // API 호출을 애니메이션 전에 수행하여 결과에 따라 shake 횟수를 결정한다.
         let outcome: CatchResult;
         try {
-          const res = await this.scene.getApi().safariCatch(this.ctx.wild.uid);
+          const res = await this.scene
+            .getApi()
+            .safariCatch(this.ctx.wild.uid, ballId, this.ctx.wild.spawnTile);
           const user = this.scene.getUser();
           const party = user?.getParty();
           if (user && party && party.length > 0 && res?.partyFriendship?.length) {
@@ -171,7 +183,7 @@ export class BattlePhase implements IGamePhase {
           outcome = res ? toCatchResult(res) : { kind: 'fail' };
         } catch (e) {
           if (e instanceof ApiError && e.code === ErrorCode.POKEMON_BOX_FULL) {
-            this.restoreSafariBall();
+            this.restoreBall(ballId);
             this.scene.getUser()?.setPokemonBoxCount(MAX_POKEMON_BOX_CAPACITY);
             await this.scene.getMessage('talk').showMessage(i18next.t('safari:boxFull'));
           }
@@ -179,16 +191,16 @@ export class BattlePhase implements IGamePhase {
         }
 
         if (outcome.kind === 'level_cap') {
-          await this.ui.playBallReboundAnim();
-          this.restoreSafariBall();
+          await this.ui.playBallReboundAnim(ballId);
+          this.restoreBall(ballId);
           await this.ui.showLevelCapTalk();
           return this.transition({ kind: 'idle' });
         }
 
         const shakeCount = outcome.kind === 'caught' ? 3 : Math.floor(Math.random() * 4);
-        await this.ui.playBallThrow(shakeCount);
+        await this.ui.playBallThrow(ballId, shakeCount);
 
-        return this.transition({ kind: 'result', outcome });
+        return this.transition({ kind: 'result', outcome, ballId });
       }
 
       case 'result': {
@@ -231,7 +243,7 @@ export class BattlePhase implements IGamePhase {
                 pokedexId: pokemon.pokedexId,
                 level: pokemon.level,
                 exp: 0,
-                friendship: 0,
+                friendship: pokemon.friendship,
                 gender: pokemon.gender,
                 isShiny: pokemon.isShiny,
                 nickname: pokemon.nickname,
@@ -263,7 +275,7 @@ export class BattlePhase implements IGamePhase {
               ballId: pokemon.ballId,
               caughtLocation: pokemon.caughtLocation,
               caughtAt: new Date().toISOString(),
-              friendship: 0,
+              friendship: pokemon.friendship,
             });
             user?.adjustPokemonBoxCount(1);
           }
@@ -311,13 +323,13 @@ export class BattlePhase implements IGamePhase {
         if (next.outcome.kind === 'flee') {
           // "안돼! 볼에서 나와버렸다!" → "{name} 도망쳤다!" → 배틀 종료.
 
-          await this.ui.playBallFailAnim();
+          await this.ui.playBallFailAnim(next.ballId);
           await this.ui.showBallEscapeTalk();
           await this.ui.showWildFledTalk();
           return this.transition({ kind: 'exiting', reason: 'flee_wild' });
         }
         // fail: "볼에서 나와버렸다!" → "상황을 살피고 있다." → idle 복귀.
-        await this.ui.playBallFailAnim();
+        await this.ui.playBallFailAnim(next.ballId);
         await this.ui.showBallEscapeTalk();
         await this.ui.showWatchingTalk();
         this.ui.incrementTurn();
@@ -355,6 +367,19 @@ export class BattlePhase implements IGamePhase {
         return;
       }
     }
+  }
+
+  private getBallEntries(): { itemId: string; quantity: number; disabled: boolean }[] {
+    const user = this.scene.getUser();
+    const ballIds = this.ctx.locationLabel === 's000' ? [SAFARI_BALL_ID] : BALL_IDS;
+    return ballIds.map((itemId) => {
+      const quantity = user?.getItemQuantity(itemId) ?? 0;
+      return { itemId, quantity, disabled: quantity <= 0 };
+    });
+  }
+
+  private isBallDisabled(): boolean {
+    return this.getBallEntries().every((e) => e.disabled);
   }
 
   private getOwnedGummies(): { itemId: string; quantity: number }[] {

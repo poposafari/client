@@ -14,6 +14,7 @@ import {
 } from '@poposafari/types';
 import { MasterData } from './master.data.ts';
 import { PC_GRID_PER_BOX, PC_MAX_BOX } from '@poposafari/feats/pc/pc.const';
+import { SAFARI_BALL_ID } from '@poposafari/feats/battle/ball-rules';
 
 export interface ItemBagEntry {
   quantity: number;
@@ -68,6 +69,8 @@ export class UserManager {
   /** 현재 파도타기를 시전 중인 파티 포켓몬의 DB id. SURF 상태일 때만 유효. */
   private activeSurfPokemonId: number | null = null;
 
+  private lastBallId: string = SAFARI_BALL_ID;
+
   private partyListeners: Array<(party: GetMeRes['party']) => void> = [];
 
   constructor() {}
@@ -96,6 +99,7 @@ export class UserManager {
     this.runningToggle = false;
     this.overworldDirection = OverworldDirection.DOWN;
     this.activeSurfPokemonId = null;
+    this.lastBallId = SAFARI_BALL_ID;
 
     this.partyListeners = [];
   }
@@ -430,5 +434,13 @@ export class UserManager {
 
   setActiveSurfPokemonId(id: number | null): void {
     this.activeSurfPokemonId = id;
+  }
+
+  getLastBallId(): string {
+    return this.lastBallId;
+  }
+
+  setLastBallId(ballId: string): void {
+    this.lastBallId = ballId;
   }
 }

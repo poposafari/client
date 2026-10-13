@@ -187,6 +187,9 @@ export class OverworldEntryPhase implements IGamePhase {
           y: payload.lastLocation.y,
         };
       }
+      if (typeof payload.moonPhase === 'number') {
+        this.scene.setMoonPhase(payload.moonPhase);
+      }
       if (payload.timeOfDay) {
         DayNightFilter.setTimeOfDay(DayNightFilter.timeOfDayToValue(payload.timeOfDay));
         if (

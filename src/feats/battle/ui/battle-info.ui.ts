@@ -26,6 +26,7 @@ import type { BattleContext, BattleModifiers } from '../battle.types';
 import { LOCATION_HUD, PLAYER_HUD, TIMER_HUD, WILD_HUD } from '../battle.constants';
 import { HudTooltipManager } from '@poposafari/feats/overworld/hud-tooltip.manager';
 import i18next from 'i18next';
+import { SAFARI_BALL_ID, ballCaptureMul, isBallId, type BallContext } from '../ball-rules';
 
 const TIME_I18N_KEY: Record<string, string> = {
   dawn: 'etc:timeDawn',
@@ -128,13 +129,12 @@ export class BattleInfoUi extends Phaser.GameObjects.Container {
     scene.add.existing(this);
   }
 
-  private safariBallCount = 0;
-
   build(ctx: BattleContext): void {
     const scene = this.scene as GameScene;
     const { height } = scene.cameras.main;
     const { width: camW } = scene.cameras.main;
     this.wild = ctx.wild;
+    this.locationLabel = ctx.locationLabel;
 
     // ── 야생 HUD ───────────────────────────────────
     this.wildHudContainer = addContainer(scene, 0, WILD_HUD.x, height / 2 + WILD_HUD.yOffset);
@@ -303,26 +303,25 @@ export class BattleInfoUi extends Phaser.GameObjects.Container {
     this.playerHudContainer = addContainer(scene, 0, PLAYER_HUD.x, height / 2 + PLAYER_HUD.yOffset);
 
     const playerBox = addImage(scene, 'databox_safari', undefined, +50, 0).setScale(3.2);
+    const user = scene.getUser();
+    const lastBallId = user?.getLastBallId() ?? SAFARI_BALL_ID;
     this.playerSafariTitle = addText(
       scene,
       -250,
       -60,
-      i18next.t('battle:safariBall'),
+      i18next.t(`item:${lastBallId}.name`),
       75,
       '100',
       'left',
       TEXTSTYLE.BLACK,
       TEXTSHADOW.GRAY,
     );
-    const user = scene.getUser();
-    const bagEntry = user?.getItemBag()?.get('safari-ball');
-    this.safariBallCount = bagEntry?.quantity ?? 0;
 
     this.playerLeftSafari = addText(
       scene,
       -250,
       +0,
-      i18next.t('battle:safariLeft', { count: this.safariBallCount }),
+      i18next.t('battle:safariLeft', { count: user?.getItemQuantity(lastBallId) ?? 0 }),
       75,
       '100',
       'left',
@@ -359,7 +358,6 @@ export class BattleInfoUi extends Phaser.GameObjects.Container {
     const rightEdge = camW - 30; // 화면 우측 끝에서 30px 여백
     this.locationContainer = addContainer(scene, 0, rightEdge, height / 2 + LOCATION_HUD.yOffset);
 
-    this.locationLabel = ctx.locationLabel;
     this.currentTime = DayNightFilter.getCurrentTimeLabel();
 
     this.locationText = addText(
@@ -578,6 +576,7 @@ export class BattleInfoUi extends Phaser.GameObjects.Container {
     this.currentTime = timeOfDay;
     this.locationText?.setText(this.buildLocationString());
     this.fitLocationBesideTimer();
+    this.updateRateDisplay(this.currentModifiers);
   };
 
   show(): void {
@@ -592,13 +591,9 @@ export class BattleInfoUi extends Phaser.GameObjects.Container {
     this.partyList?.refresh();
   }
 
-  updateSafariBallCount(count: number): void {
-    this.safariBallCount = count;
+  updateBallHud(ballId: string, count: number): void {
+    this.playerSafariTitle.setText(i18next.t(`item:${ballId}.name`));
     this.playerLeftSafari.setText(i18next.t('battle:safariLeft', { count }));
-  }
-
-  getSafariBallCount(): number {
-    return this.safariBallCount;
   }
 
   // Step 3 인트로 연출에서 사용.
@@ -681,21 +676,68 @@ export class BattleInfoUi extends Phaser.GameObjects.Container {
       : BattleInfoUi.GUMMI_MISMATCH_CAPTURE_MUL;
   }
 
-  private computeRates(modifiers: BattleModifiers): { capture: number; flee: number } {
+  private currentBallId(): string {
+    return (this.scene as GameScene).getUser()?.getLastBallId() ?? SAFARI_BALL_ID;
+  }
+
+  private buildBallContext(): BallContext | null {
+    const wild = this.wild;
+    if (!wild) return null;
+    const scene = this.scene as GameScene;
+    const user = scene.getUser();
+    const data = scene.getMasterData().getPokemonData(wild.pokedexId);
+    let lead: { pokedexId: string; gender: number; partySlot: number } | null = null;
+    for (const p of user?.getParty() ?? []) {
+      if (p.partySlot === null) continue;
+      if (!lead || p.partySlot < lead.partySlot) {
+        lead = { pokedexId: p.pokedexId, gender: p.gender, partySlot: p.partySlot };
+      }
+    }
+    return {
+      pokedexId: wild.pokedexId,
+      level: wild.level,
+      gender: wild.gender,
+      turn: wild.turn,
+      types: [data?.type1 ?? null, data?.type2 ?? null],
+      weightKg: Number(data?.weight_kg ?? 0),
+      trainerLevel: user?.getProfile().trainer.level ?? 1,
+      lead: lead ? { pokedexId: lead.pokedexId, gender: lead.gender } : null,
+      caughtBefore: user?.isPokedexRegistered(wild.pokedexId) ?? false,
+      mapId: this.locationLabel,
+      timeOfDay: scene.getGameTimeState()?.phase ?? DayNightFilter.getCurrentTimeLabel(),
+      moonPhase: scene.getMoonPhase() ?? 0,
+      spawnTile: wild.spawnTile ?? null,
+    };
+  }
+
+  private ballMul(ballId: string): number {
+    const ctx = this.buildBallContext();
+    return ctx ? ballCaptureMul(ballId, ctx) : 1;
+  }
+
+  private computeRates(
+    modifiers: BattleModifiers,
+    ballId: string,
+  ): { capture: number; flee: number } {
     const { captureMul, fleeMul } = this.modifierMultipliers(modifiers);
 
     const capture = Math.min(
-      this.baseCapture * captureMul + this.partyBonus,
+      (this.baseCapture * captureMul + this.partyBonus) * this.ballMul(ballId),
       BattleInfoUi.CAPTURE_RATE_CAP,
     );
     const flee = Math.min(this.baseFlee * fleeMul, BattleInfoUi.FLEE_RATE_CAP);
     return { capture, flee };
   }
 
-  private appendRateDelta(result: string, key: string, delta: number): string {
+  private appendRateDelta(
+    result: string,
+    key: string,
+    delta: number,
+    vars: Record<string, string> = {},
+  ): string {
     const rate = (Math.abs(delta) * 100).toFixed(1);
     const sign = delta >= 0 ? '+' : '-';
-    return `${result} ${sign} ${i18next.t(key, { rate })}`;
+    return `${result} ${sign} ${i18next.t(key, { ...vars, rate })}`;
   }
 
   private buildCatchRateTooltip(): string {
@@ -722,6 +764,15 @@ export class BattleInfoUi extends Phaser.GameObjects.Container {
         'battle:catchRateMud',
         this.baseCapture * feedMul * (mudCaptureMul - 1),
       );
+    }
+
+    const ballId = this.currentBallId();
+    const ballMul = this.ballMul(ballId);
+    if (ballMul !== 1) {
+      const beforeBall = this.baseCapture * feedMul * mudCaptureMul + this.partyBonus;
+      result = this.appendRateDelta(result, 'battle:catchRateBall', beforeBall * (ballMul - 1), {
+        ball: i18next.t(`item:${ballId}.name`),
+      });
     }
 
     return result;
@@ -754,7 +805,7 @@ export class BattleInfoUi extends Phaser.GameObjects.Container {
   /** 현재 modifiers 기반으로 확률 표시를 갱신한다. */
   updateRateDisplay(modifiers: BattleModifiers): void {
     this.currentModifiers = modifiers;
-    const { capture, flee } = this.computeRates(modifiers);
+    const { capture, flee } = this.computeRates(modifiers, this.currentBallId());
     this.catchRateText?.setText(
       i18next.t('battle:catchRate', { rate: (capture * 100).toFixed(1) }),
     );
@@ -770,7 +821,12 @@ export class BattleInfoUi extends Phaser.GameObjects.Container {
   }
 
   previewItem(modifiers: BattleModifiers, itemId: string): void {
-    this.showRatePreview(modifiers, applyItemToModifiers(modifiers, itemId));
+    const ballId = this.currentBallId();
+    const current = this.computeRates(modifiers, ballId);
+    const preview = isBallId(itemId)
+      ? this.computeRates(modifiers, itemId)
+      : this.computeRates(applyItemToModifiers(modifiers, itemId), ballId);
+    this.showRatePreview(current, preview);
   }
 
   clearRatePreview(): void {
@@ -780,9 +836,10 @@ export class BattleInfoUi extends Phaser.GameObjects.Container {
     this.fleeArrowIcon?.setVisible(false);
   }
 
-  private showRatePreview(modifiers: BattleModifiers, previewModifiers: BattleModifiers): void {
-    const current = this.computeRates(modifiers);
-    const preview = this.computeRates(previewModifiers);
+  private showRatePreview(
+    current: { capture: number; flee: number },
+    preview: { capture: number; flee: number },
+  ): void {
     const capDiff = preview.capture - current.capture;
     const fleeDiff = preview.flee - current.flee;
 

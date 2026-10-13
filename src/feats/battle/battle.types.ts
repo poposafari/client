@@ -41,6 +41,7 @@ export interface CaughtPokemon {
   gridNumber: number | null;
   partySlot: number | null;
   ballId: number;
+  friendship: number;
   caughtLocation: string;
 }
 
@@ -60,8 +61,8 @@ export type BattleState =
   | { kind: 'intro' }
   | { kind: 'appear' }
   | { kind: 'idle' }
-  | { kind: 'throwing'; action: BattleAction }
-  | { kind: 'result'; outcome: CatchResult }
+  | { kind: 'throwing'; ballId: string }
+  | { kind: 'result'; outcome: CatchResult; ballId: string }
   | { kind: 'exiting'; reason: 'catch' | 'flee_wild' | 'flee_player' };
 
 /** BattlePhase 진입 시 오버월드로부터 넘겨받는 컨텍스트. */

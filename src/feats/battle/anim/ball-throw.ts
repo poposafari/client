@@ -11,8 +11,11 @@ import {
 } from '../battle.constants';
 import { resolveCryKey } from '@poposafari/core/master.data.ts';
 import { delay, getBattleSpeed, refreshBattleSpeed, scaled, tweenAsync } from './timing';
+import { ballOpenTexture, ballThrowTexture } from '../ball-rules';
 
-const BALL_THROW_ANIM_KEY = 'battle_ball_throw';
+function ballThrowAnimKey(ballId: string): string {
+  return `battle_ball_throw_${ballId}`;
+}
 
 const ENTER_ANIM_SPEED = 1.35;
 
@@ -366,10 +369,12 @@ async function playBallExitParticles(scene: GameScene, sprite: BattleSpriteUi): 
   particles.forEach((p) => p.img.destroy());
 }
 
-function ensureBallThrowAnim(scene: GameScene): void {
-  if (scene.anims.exists(BALL_THROW_ANIM_KEY)) return;
+function ensureBallThrowAnim(scene: GameScene, ballId: string): void {
+  const animKey = ballThrowAnimKey(ballId);
+  if (scene.anims.exists(animKey)) return;
+  const throwKey = ballThrowTexture(ballId);
   const frameNames = scene.textures
-    .get(TEXTURE.SAFARI_BALL_THROW)
+    .get(throwKey)
     .getFrameNames()
     .filter((name) => name !== '__BASE')
     .sort((a, b) => {
@@ -379,23 +384,27 @@ function ensureBallThrowAnim(scene: GameScene): void {
       return na - nb;
     });
   scene.anims.create({
-    key: BALL_THROW_ANIM_KEY,
-    frames: frameNames.map((frame) => ({ key: TEXTURE.SAFARI_BALL_THROW, frame })),
+    key: animKey,
+    frames: frameNames.map((frame) => ({ key: throwKey, frame })),
     frameRate: 30,
     repeat: -1,
   });
 }
 
-async function throwBallToWild(scene: GameScene, sprite: BattleSpriteUi): Promise<void> {
+async function throwBallToWild(
+  scene: GameScene,
+  sprite: BattleSpriteUi,
+  ballId: string,
+): Promise<void> {
   const throwItem = sprite.getThrowItem();
 
-  ensureBallThrowAnim(scene);
-  throwItem.setTexture(TEXTURE.SAFARI_BALL_THROW);
+  ensureBallThrowAnim(scene, ballId);
+  throwItem.setTexture(ballThrowTexture(ballId));
 
   await sprite.playPlayerBackThrowAnim();
   scene.getAudio().playEffect(SFX.THROW, { rate: getBattleSpeed() });
   throwItem.setVisible(true);
-  throwItem.play(BALL_THROW_ANIM_KEY);
+  throwItem.play(ballThrowAnimKey(ballId));
   throwItem.anims.timeScale = getBattleSpeed();
 
   await throwParabola(
@@ -411,7 +420,11 @@ async function throwBallToWild(scene: GameScene, sprite: BattleSpriteUi): Promis
   sprite.resetPlayerBackFrame();
 }
 
-export async function playBallRebound(scene: GameScene, sprite: BattleSpriteUi): Promise<void> {
+export async function playBallRebound(
+  scene: GameScene,
+  sprite: BattleSpriteUi,
+  ballId: string,
+): Promise<void> {
   refreshBattleSpeed(scene);
   const throwItem = sprite.getThrowItem();
   const wild = sprite.getWildSprite();
@@ -419,7 +432,7 @@ export async function playBallRebound(scene: GameScene, sprite: BattleSpriteUi):
   const wildBaseX = wild.x;
   const shadowBaseX = wildShadow.x;
 
-  await throwBallToWild(scene, sprite);
+  await throwBallToWild(scene, sprite, ballId);
   scene.getAudio().playEffect(SFX.BALL_DROP, { rate: getBattleSpeed() });
 
   wild.setTintFill(0xffffff);
@@ -490,18 +503,20 @@ export async function playBallRebound(scene: GameScene, sprite: BattleSpriteUi):
 export async function playBallThrow(
   scene: GameScene,
   sprite: BattleSpriteUi,
+  ballId: string,
   shakeCount: number = 3,
 ): Promise<void> {
   refreshBattleSpeed(scene);
   const throwItem = sprite.getThrowItem();
   const wild = sprite.getWildSprite();
   const wildShadow = sprite.getWildShadow();
+  const throwKey = ballThrowTexture(ballId);
 
-  await throwBallToWild(scene, sprite);
+  await throwBallToWild(scene, sprite, ballId);
 
   // 3. 도착 후 애니메이션 정지 → 0.5초 동안 첫 프레임 유지
   throwItem.stop();
-  throwItem.setFrame(`${TEXTURE.SAFARI_BALL_THROW}-0`);
+  throwItem.setFrame(`${throwKey}-0`);
   scene.getAudio().playEffect(SFX.BALL_DROP, { rate: getBattleSpeed() });
 
   // 위에서 아래로 찌그러지는 squash 효과
@@ -516,8 +531,8 @@ export async function playBallThrow(
   await delay(scene, 500);
   // squash 원복
 
-  // 4. SAFARI_BALL_OPEN 으로 텍스처 변경 — 야생 + 그림자가 볼 안으로 빨려 들어감
-  throwItem.setTexture(TEXTURE.SAFARI_BALL_OPEN);
+  // 4. 열린 볼 텍스처로 변경 — 야생 + 그림자가 볼 안으로 빨려 들어감
+  throwItem.setTexture(ballOpenTexture(ballId));
   scene.getAudio().playEffect(SFX.BALL_ENTER, { rate: getBattleSpeed() });
 
   await tweenAsync(scene, {
@@ -558,17 +573,11 @@ export async function playBallThrow(
   sprite.resetWildOrigin();
   wild.x = savedX;
   wild.y = savedY;
-  throwItem.setTexture(TEXTURE.SAFARI_BALL_THROW).setFrame(`${TEXTURE.SAFARI_BALL_THROW}-0`);
+  throwItem.setTexture(throwKey).setFrame(`${throwKey}-0`);
 
   const ballGlowMs = 500 / ENTER_ANIM_SPEED;
   const ballGlowPeakAlpha = 1.0;
-  const ballGlow = addImage(
-    scene,
-    TEXTURE.SAFARI_BALL_THROW,
-    `${TEXTURE.SAFARI_BALL_THROW}-0`,
-    throwItem.x,
-    throwItem.y,
-  )
+  const ballGlow = addImage(scene, throwKey, `${throwKey}-0`, throwItem.x, throwItem.y)
     .setScale(throwItem.scaleX, throwItem.scaleY)
     .setOrigin(throwItem.originX, throwItem.originY)
     .setAlpha(0)
@@ -694,13 +703,14 @@ export async function playBallFail(
   scene: GameScene,
   sprite: BattleSpriteUi,
   pokedexId: string,
+  ballId: string,
 ): Promise<void> {
   refreshBattleSpeed(scene);
   const throwItem = sprite.getThrowItem();
   const wild = sprite.getWildSprite();
   const wildShadow = sprite.getWildShadow();
 
-  throwItem.setTexture(TEXTURE.SAFARI_BALL_OPEN);
+  throwItem.setTexture(ballOpenTexture(ballId));
   scene.getAudio().playEffect(SFX.BALL_EXIT, { rate: getBattleSpeed() });
 
   playBallExitParticles(scene, sprite);

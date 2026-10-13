@@ -20,6 +20,7 @@ import {
   resolveBattleTime,
 } from '../battle.constants';
 import { scaled } from '../anim/timing';
+import { SAFARI_BALL_ID, ballThrowTexture } from '../ball-rules';
 
 export class BattleSpriteUi extends Phaser.GameObjects.Container {
   private playerContainer!: Phaser.GameObjects.Container;
@@ -148,7 +149,7 @@ export class BattleSpriteUi extends Phaser.GameObjects.Container {
     // ── 던질 아이템 (볼/먹이/돌 공용 슬롯). 시작 위치 = throw start. ──
     this.throwItem = addSprite(
       scene,
-      TEXTURE.SAFARI_BALL_THROW,
+      ballThrowTexture(SAFARI_BALL_ID),
       undefined,
       THROW_ITEM.startX,
       THROW_ITEM.startY,

@@ -46,6 +46,7 @@ export interface InitOkPayload {
   timeOfDay?: string;
   gameTimeStartedAt?: number;
   gameTimeDuration?: number;
+  moonPhase?: number;
   weather?: string;
   weatherStartedAt?: number;
   weatherDuration?: number;
@@ -66,6 +67,7 @@ export interface GameTimeChangedPayload {
   timeOfDay?: string;
   startedAt?: number;
   duration?: number;
+  moonPhase?: number;
 }
 
 export interface WeatherChangedPayload {

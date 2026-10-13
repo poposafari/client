@@ -75,7 +75,6 @@ export class BattleUi {
       this.base.build(ctx);
       this.sprite.build(ctx);
       this.info.build(ctx);
-      this.idle.setBallDisabled(this.info.getSafariBallCount() <= 0);
       this.built = true;
     }
 
@@ -211,6 +210,10 @@ export class BattleUi {
     this.info?.updateRateDisplay(this.currentModifiers);
   }
 
+  setBallDisabled(disabled: boolean): void {
+    this.idle?.setBallDisabled(disabled);
+  }
+
   setFeedDisabled(disabled: boolean): void {
     this.idle?.setFeedDisabled(disabled);
   }
@@ -274,26 +277,26 @@ export class BattleUi {
     else if (itemId === 'balm') await playFeedThrow(this.scene, this.sprite, itemId);
   }
 
-  async playBallThrow(shakeCount: number = 3): Promise<void> {
-    await playBallThrow(this.scene, this.sprite, shakeCount);
+  async playBallThrow(ballId: string, shakeCount: number = 3): Promise<void> {
+    await playBallThrow(this.scene, this.sprite, ballId, shakeCount);
   }
 
-  async playBallReboundAnim(): Promise<void> {
-    await playBallRebound(this.scene, this.sprite);
+  async playBallReboundAnim(ballId: string): Promise<void> {
+    await playBallRebound(this.scene, this.sprite, ballId);
   }
 
-  async playResult(outcome: CatchResult): Promise<void> {
+  async playResult(outcome: CatchResult, ballId: string): Promise<void> {
     if (outcome.kind === 'caught') {
       await playBallCatch(this.scene, this.sprite);
       this.base?.setMessage(i18next.t('battle:messageCaught', { name: this.ctx.wild.pokedexId }));
       return;
     }
     if (outcome.kind === 'flee') {
-      await playBallFail(this.scene, this.sprite, this.ctx.wild.pokedexId);
+      await playBallFail(this.scene, this.sprite, this.ctx.wild.pokedexId, ballId);
       await this.playWildFleeMessage();
       return;
     }
-    await playBallFail(this.scene, this.sprite, this.ctx.wild.pokedexId);
+    await playBallFail(this.scene, this.sprite, this.ctx.wild.pokedexId, ballId);
     this.base?.setMessage(i18next.t('battle:messageFail'));
   }
 
@@ -376,9 +379,8 @@ export class BattleUi {
     this.info?.stopTimer();
   }
 
-  updateSafariBallCount(count: number): void {
-    this.info?.updateSafariBallCount(count);
-    this.idle?.setBallDisabled(count <= 0);
+  updateBallHud(ballId: string, count: number): void {
+    this.info?.updateBallHud(ballId, count);
   }
 
   private getWildName(): string {
@@ -407,9 +409,10 @@ export class BattleUi {
   }
 
   /** "{{nickname}}은(는)\n사파리볼을 사용했다." — idle 상단 메시지. */
-  async showUsedBallMessage(): Promise<void> {
+  async showUsedBallMessage(ballId: string): Promise<void> {
     const nickname = this.scene.getUser()?.getProfile().nickname ?? '';
-    await this.showIdleMessageBy('battle:messageUsedBall', { nickname });
+    const ball = i18next.t(`item:${ballId}.name`);
+    await this.showIdleMessageBy('battle:messageUsedBall', { nickname, ball });
   }
 
   /** "{{nickname}}은(는)\n먹이를 던졌다." — idle 상단 메시지. */
@@ -490,7 +493,7 @@ export class BattleUi {
   }
 
   /** 볼 포획 실패 연출(튕김). 메시지는 phase 가 별도로 제어한다. */
-  async playBallFailAnim(): Promise<void> {
-    await playBallFail(this.scene, this.sprite, this.ctx.wild.pokedexId);
+  async playBallFailAnim(ballId: string): Promise<void> {
+    await playBallFail(this.scene, this.sprite, this.ctx.wild.pokedexId, ballId);
   }
 }

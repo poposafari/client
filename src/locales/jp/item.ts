@@ -37,6 +37,77 @@ export const item: TranslationItem = {
     description:
       'スーパーボールよりも　さらに\nポケモンを　つかまえやすくなった\nすごく　せいのうのいい　ボール。',
   },
+  'beast-ball': {
+    name: 'ウルトラボール',
+    description: 'ウルトラビーストを　つかまえるために\nつくられた　とくべつな　ボール。',
+  },
+  'dive-ball': {
+    name: 'ダイブボール',
+    description: 'ダイビングする　ばしょに　いる\nポケモンを　つかまえやすい　ボール。',
+  },
+  'dream-ball': {
+    name: 'ドリームボール',
+    description: 'ドリームワールドで　つかうと\nポケモンを　つかまえやすくなる\nふしぎな　ボール。',
+  },
+  'dusk-ball': {
+    name: 'ダークボール',
+    description: 'よるや　くらい　ばしょで\nポケモンを　つかまえやすくなる　ボール。',
+  },
+  'fast-ball': {
+    name: 'スピードボール',
+    description: 'すばやい　ポケモンを\nつかまえやすい　ボール。',
+  },
+  'friend-ball': {
+    name: 'フレンドボール',
+    description: 'つかまえた　ポケモンが\nすぐに　なついてくれる　ボール。',
+  },
+  'heavy-ball': {
+    name: 'ヘビーボール',
+    description:
+      'おもい　ポケモンほど\nつかまえやすい　ボール。\nかるい　ポケモンは　つかまえにくい。',
+  },
+  'level-ball': {
+    name: 'レベルボール',
+    description: 'トレーナーレベルより　レベルが\nひくい　ポケモンほど\nつかまえやすい　ボール。',
+  },
+  'love-ball': {
+    name: 'ラブラブボール',
+    description:
+      'いちばん　まえの　ポケモンと　おなじ\nしゅるいで　せいべつが　ちがう\nポケモンを　つかまえやすい　ボール。',
+  },
+  'lure-ball': {
+    name: 'ルアーボール',
+    description: 'みずの　うえに　いる　ポケモンを\nつかまえやすい　ボール。',
+  },
+  'moon-ball': {
+    name: 'ムーンボール',
+    description:
+      'つきのいしで　しんかする　ポケモンを\nつかまえやすい　ボール。\nまんげつの　よるは　さらに　つかまえやすい。',
+  },
+  'nest-ball': {
+    name: 'ネストボール',
+    description: 'レベルが　ひくい　ポケモンほど\nつかまえやすい　ボール。',
+  },
+  'net-ball': {
+    name: 'ネットボール',
+    description: 'みずタイプや　むしタイプの\nポケモンを　つかまえやすい　ボール。',
+  },
+  'quick-ball': {
+    name: 'クイックボール',
+    description: 'さいしょの　ターンに　つかうと\nポケモンを　つかまえやすい　ボール。',
+  },
+  'repeat-ball': {
+    name: 'リピートボール',
+    description: 'いちど　つかまえたことの　ある\nポケモンを　つかまえやすい　ボール。',
+  },
+  'timer-ball': {
+    name: 'タイマーボール',
+    description: 'ターンが　すすむほど\nポケモンを　つかまえやすくなる　ボール。',
+  },
+  'gs-ball': {
+    name: 'GSボール',
+    description: 'なぞの　ボール。\nなにに　つかうのか　わからない。',
+  },
   'occa-berry': {
     name: 'オッカのみ',
     description:
