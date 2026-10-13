@@ -101,6 +101,17 @@ const TIME_LABEL_KEY: Record<string, string> = {
   night: 'etc:timeNight',
 };
 
+const MOON_PHASE_ICONS: TEXTURE[] = [
+  TEXTURE.ICON_MOON_0,
+  TEXTURE.ICON_MOON_1,
+  TEXTURE.ICON_MOON_2,
+  TEXTURE.ICON_MOON_3,
+  TEXTURE.ICON_MOON_4,
+  TEXTURE.ICON_MOON_5,
+  TEXTURE.ICON_MOON_6,
+  TEXTURE.ICON_MOON_7,
+];
+
 const FOGGY_TINT_BY_LAND = {
   snow: 0xcccccc,
   sand: 0xd2b48c,
@@ -127,6 +138,7 @@ const ENV_BADGE = {
   timeOffset: { x: 93, y: 102 },
   weatherOffset: { x: -85, y: 102 },
   timeIconScale: 2,
+  moonIconScale: 2,
   weatherIconScale: 0.75,
 } as const;
 
@@ -276,6 +288,10 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
   private getTimeTooltipText(): string {
     const phase = this.scene.getGameTimeState()?.phase ?? DayNightFilter.getCurrentTimeLabel();
     const key = TIME_LABEL_KEY[phase] ?? TIME_LABEL_KEY.day;
+    const moonPhase = this.scene.getMoonPhase();
+    if (phase === 'night' && moonPhase !== null) {
+      return `${i18next.t(key)} - ${i18next.t(`etc:moonPhase_${moonPhase}`)}`;
+    }
     return i18next.t(key);
   }
 
@@ -824,10 +840,14 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
 
   updateTime(timeOfDay?: string): void {
     if (!this.timeIcon) return;
-    if (timeOfDay) {
-      const texture = TIME_ICON_MAP[timeOfDay] ?? TEXTURE.ICON_DAY_1;
-      this.timeIcon.setTexture(texture);
+    if (!timeOfDay) return;
+    const moonPhase = this.scene.getMoonPhase();
+    if (timeOfDay === 'night' && moonPhase !== null) {
+      this.timeIcon.setTexture(MOON_PHASE_ICONS[moonPhase]).setScale(ENV_BADGE.moonIconScale);
+      return;
     }
+    const texture = TIME_ICON_MAP[timeOfDay] ?? TEXTURE.ICON_DAY_1;
+    this.timeIcon.setTexture(texture).setScale(ENV_BADGE.timeIconScale);
   }
 
   updateWeather(weather?: string): void {

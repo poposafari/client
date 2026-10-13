@@ -785,6 +785,14 @@ export class LoadingPhase implements IGamePhase {
     this.scene.loadImage(TEXTURE.ICON_DAY_1, 'ui/icons', 'icon_day_1');
     this.scene.loadImage(TEXTURE.ICON_DUSK_1, 'ui/icons', 'icon_dusk_1');
     this.scene.loadImage(TEXTURE.ICON_NIGHT_1, 'ui/icons', 'icon_night_1');
+    this.scene.loadImage(TEXTURE.ICON_MOON_0, 'ui/icons', 'icon_moon_0');
+    this.scene.loadImage(TEXTURE.ICON_MOON_1, 'ui/icons', 'icon_moon_1');
+    this.scene.loadImage(TEXTURE.ICON_MOON_2, 'ui/icons', 'icon_moon_2');
+    this.scene.loadImage(TEXTURE.ICON_MOON_3, 'ui/icons', 'icon_moon_3');
+    this.scene.loadImage(TEXTURE.ICON_MOON_4, 'ui/icons', 'icon_moon_4');
+    this.scene.loadImage(TEXTURE.ICON_MOON_5, 'ui/icons', 'icon_moon_5');
+    this.scene.loadImage(TEXTURE.ICON_MOON_6, 'ui/icons', 'icon_moon_6');
+    this.scene.loadImage(TEXTURE.ICON_MOON_7, 'ui/icons', 'icon_moon_7');
     this.scene.loadImage(TEXTURE.HUD_CIRCLE, 'ui/icons', 'hud_circle');
     this.scene.loadImage(TEXTURE.ICON_SHINY, 'ui/icons', 'icon_shiny');
     this.scene.loadImage(TEXTURE.ICON_OWNED, 'ui/icons', 'icon_owned');
