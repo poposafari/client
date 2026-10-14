@@ -45,7 +45,7 @@ const CATEGORY_KEYS: Record<OptionCategory, string[]> = {
     OptionKey.BATTLE_BGM,
     OptionKey.BATTLE_BGM_SPEED,
   ],
-  screen: [LANGUAGE_KEY, OptionKey.WINDOW],
+  screen: [LANGUAGE_KEY, OptionKey.WINDOW, OptionKey.WEATHER_EFFECT],
   keyboard: [],
 };
 
@@ -123,6 +123,7 @@ export class OptionUi extends BaseUi {
   private windowDirty = false;
   private languageDirty = false;
   private keybindDirty = false;
+  private weatherEffectDirty = false;
   /** 키 캡처 모드: true면 다음 키 입력 하나를 captureAction 행에 바인딩한다. */
   private capturing = false;
   private captureAction: GameAction | null = null;
@@ -468,6 +469,11 @@ export class OptionUi extends BaseUi {
           label: i18next.t('option:pcTutorial'),
           values: [i18next.t('option:on'), i18next.t('option:off')],
         };
+      case OptionKey.WEATHER_EFFECT:
+        return {
+          label: i18next.t('option:weatherEffect'),
+          values: [i18next.t('option:on'), i18next.t('option:off')],
+        };
       case LANGUAGE_KEY:
         return {
           label: i18next.t('option:language'),
@@ -768,6 +774,9 @@ export class OptionUi extends BaseUi {
     if (row.key === OptionKey.BATTLE_BGM) {
       this.playBattleBgmPreview(row.valueIndex);
     }
+    if (row.key === OptionKey.WEATHER_EFFECT) {
+      this.weatherEffectDirty = true;
+    }
     this.refreshRowValue(this.listCursor);
   }
 
@@ -807,11 +816,17 @@ export class OptionUi extends BaseUi {
     });
   }
 
-  getDirty(): { windowDirty: boolean; languageDirty: boolean; keybindDirty: boolean } {
+  getDirty(): {
+    windowDirty: boolean;
+    languageDirty: boolean;
+    keybindDirty: boolean;
+    weatherEffectDirty: boolean;
+  } {
     return {
       windowDirty: this.windowDirty,
       languageDirty: this.languageDirty,
       keybindDirty: this.keybindDirty,
+      weatherEffectDirty: this.weatherEffectDirty,
     };
   }
 

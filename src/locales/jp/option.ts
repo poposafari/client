@@ -9,6 +9,7 @@ export const option: TranslationOption = {
   language: 'げんご',
   frameType: 'フレームタイプ',
   frameValue: 'タイプ',
+  weatherEffect: 'てんきの えんしゅつ',
   wildSpawnCry: 'やせい ポケモンの しゅつげんおん',
   battleTutorial: 'バトル チュートリアル',
   pcTutorial: 'ポケモンボックス チュートリアル',

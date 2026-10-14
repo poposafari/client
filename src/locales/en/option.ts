@@ -9,6 +9,7 @@ export const option: TranslationOption = {
   language: 'Language',
   frameType: 'Frame Type',
   frameValue: 'Type',
+  weatherEffect: 'Weather Effects',
   wildSpawnCry: 'Wild Pokémon Spawn Cry',
   battleTutorial: 'Battle Tutorial',
   pcTutorial: 'Pokémon Box Tutorial',

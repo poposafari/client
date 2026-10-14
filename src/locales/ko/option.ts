@@ -11,6 +11,7 @@ export const option: TranslationOption = {
   language: '언어',
   frameType: '프레임 타입',
   frameValue: '타입',
+  weatherEffect: '날씨 효과',
   wildSpawnCry: '야생 포켓몬 스폰 소리',
   battleTutorial: '배틀 튜토리얼',
   pcTutorial: '포켓몬 박스 튜토리얼',

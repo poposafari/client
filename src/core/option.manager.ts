@@ -19,6 +19,7 @@ export class OptionManager {
     [OptionKey.BATTLE_BGM]: 0,
     [OptionKey.BATTLE_BGM_SPEED]: 0,
     [OptionKey.BATTLE_SPEED]: 0,
+    [OptionKey.WEATHER_EFFECT]: 0,
   };
 
   private readonly WINDOWS = [
@@ -101,6 +102,8 @@ export class OptionManager {
         return value >= 0 && value <= 1;
       case OptionKey.BATTLE_SPEED:
         return value >= 0 && value <= 2;
+      case OptionKey.WEATHER_EFFECT:
+        return value >= 0 && value <= 1;
       default:
         return false;
     }

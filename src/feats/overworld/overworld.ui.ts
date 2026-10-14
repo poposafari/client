@@ -1541,6 +1541,34 @@ export class OverworldUi extends BaseUi {
     this.weatherOverlay?.setWeather(state.weather);
   };
 
+  private syncWeatherOverlay(): void {
+    const enabled =
+      this.mapConfig?.weatherFilter !== false &&
+      this.scene.getOption().getOption(OptionKey.WEATHER_EFFECT) === 0;
+
+    if (!enabled) {
+      this.weatherOverlay?.destroy();
+      this.weatherOverlay = null;
+      return;
+    }
+    if (this.weatherOverlay) return;
+
+    const biome = landToBiome(this.mapConfig?.area?.land);
+    this.weatherOverlay = new WeatherOverlay(this.scene, biome, [], this.scene.getAudio());
+    // 맵 전역 spawn(눈 등)을 위해 현재 맵의 월드 영역을 알려줌. 레이어 컨테이너의 스케일을 곱해야 실제 월드 dim.
+    const tilemap = this.mapView?.getTilemap();
+    if (tilemap) {
+      this.weatherOverlay.setMapBounds(
+        0,
+        0,
+        tilemap.widthInPixels * MAP_LAYER_SCALE_ZOOMED,
+        tilemap.heightInPixels * MAP_LAYER_SCALE_ZOOMED,
+      );
+    }
+    const cur = this.scene.getWeatherState();
+    if (cur) this.weatherOverlay.setWeather(cur.weather);
+  }
+
   private handlePlayerTileMovedForPet = (payload: {
     tileX: number;
     tileY: number;
@@ -1699,23 +1727,8 @@ export class OverworldUi extends BaseUi {
       this.scene.events.on('wild_ttl_expired', this.handleWildTtlExpired);
       this.scene.events.on(GameEvent.GAME_TIME_CHANGED, this.handleGameTimeChanged, this);
       this.scene.events.on(GameEvent.WEATHER_CHANGED, this.handleWeatherChanged, this);
-
-      if (this.mapConfig?.weatherFilter !== false) {
-        const biome = landToBiome(this.mapConfig?.area?.land);
-        this.weatherOverlay = new WeatherOverlay(this.scene, biome, [], this.scene.getAudio());
-        // 맵 전역 spawn(눈 등)을 위해 현재 맵의 월드 영역을 알려줌. 레이어 컨테이너의 스케일을 곱해야 실제 월드 dim.
-        const tilemap = this.mapView?.getTilemap();
-        if (tilemap) {
-          this.weatherOverlay.setMapBounds(
-            0,
-            0,
-            tilemap.widthInPixels * MAP_LAYER_SCALE_ZOOMED,
-            tilemap.heightInPixels * MAP_LAYER_SCALE_ZOOMED,
-          );
-        }
-        const cur = this.scene.getWeatherState();
-        if (cur) this.weatherOverlay.setWeather(cur.weather);
-      }
+      this.scene.events.on(GameEvent.WEATHER_EFFECT_CHANGED, this.syncWeatherOverlay, this);
+      this.syncWeatherOverlay();
 
       // 초기 스폰 타일이 grass라면 즉시 반영
       this.updateGrassForEntity(this.player, this.player.getTileX(), this.player.getTileY());
@@ -1811,6 +1824,7 @@ export class OverworldUi extends BaseUi {
     this.scene.events.off('wild_ttl_expired', this.handleWildTtlExpired);
     this.scene.events.off(GameEvent.GAME_TIME_CHANGED, this.handleGameTimeChanged, this);
     this.scene.events.off(GameEvent.WEATHER_CHANGED, this.handleWeatherChanged, this);
+    this.scene.events.off(GameEvent.WEATHER_EFFECT_CHANGED, this.syncWeatherOverlay, this);
 
     if (this.weatherOverlay) {
       this.weatherOverlay.destroy();

@@ -44,6 +44,7 @@ export enum GameEvent {
   KEYBIND_CHANGED = 'KEYBIND_CHANGED',
   GAME_TIME_CHANGED = 'GAME_TIME_CHANGED',
   WEATHER_CHANGED = 'WEATHER_CHANGED',
+  WEATHER_EFFECT_CHANGED = 'WEATHER_EFFECT_CHANGED',
   PROFILE_CHANGED = 'PROFILE_CHANGED',
   SAFARI_TICKET_CHANGED = 'SAFARI_TICKET_CHANGED',
 }
@@ -707,6 +708,7 @@ export class GameScene extends BaseScene {
       case GameEvent.LANGUAGE_CHANGED:
       case GameEvent.WINDOW_CHANGED:
       case GameEvent.KEYBIND_CHANGED:
+      case GameEvent.WEATHER_EFFECT_CHANGED:
         this.events.emit(event);
         break;
     }
