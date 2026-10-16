@@ -3,6 +3,7 @@ import type { TranslationEtc } from '../ko/etc';
 export const etc: TranslationEtc = {
   loading: 'Procesando...',
   reconnecting: 'Reconectando...',
+  mapLoading: 'Cargando...',
   yes: 'Sí',
   no: 'No',
   cancel: 'Cancelar',

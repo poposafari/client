@@ -1,8 +1,16 @@
 import { io } from 'socket.io-client';
 import { IGamePhase } from '@poposafari/core';
 import { GameEvent, GameScene } from '@poposafari/scenes';
+import { ErrorCode } from '@poposafari/types';
 import type { InitPosConfig } from './maps/door';
-import type { ChangeMapOkPayload, InitOkPayload, RoomUserState } from './overworld-socket.types';
+import type {
+  ChangeMapOkPayload,
+  InitOkPayload,
+  RoomUserState,
+  SafariSnapshotPayload,
+  WildDespawnPayload,
+  WildSpawnPayload,
+} from './overworld-socket.types';
 import { VITE_SOCKET_SERVER_URL } from '@poposafari/env';
 import { LoginPhase } from '../login';
 import { OverworldPhase } from './overworld.phase';
@@ -19,9 +27,17 @@ const AUTH_ERROR_MESSAGES = ['Missing connection token', 'Invalid or expired con
 
 const RECONNECTION_ATTEMPTS = Infinity;
 
+type BufferedWildEvent =
+  | { kind: 'spawn'; payload: WildSpawnPayload }
+  | { kind: 'despawn'; payload: WildDespawnPayload };
+
+type EntryErrorPayload = { message?: string; code?: string };
+
 export class OverworldEntryPhase implements IGamePhase {
   private ui: OverworldEntryUi | null = null;
   private offFns: Array<() => void> = [];
+
+  private bufferedWildEvents: BufferedWildEvent[] = [];
 
   constructor(
     private scene: GameScene,
@@ -63,11 +79,47 @@ export class OverworldEntryPhase implements IGamePhase {
       this.setupConnectErrorHandler(socket);
     }
 
+    this.bufferWildEvents(socket!);
+
     if (this.initPosConfig) {
       this.enterChangeMap(socket!);
     } else {
       this.enterInit(socket!);
     }
+  }
+
+  private bufferWildEvents(socket: ReturnType<typeof io>): void {
+    const onSpawn = (payload: WildSpawnPayload) => {
+      this.bufferedWildEvents.push({ kind: 'spawn', payload });
+    };
+    const onDespawn = (payload: WildDespawnPayload) => {
+      this.bufferedWildEvents.push({ kind: 'despawn', payload });
+    };
+    socket.on('wild:spawn', onSpawn);
+    socket.on('wild:despawn', onDespawn);
+    this.offFns.push(() => {
+      socket.off('wild:spawn', onSpawn);
+      socket.off('wild:despawn', onDespawn);
+    });
+  }
+
+  private applyBufferedWildEvents(
+    mapId: string,
+    snapshot: SafariSnapshotPayload,
+  ): SafariSnapshotPayload {
+    const wilds = [...snapshot.wilds];
+    this.bufferedWildEvents.forEach((event) => {
+      if (event.payload.mapId !== mapId) return;
+      if (event.kind === 'spawn') {
+        const { wild } = event.payload;
+        if (!wilds.some((w) => w.uid === wild.uid)) wilds.push(wild);
+      } else {
+        const index = wilds.findIndex((w) => w.uid === event.payload.wildUid);
+        if (index >= 0) wilds.splice(index, 1);
+      }
+    });
+    this.bufferedWildEvents = [];
+    return { wilds, items: snapshot.items };
   }
 
   private setupConnectErrorHandler(socket: ReturnType<typeof io>): void {
@@ -143,10 +195,11 @@ export class OverworldEntryPhase implements IGamePhase {
       }
 
       if (payload?.mapId && payload.safari) {
+        const safari = this.applyBufferedWildEvents(payload.mapId, payload.safari);
         this.scene.setSafariInfo({
           [payload.mapId]: {
-            wilds: payload.safari.wilds,
-            items: payload.safari.items,
+            wilds: safari.wilds,
+            items: safari.items,
             entry: null,
           },
         });
@@ -157,9 +210,12 @@ export class OverworldEntryPhase implements IGamePhase {
       this.ui = null;
       this.scene.switchPhase(new OverworldPhase(this.scene));
     };
-    const onChangeMapError = (payload: { message?: string }) => {
+    const onChangeMapError = (payload: EntryErrorPayload) => {
       this.removeListeners();
       console.error('[OverworldEntry] change_map_error:', payload?.message);
+      if (payload?.code === ErrorCode.SAFARI_STATE_UNAVAILABLE) {
+        this.goToLogin(`error:${ErrorCode.SAFARI_STATE_UNAVAILABLE}`);
+      }
     };
 
     socket.on('init_room_state', onInitRoomState);
@@ -223,8 +279,9 @@ export class OverworldEntryPhase implements IGamePhase {
 
       const lastMapId = payload.lastLocation?.map;
       if (lastMapId && payload.safari) {
+        const safari = this.applyBufferedWildEvents(lastMapId, payload.safari);
         this.scene.setSafariInfo({
-          [lastMapId]: { wilds: payload.safari.wilds, items: payload.safari.items, entry: null },
+          [lastMapId]: { wilds: safari.wilds, items: safari.items, entry: null },
         });
       }
 
@@ -233,9 +290,13 @@ export class OverworldEntryPhase implements IGamePhase {
       this.ui = null;
       this.scene.switchPhase(new OverworldPhase(this.scene));
     };
-    const onInitError = (payload: { message?: string }) => {
+    const onInitError = (payload: EntryErrorPayload) => {
       console.error('[OverworldEntry] init_error:', payload?.message);
-      this.goToLogin('error:INTERNAL_SERVER_ERROR');
+      this.goToLogin(
+        payload?.code === ErrorCode.SAFARI_STATE_UNAVAILABLE
+          ? `error:${ErrorCode.SAFARI_STATE_UNAVAILABLE}`
+          : 'error:INTERNAL_SERVER_ERROR',
+      );
     };
     const onInitRoomState = (payload: { users: RoomUserState[] }) => {
       if (payload?.users?.length) {
@@ -267,6 +328,7 @@ export class OverworldEntryPhase implements IGamePhase {
 
   exit(): void {
     this.removeListeners();
+    this.bufferedWildEvents = [];
     if (this.ui) {
       this.ui.hide();
       this.ui.destroy();
