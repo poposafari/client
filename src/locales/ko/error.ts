@@ -31,6 +31,8 @@ export const error: TranslationError = {
   SAFARI_WILD_ALREADY_MUDDED: '이미 진흙을 맞은 포켓몬입니다.',
   SAFARI_WILD_ALREADY_BALMED: '이미 진정된 포켓몬입니다.',
   SAFARI_BALL_NOT_FOUND: '사파리 볼이 부족합니다.',
+  SAFARI_REQUEST_IN_PROGRESS: '이전 요청을 처리하고 있습니다.\n잠시 후 다시 시도해주세요.',
+  SAFARI_STATE_UNAVAILABLE: '사파리 정보를 불러오지 못했습니다.\n잠시 후 다시 시도해주세요.',
   POKEMON_NOT_FOUND: '해당 포켓몬을 찾을 수 없습니다.',
   EVOLUTION_NOT_AVAILABLE: '진화할 수 없는 포켓몬입니다.',
   EVOLUTION_COST_INVALID: '올바르지 않은 진화 조건입니다.',

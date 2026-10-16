@@ -50,6 +50,8 @@ export class ApiManager {
   private onRequestEnd: (() => void) | null = null;
   private static readonly TIMEOUT = 10000;
 
+  private static readonly SAFARI_TIMEOUT = 35000;
+
   constructor(private baseUrl: string = 'http://localhost:9000/api') {
     this.client = axios.create({
       baseURL: this.baseUrl,
@@ -350,7 +352,7 @@ export class ApiManager {
         mapData: { wilds: SafariWildInfo[]; items: SafariItemInfo[] };
         entry?: { x: number; y: number };
       }>
-    >('/safari/enter', { mapId, needEntry });
+    >('/safari/enter', { mapId, needEntry }, { timeout: ApiManager.SAFARI_TIMEOUT });
     if (!res.data.success || !res.data.data) return null;
     const { mapData, entry } = res.data.data;
     return {
@@ -366,6 +368,8 @@ export class ApiManager {
   async pickGroundItem(uid: string): Promise<{ itemId: string; newQuantity: number } | null> {
     const res = await this.client.post<ApiResponse<{ itemId: string; newQuantity: number }>>(
       `/safari/items/${uid}/pick`,
+      undefined,
+      { timeout: ApiManager.SAFARI_TIMEOUT },
     );
     return res.data.success ? res.data.data : null;
   }
@@ -375,25 +379,30 @@ export class ApiManager {
     ballId: string,
     spawnTile?: 'land' | 'water',
   ): Promise<SafariCatchRes | null> {
-    const res = await this.client.post<ApiResponse<SafariCatchRes>>(`/safari/wilds/${uid}/catch`, {
-      ballId,
-      spawnTile,
-    });
+    const res = await this.client.post<ApiResponse<SafariCatchRes>>(
+      `/safari/wilds/${uid}/catch`,
+      { ballId, spawnTile },
+      { timeout: ApiManager.SAFARI_TIMEOUT },
+    );
     return res.data.success ? res.data.data : null;
   }
 
   /** FEED: 구미 투척. 구미 1개를 차감하고 {result, itemId, quantity(남은 개수)} 반환. */
   async safariFeed(uid: string, itemId: string): Promise<SafariFeedRes | null> {
-    const res = await this.client.post<ApiResponse<SafariFeedRes>>(`/safari/wilds/${uid}/feed`, {
-      itemId,
-    });
+    const res = await this.client.post<ApiResponse<SafariFeedRes>>(
+      `/safari/wilds/${uid}/feed`,
+      { itemId },
+      { timeout: ApiManager.SAFARI_TIMEOUT },
+    );
     return res.data.success ? res.data.data : null;
   }
 
   async safariUseItem(uid: string, itemId: string): Promise<SafariUseItemRes | null> {
-    const res = await this.client.post<ApiResponse<SafariUseItemRes>>(`/safari/wilds/${uid}/use`, {
-      itemId,
-    });
+    const res = await this.client.post<ApiResponse<SafariUseItemRes>>(
+      `/safari/wilds/${uid}/use`,
+      { itemId },
+      { timeout: ApiManager.SAFARI_TIMEOUT },
+    );
     return res.data.success ? res.data.data : null;
   }
 
@@ -405,10 +414,9 @@ export class ApiManager {
   }
 
   async exitSafari(): Promise<{ mapId: string; entry: { x: number; y: number } } | null> {
-    const res =
-      await this.client.post<ApiResponse<{ mapId: string; entry: { x: number; y: number } }>>(
-        '/safari/exit',
-      );
+    const res = await this.client.post<
+      ApiResponse<{ mapId: string; entry: { x: number; y: number } }>
+    >('/safari/exit', undefined, { timeout: ApiManager.SAFARI_TIMEOUT });
     return res.data.success ? res.data.data : null;
   }
 

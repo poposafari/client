@@ -29,6 +29,9 @@ export const error: TranslationError = {
   SAFARI_WILD_ALREADY_MUDDED: 'Este Pokémon ya está cubierto de barro.',
   SAFARI_WILD_ALREADY_BALMED: 'Este Pokémon ya está calmado.',
   SAFARI_BALL_NOT_FOUND: 'No te quedan Safari Balls.',
+  SAFARI_REQUEST_IN_PROGRESS:
+    'Tu solicitud anterior todavía se está procesando.\nInténtalo de nuevo en un momento.',
+  SAFARI_STATE_UNAVAILABLE: 'No se pudo cargar el safari.\nInténtalo de nuevo más tarde.',
   POKEMON_NOT_FOUND: 'Pokémon no encontrado.',
   EVOLUTION_NOT_AVAILABLE: 'Este Pokémon no puede evolucionar.',
   EVOLUTION_COST_INVALID: 'Condiciones de evolución no válidas.',

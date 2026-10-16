@@ -30,6 +30,10 @@ export const error: TranslationError = {
   SAFARI_WILD_ALREADY_MUDDED: 'このポケモンは すでに どろを あびています。',
   SAFARI_WILD_ALREADY_BALMED: 'このポケモンは すでに おちついています。',
   SAFARI_BALL_NOT_FOUND: 'サファリボールが ありません。',
+  SAFARI_REQUEST_IN_PROGRESS:
+    'まえの リクエストを しょりしています。\nしばらくしてから おためしください。',
+  SAFARI_STATE_UNAVAILABLE:
+    'サファリの じょうほうを よみこめませんでした。\nしばらくしてから おためしください。',
   POKEMON_NOT_FOUND: 'ポケモンが みつかりません。',
   EVOLUTION_NOT_AVAILABLE: 'このポケモンは しんかできません。',
   EVOLUTION_COST_INVALID: 'むこうな しんかじょうけんです。',
