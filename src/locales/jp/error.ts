@@ -33,7 +33,7 @@ export const error: TranslationError = {
   SAFARI_REQUEST_IN_PROGRESS:
     'まえの リクエストを しょりしています。\nしばらくしてから おためしください。',
   SAFARI_STATE_UNAVAILABLE:
-    'サファリの じょうほうを よみこめませんでした。\nしばらくしてから おためしください。',
+    'サファリを よみこめませんでした。\nしばらくしてから おためしください。',
   POKEMON_NOT_FOUND: 'ポケモンが みつかりません。',
   EVOLUTION_NOT_AVAILABLE: 'このポケモンは しんかできません。',
   EVOLUTION_COST_INVALID: 'むこうな しんかじょうけんです。',
