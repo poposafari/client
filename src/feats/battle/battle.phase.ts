@@ -9,7 +9,7 @@ import { BattleTutorialPhase } from './tutorial/battle-tutorial.phase';
 import { ApiError, BGM, ErrorCode, MAP, OptionKey, SFX } from '@poposafari/types';
 import i18next from '@poposafari/i18n';
 import { screenFadeOut } from '@poposafari/utils/screen-fade';
-import { showApiErrorAsTalk } from '@poposafari/utils';
+import { resolveErrorMessage, showApiErrorAsTalk } from '@poposafari/utils';
 import { getBattleBgmSpeed, getBattleSpeed } from './anim/timing';
 import { BALL_IDS, SAFARI_BALL_ID } from './ball-rules';
 
@@ -185,7 +185,7 @@ export class BattlePhase implements IGamePhase {
           if (e instanceof ApiError && e.code === ErrorCode.POKEMON_BOX_FULL) {
             this.restoreBall(ballId);
             this.scene.getUser()?.setPokemonBoxCount(MAX_POKEMON_BOX_CAPACITY);
-            await this.scene.getMessage('talk').showMessage(i18next.t('safari:boxFull'));
+            await this.ui.showPlainTalk(i18next.t('safari:boxFull'));
           }
           outcome = { kind: 'fail' };
         }
@@ -491,7 +491,7 @@ export class BattlePhase implements IGamePhase {
     if (itemId && e instanceof ApiError && e.code === ErrorCode.ITEM_INSUFFICIENT_QUANTITY) {
       this.scene.getUser()?.updateItemQuantity(itemId, 0);
     }
-    await showApiErrorAsTalk(this.scene, e);
+    await this.ui.showPlainTalk(resolveErrorMessage(e));
     return 'cancel';
   }
 

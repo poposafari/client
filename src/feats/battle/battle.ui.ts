@@ -403,6 +403,16 @@ export class BattleUi {
     }
   }
 
+  async showPlainTalk(message: string): Promise<void> {
+    this.idleMessage?.forceClose();
+    this.base?.hideMessageBox();
+    try {
+      await this.scene.getMessage('talk').showMessage(message);
+    } finally {
+      this.base?.showMessageBox();
+    }
+  }
+
   private async showIdleMessageBy(key: string, vars?: Record<string, string>): Promise<void> {
     this.base?.hideMessageBox();
     await this.idleMessage.showMessage(i18next.t(key, vars));
