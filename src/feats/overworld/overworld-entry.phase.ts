@@ -48,6 +48,7 @@ export class OverworldEntryPhase implements IGamePhase {
   async enter(): Promise<void> {
     this.ui = new OverworldEntryUi(this.scene);
     this.ui.show();
+    this.scene.getFadeToBlackPipeline()?.setProgress(0);
 
     let socket = this.scene.getSocket();
 

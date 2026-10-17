@@ -29,7 +29,7 @@ import { CountdownPhase } from '@poposafari/feats/countdown';
 import { MapBuilder, OverworldEntryPhase, OverworldPhase } from '@poposafari/feats/overworld';
 import { DIRECTION } from '@poposafari/feats/overworld/overworld.constants';
 import { BaseScene } from '@poposafari/scenes';
-import { GetMeRes, TEXTURE } from '@poposafari/types';
+import { DEPTH, GetMeRes, TEXTURE } from '@poposafari/types';
 import { debugLog } from '@poposafari/utils/debug';
 import { VITE_API_BASE_URL } from '@poposafari/env';
 import { FadeToBlackPipeline } from '@poposafari/utils/fade-to-black.pipeline';
@@ -119,6 +119,7 @@ export class GameScene extends BaseScene {
   private pendingScreenFadeIn = false;
   private pendingSafariEntryBallGrant = 0;
   private mapTransitionInProgress = false;
+  private mapTransitionCover: Phaser.GameObjects.Image | null = null;
 
   private socket: Socket | null = null;
 
@@ -478,6 +479,7 @@ export class GameScene extends BaseScene {
     this.setGameTimeState(null);
     this.setMoonPhase(null);
     this.setWeatherState(null);
+    this.clearMapTransitionCover();
 
     this.audio.stopBackground();
 
@@ -771,10 +773,15 @@ export class GameScene extends BaseScene {
 
     let cfg: InitPosConfig | null;
     if (typeof initPosOrFactory === 'function') {
+      const cover = pipeline ? this.coverFadedScreen(pipeline) : null;
       try {
         cfg = await initPosOrFactory();
       } catch {
         cfg = null;
+      }
+      if (cover && cover === this.mapTransitionCover) {
+        pipeline?.setProgress(1);
+        this.clearMapTransitionCover();
       }
     } else {
       cfg = initPosOrFactory;
@@ -800,6 +807,23 @@ export class GameScene extends BaseScene {
     this.fadeInOnNextOverworldEnter = true;
     this.requestMapTransition(cfg);
     return true;
+  }
+
+  private coverFadedScreen(pipeline: FadeToBlackPipeline): Phaser.GameObjects.Image {
+    const { width, height } = this.cameras.main;
+    const cover = this.add
+      .image(width / 2, height / 2, TEXTURE.BG_BLACK)
+      .setDisplaySize(width, height)
+      .setScrollFactor(0)
+      .setDepth(DEPTH.API - 0.5);
+    this.mapTransitionCover = cover;
+    pipeline.setProgress(0);
+    return cover;
+  }
+
+  private clearMapTransitionCover(): void {
+    this.mapTransitionCover?.destroy();
+    this.mapTransitionCover = null;
   }
 
   requestMapTransition(initPosConfig: InitPosConfig): void {
