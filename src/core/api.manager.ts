@@ -22,6 +22,7 @@ import {
   SafariFeedRes,
   SafariUseItemRes,
   SafariCatchRes,
+  SafariBallGrant,
   TownMapEntry,
 } from '@poposafari/types/dto';
 import { SafariMapInfo, SafariWildInfo, SafariItemInfo } from '@poposafari/scenes';
@@ -346,15 +347,16 @@ export class ApiManager {
   async enterSafari(
     mapId: string,
     needEntry: boolean,
-  ): Promise<{ mapId: string; mapInfo: SafariMapInfo } | null> {
+  ): Promise<{ mapId: string; mapInfo: SafariMapInfo; ballGrant: SafariBallGrant | null } | null> {
     const res = await this.client.post<
       ApiResponse<{
         mapData: { wilds: SafariWildInfo[]; items: SafariItemInfo[] };
         entry?: { x: number; y: number };
+        ballGrant?: SafariBallGrant;
       }>
     >('/safari/enter', { mapId, needEntry }, { timeout: ApiManager.SAFARI_TIMEOUT });
     if (!res.data.success || !res.data.data) return null;
-    const { mapData, entry } = res.data.data;
+    const { mapData, entry, ballGrant } = res.data.data;
     return {
       mapId,
       mapInfo: {
@@ -362,6 +364,7 @@ export class ApiManager {
         items: mapData.items,
         entry: entry ?? null,
       },
+      ballGrant: ballGrant ?? null,
     };
   }
 

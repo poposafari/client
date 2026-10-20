@@ -4,9 +4,9 @@
     "buyPrice": 200,
     "category": "pokeball",
     "comment": "사파리볼",
-    "purchasable": true,
-    "sellPrice": 10,
-    "sellable": true,
+    "purchasable": false,
+    "sellPrice": 0,
+    "sellable": false,
     "tier": "common"
   },
   "beast-ball": {
@@ -171,7 +171,7 @@
   },
   "safari-zone-ticket": {
     "id": "safari-zone-ticket",
-    "buyPrice": 400,
+    "buyPrice": 1000,
     "category": "etc",
     "comment": "사파리존입장권",
     "purchasable": true,

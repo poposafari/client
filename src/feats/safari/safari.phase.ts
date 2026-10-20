@@ -16,9 +16,6 @@ interface SafariZone {
 }
 
 const SAFARI_ZONE_TICKET_ID = 'safari-zone-ticket';
-const SAFARI_BALL_ID = 'safari-ball';
-
-const SAFARI_ENTRY_BALL_QUANTITY = 0;
 
 const SAFARI_ZONES: SafariZone[] = [
   { key: 's046', labelKey: 'map:s046', mapId: MAP.SAFARI_046, spawnX: 10, spawnY: 10 },
@@ -118,9 +115,9 @@ export class SafariPhase implements IGamePhase {
           this.scene.getUser()?.addVisitedMap(result.mapId);
           const u = this.scene.getUser();
           u?.decreaseItemQuantity(SAFARI_ZONE_TICKET_ID, 1);
-          const ballQty = u?.getItemBag()?.get(SAFARI_BALL_ID)?.quantity ?? 0;
-          u?.updateItemQuantity(SAFARI_BALL_ID, ballQty + SAFARI_ENTRY_BALL_QUANTITY);
-          this.scene.setPendingSafariEntryBallGrant(SAFARI_ENTRY_BALL_QUANTITY);
+          const grant = result.ballGrant;
+          if (grant) u?.updateItemQuantity(grant.itemId, grant.newQuantity);
+          this.scene.setPendingSafariEntryBallGrant(grant?.quantity ?? 0);
 
           const entry = result.mapInfo.entry;
           const initPos: InitPosConfig = {

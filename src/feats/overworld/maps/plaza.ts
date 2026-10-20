@@ -443,7 +443,6 @@ export const p003Config: MapConfig = {
       name: '',
       special: 'mart',
       martItems: [
-        'safari-ball',
         'beast-ball',
         'dusk-ball',
         'fast-ball',

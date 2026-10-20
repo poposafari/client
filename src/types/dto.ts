@@ -186,6 +186,12 @@ export interface CreateUserReq {
 export type SafariFeedRes = { result: 'flee' | 'stay'; itemId: string; quantity: number };
 export type SafariUseItemRes = { result: 'flee' | 'stay'; itemId: string; quantity: number };
 
+export interface SafariBallGrant {
+  itemId: string;
+  quantity: number;
+  newQuantity: number;
+}
+
 export interface SafariCatchCaughtPokemon {
   id: number;
   pokedexId: string;
