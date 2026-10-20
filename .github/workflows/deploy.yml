@@ -11,8 +11,6 @@ on:
       - 'vite.config.ts'
       - 'tsconfig.json'
       - '.github/workflows/deploy.yml'
-    tags:
-      - 'v*'
 
 jobs:
   build-and-deploy:
