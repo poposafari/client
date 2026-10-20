@@ -67,7 +67,7 @@ export const pc: Record<string, string> = {
   confirm: 'けってい',
   cancelAction: 'キャンセル',
   inBagCandy: 'もっている アメ',
-  confirmEvolve: '{{name}}に しんかさせますか？',
+  confirmEvolve: '{{from}}を\n{{to}}に しんかさせますか？',
   evolveStart: 'おや？ {{name}}の\nようすが？！',
   evolveEnd: 'おめでとう！ {{from}}は\n{{to}}に しんかした！',
   friendship: 'なつき',

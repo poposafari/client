@@ -67,7 +67,7 @@ export const pc: Record<string, string> = {
   confirm: 'Confirm',
   cancelAction: 'Cancel',
   inBagCandy: 'Candy in bag',
-  confirmEvolve: 'Make {{name}} evolve?',
+  confirmEvolve: 'Evolve {{from}}\ninto {{to}}?',
   evolveStart: 'What?\n{{name}} is evolving!',
   evolveEnd: '{{from}} evolved\ninto {{to}}!',
   friendship: 'Friendship',

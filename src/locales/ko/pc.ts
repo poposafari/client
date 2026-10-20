@@ -67,7 +67,7 @@ export const pc: Record<string, string> = {
   confirm: '결정하기',
   cancelAction: '취소하기',
   inBagCandy: '보유 사탕',
-  confirmEvolve: '{{name, (으)로}} 진화시키겠습니까?',
+  confirmEvolve: '{{from, 을/를}}\n{{to, (으)로}} 진화시키겠습니까?',
   evolveStart: '어라? {{name}}의\n모습이?!',
   evolveEnd: '축하합니다! {{from, 은/는}}\n{{to, (으)로}} 진화했습니다!',
   friendship: '친밀도',

@@ -2227,6 +2227,7 @@ export class PokemonPcUi extends BaseUi {
 
     const selectedOption = options[selectedIndex];
 
+    const currentName = pokemon.nickname ?? getPokemonI18Name(pokemon.pokedexId);
     const nextName = getPokemonI18Name(selectedOption.nextPokedexId);
 
     const evolvedMaster = this.scene.getMasterData().getPokemonData(selectedOption.nextPokedexId);
@@ -2238,9 +2239,10 @@ export class PokemonPcUi extends BaseUi {
 
     // 확인 메시지
     const questionUi = this.scene.getMessage('question');
-    await questionUi.showMessage(i18next.t('pc:confirmEvolve', { name: nextName }), {
-      resolveWhen: 'displayed',
-    });
+    await questionUi.showMessage(
+      i18next.t('pc:confirmEvolve', { from: currentName, to: nextName }),
+      { resolveWhen: 'displayed' },
+    );
     const YES_NO_ITEMS = [
       { key: 'yes', label: i18next.t('etc:yes') },
       { key: 'no', label: i18next.t('etc:no') },
