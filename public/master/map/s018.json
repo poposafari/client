@@ -135,614 +135,614 @@
         {
           "id": "0246",
           "weight": 12,
-          "levelMin": 13,
-          "levelMax": 28
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0063",
           "weight": 250,
-          "levelMin": 13,
+          "levelMin": 11,
           "levelMax": 21
         },
         {
           "id": "0129",
           "weight": 250,
-          "levelMin": 6,
+          "levelMin": 5,
           "levelMax": 15
         },
         {
           "id": "0076_alola",
           "weight": 1,
-          "levelMin": 67,
-          "levelMax": 67
+          "levelMin": 38,
+          "levelMax": 48
         },
         {
           "id": "0076",
           "weight": 1,
-          "levelMin": 61,
-          "levelMax": 64
+          "levelMin": 38,
+          "levelMax": 48
         },
         {
           "id": "0132",
           "weight": 1,
-          "levelMin": 54,
-          "levelMax": 58
+          "levelMin": 29,
+          "levelMax": 39
         },
         {
           "id": "0208",
           "weight": 1,
-          "levelMin": 62,
-          "levelMax": 65
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0248",
           "weight": 1,
-          "levelMin": 51,
-          "levelMax": 56
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0376",
           "weight": 1,
-          "levelMin": 53,
-          "levelMax": 67
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0464",
           "weight": 1,
-          "levelMin": 60,
-          "levelMax": 69
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0472",
           "weight": 1,
-          "levelMin": 68,
-          "levelMax": 70
+          "levelMin": 45,
+          "levelMax": 55
         },
         {
           "id": "0476",
           "weight": 1,
-          "levelMin": 67,
-          "levelMax": 70
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0534",
           "weight": 1,
-          "levelMin": 66,
-          "levelMax": 68
+          "levelMin": 44,
+          "levelMax": 54
         },
         {
           "id": "0612",
           "weight": 1,
-          "levelMin": 70,
-          "levelMax": 70
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0784",
           "weight": 1,
-          "levelMin": 53,
-          "levelMax": 60
+          "levelMin": 44,
+          "levelMax": 54
         },
         {
           "id": "0903",
           "weight": 1,
-          "levelMin": 69,
-          "levelMax": 69
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0111",
           "weight": 12,
-          "levelMin": 24,
-          "levelMax": 30
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0112",
           "weight": 12,
-          "levelMin": 39,
-          "levelMax": 48
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0207",
           "weight": 12,
-          "levelMin": 30,
-          "levelMax": 30
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0213",
           "weight": 12,
-          "levelMin": 49,
-          "levelMax": 49
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0215_hisui",
           "weight": 12,
-          "levelMin": 42,
-          "levelMax": 47
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0240",
           "weight": 12,
-          "levelMin": 11,
-          "levelMax": 30
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0247",
           "weight": 12,
-          "levelMin": 47,
-          "levelMax": 49
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0299",
           "weight": 12,
-          "levelMin": 15,
+          "levelMin": 17,
           "levelMax": 27
         },
         {
           "id": "0374",
           "weight": 12,
-          "levelMin": 36,
-          "levelMax": 38
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0375",
           "weight": 12,
-          "levelMin": 36,
-          "levelMax": 46
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0610",
           "weight": 12,
-          "levelMin": 48,
-          "levelMax": 48
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0611",
           "weight": 12,
-          "levelMin": 47,
-          "levelMax": 47
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0759",
           "weight": 12,
-          "levelMin": 22,
-          "levelMax": 28
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0760",
           "weight": 12,
-          "levelMin": 46,
-          "levelMax": 47
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0774",
           "weight": 12,
-          "levelMin": 42,
-          "levelMax": 50
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0776",
           "weight": 12,
-          "levelMin": 41,
-          "levelMax": 49
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0782",
           "weight": 12,
-          "levelMin": 38,
-          "levelMax": 40
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0783",
           "weight": 12,
-          "levelMin": 43,
-          "levelMax": 47
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0884",
           "weight": 12,
-          "levelMin": 45,
-          "levelMax": 50
+          "levelMin": 23,
+          "levelMax": 33
         }
       ],
       "rainy": [
         {
           "id": "0246",
           "weight": 30,
-          "levelMin": 5,
-          "levelMax": 21
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0063",
           "weight": 250,
-          "levelMin": 6,
-          "levelMax": 28
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0129",
           "weight": 250,
-          "levelMin": 10,
-          "levelMax": 26
+          "levelMin": 5,
+          "levelMax": 15
         },
         {
           "id": "0132",
           "weight": 1,
-          "levelMin": 61,
-          "levelMax": 62
+          "levelMin": 29,
+          "levelMax": 39
         },
         {
           "id": "0248",
           "weight": 1,
-          "levelMin": 60,
-          "levelMax": 62
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0534",
           "weight": 1,
-          "levelMin": 50,
-          "levelMax": 53
+          "levelMin": 44,
+          "levelMax": 54
         },
         {
           "id": "0612",
           "weight": 1,
-          "levelMin": 54,
+          "levelMin": 50,
           "levelMax": 60
         },
         {
           "id": "0784",
           "weight": 1,
-          "levelMin": 58,
-          "levelMax": 59
+          "levelMin": 44,
+          "levelMax": 54
         },
         {
           "id": "0903",
           "weight": 1,
-          "levelMin": 61,
-          "levelMax": 61
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0247",
           "weight": 24,
-          "levelMin": 43,
-          "levelMax": 46
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0610",
           "weight": 24,
-          "levelMin": 49,
-          "levelMax": 49
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0611",
           "weight": 24,
-          "levelMin": 37,
-          "levelMax": 44
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0759",
           "weight": 24,
-          "levelMin": 29,
-          "levelMax": 29
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0760",
           "weight": 24,
-          "levelMin": 37,
+          "levelMin": 33,
           "levelMax": 43
         },
         {
           "id": "0774",
           "weight": 24,
-          "levelMin": 38,
-          "levelMax": 45
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0776",
           "weight": 24,
-          "levelMin": 39,
-          "levelMax": 47
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0782",
           "weight": 24,
-          "levelMin": 42,
-          "levelMax": 42
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0783",
           "weight": 24,
-          "levelMin": 44,
-          "levelMax": 47
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0884",
           "weight": 24,
-          "levelMin": 39,
-          "levelMax": 42
+          "levelMin": 23,
+          "levelMax": 33
         }
       ],
       "stormy": [
         {
           "id": "0246",
           "weight": 30,
-          "levelMin": 8,
-          "levelMax": 21
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0063",
           "weight": 250,
-          "levelMin": 10,
-          "levelMax": 20
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0129",
           "weight": 250,
-          "levelMin": 30,
-          "levelMax": 30
+          "levelMin": 5,
+          "levelMax": 15
         },
         {
           "id": "0132",
           "weight": 1,
-          "levelMin": 53,
-          "levelMax": 61
+          "levelMin": 29,
+          "levelMax": 39
         },
         {
           "id": "0248",
           "weight": 1,
-          "levelMin": 68,
-          "levelMax": 69
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0534",
           "weight": 1,
-          "levelMin": 60,
-          "levelMax": 64
+          "levelMin": 44,
+          "levelMax": 54
         },
         {
           "id": "0612",
           "weight": 1,
-          "levelMin": 58,
-          "levelMax": 61
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0784",
           "weight": 1,
-          "levelMin": 66,
-          "levelMax": 67
+          "levelMin": 44,
+          "levelMax": 54
         },
         {
           "id": "0903",
           "weight": 1,
-          "levelMin": 69,
-          "levelMax": 70
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0247",
           "weight": 24,
-          "levelMin": 48,
-          "levelMax": 50
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0610",
           "weight": 24,
-          "levelMin": 47,
-          "levelMax": 48
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0611",
           "weight": 24,
-          "levelMin": 41,
+          "levelMin": 39,
           "levelMax": 49
         },
         {
           "id": "0759",
           "weight": 24,
-          "levelMin": 17,
-          "levelMax": 18
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0760",
           "weight": 24,
-          "levelMin": 36,
-          "levelMax": 39
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0774",
           "weight": 24,
-          "levelMin": 37,
-          "levelMax": 42
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0776",
           "weight": 24,
-          "levelMin": 50,
-          "levelMax": 50
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0782",
           "weight": 24,
-          "levelMin": 44,
-          "levelMax": 48
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0783",
           "weight": 24,
-          "levelMin": 35,
-          "levelMax": 36
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0884",
           "weight": 24,
-          "levelMin": 48,
-          "levelMax": 49
+          "levelMin": 23,
+          "levelMax": 33
         }
       ],
       "foggy": [
         {
           "id": "0246",
           "weight": 20,
-          "levelMin": 6,
-          "levelMax": 14
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0063",
           "weight": 250,
-          "levelMin": 5,
-          "levelMax": 14
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0129",
           "weight": 250,
-          "levelMin": 8,
-          "levelMax": 16
+          "levelMin": 5,
+          "levelMax": 15
         },
         {
           "id": "0132",
           "weight": 1,
-          "levelMin": 50,
-          "levelMax": 52
+          "levelMin": 29,
+          "levelMax": 39
         },
         {
           "id": "0208",
           "weight": 1,
-          "levelMin": 61,
-          "levelMax": 66
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0248",
           "weight": 1,
-          "levelMin": 55,
-          "levelMax": 65
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0464",
           "weight": 1,
-          "levelMin": 66,
-          "levelMax": 69
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0472",
           "weight": 1,
-          "levelMin": 52,
-          "levelMax": 61
+          "levelMin": 45,
+          "levelMax": 55
         },
         {
           "id": "0476",
           "weight": 1,
-          "levelMin": 59,
-          "levelMax": 67
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0534",
           "weight": 1,
-          "levelMin": 63,
-          "levelMax": 64
+          "levelMin": 44,
+          "levelMax": 54
         },
         {
           "id": "0612",
           "weight": 1,
-          "levelMin": 62,
-          "levelMax": 70
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0784",
           "weight": 1,
-          "levelMin": 52,
-          "levelMax": 70
+          "levelMin": 44,
+          "levelMax": 54
         },
         {
           "id": "0903",
           "weight": 1,
-          "levelMin": 61,
-          "levelMax": 63
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0111",
           "weight": 15,
-          "levelMin": 16,
-          "levelMax": 29
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0112",
           "weight": 15,
-          "levelMin": 45,
-          "levelMax": 50
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0207",
           "weight": 15,
-          "levelMin": 25,
-          "levelMax": 26
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0213",
           "weight": 15,
-          "levelMin": 46,
-          "levelMax": 46
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0247",
           "weight": 15,
-          "levelMin": 48,
-          "levelMax": 48
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0299",
           "weight": 15,
-          "levelMin": 23,
-          "levelMax": 24
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0610",
           "weight": 15,
-          "levelMin": 46,
-          "levelMax": 50
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0611",
           "weight": 15,
-          "levelMin": 35,
-          "levelMax": 43
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0759",
           "weight": 15,
-          "levelMin": 23,
-          "levelMax": 29
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0760",
           "weight": 15,
-          "levelMin": 50,
-          "levelMax": 50
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0774",
           "weight": 15,
-          "levelMin": 36,
-          "levelMax": 45
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0776",
           "weight": 15,
-          "levelMin": 36,
-          "levelMax": 45
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0782",
           "weight": 15,
-          "levelMin": 38,
-          "levelMax": 48
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0783",
           "weight": 15,
-          "levelMin": 45,
-          "levelMax": 47
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0884",
           "weight": 15,
-          "levelMin": 39,
-          "levelMax": 40
+          "levelMin": 23,
+          "levelMax": 33
         }
       ]
     },
@@ -751,638 +751,638 @@
         {
           "id": "0246",
           "weight": 12,
-          "levelMin": 19,
-          "levelMax": 19
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0063",
           "weight": 250,
-          "levelMin": 18,
-          "levelMax": 24
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0129",
           "weight": 250,
-          "levelMin": 26,
-          "levelMax": 27
+          "levelMin": 5,
+          "levelMax": 15
         },
         {
           "id": "0076_alola",
           "weight": 1,
-          "levelMin": 67,
-          "levelMax": 68
+          "levelMin": 38,
+          "levelMax": 48
         },
         {
           "id": "0076",
           "weight": 1,
-          "levelMin": 64,
-          "levelMax": 68
+          "levelMin": 38,
+          "levelMax": 48
         },
         {
           "id": "0132",
           "weight": 1,
-          "levelMin": 70,
-          "levelMax": 70
+          "levelMin": 29,
+          "levelMax": 39
         },
         {
           "id": "0208",
           "weight": 1,
-          "levelMin": 59,
-          "levelMax": 63
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0248",
           "weight": 1,
-          "levelMin": 62,
-          "levelMax": 70
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0376",
           "weight": 1,
-          "levelMin": 60,
-          "levelMax": 61
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0464",
           "weight": 1,
-          "levelMin": 64,
-          "levelMax": 68
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0472",
           "weight": 1,
-          "levelMin": 61,
-          "levelMax": 63
+          "levelMin": 45,
+          "levelMax": 55
         },
         {
           "id": "0476",
           "weight": 1,
-          "levelMin": 54,
-          "levelMax": 62
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0534",
           "weight": 1,
-          "levelMin": 67,
-          "levelMax": 68
+          "levelMin": 44,
+          "levelMax": 54
         },
         {
           "id": "0612",
           "weight": 1,
-          "levelMin": 60,
-          "levelMax": 70
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0784",
           "weight": 1,
-          "levelMin": 54,
-          "levelMax": 69
+          "levelMin": 44,
+          "levelMax": 54
         },
         {
           "id": "0903",
           "weight": 1,
-          "levelMin": 62,
-          "levelMax": 69
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0111",
           "weight": 10,
-          "levelMin": 7,
-          "levelMax": 22
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0112",
           "weight": 10,
-          "levelMin": 43,
-          "levelMax": 47
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0207",
           "weight": 10,
-          "levelMin": 12,
-          "levelMax": 28
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0213",
           "weight": 10,
-          "levelMin": 41,
-          "levelMax": 43
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0215_hisui",
           "weight": 10,
-          "levelMin": 46,
-          "levelMax": 48
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0240",
           "weight": 10,
-          "levelMin": 12,
-          "levelMax": 28
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0247",
           "weight": 10,
-          "levelMin": 36,
-          "levelMax": 47
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0299",
           "weight": 10,
-          "levelMin": 14,
-          "levelMax": 18
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0374",
           "weight": 10,
-          "levelMin": 49,
-          "levelMax": 50
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0375",
           "weight": 10,
-          "levelMin": 35,
-          "levelMax": 50
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0408",
           "weight": 10,
-          "levelMin": 16,
-          "levelMax": 30
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0409",
           "weight": 10,
-          "levelMin": 36,
-          "levelMax": 36
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0410",
           "weight": 10,
-          "levelMin": 16,
-          "levelMax": 16
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0411",
           "weight": 10,
-          "levelMin": 36,
-          "levelMax": 49
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0610",
           "weight": 10,
-          "levelMin": 43,
-          "levelMax": 46
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0611",
           "weight": 10,
-          "levelMin": 41,
-          "levelMax": 48
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0759",
           "weight": 10,
-          "levelMin": 27,
-          "levelMax": 30
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0760",
           "weight": 10,
-          "levelMin": 49,
-          "levelMax": 49
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0776",
           "weight": 10,
-          "levelMin": 46,
-          "levelMax": 48
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0782",
           "weight": 10,
-          "levelMin": 39,
-          "levelMax": 48
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0783",
           "weight": 10,
-          "levelMin": 45,
-          "levelMax": 49
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0884",
           "weight": 10,
-          "levelMin": 48,
-          "levelMax": 50
+          "levelMin": 23,
+          "levelMax": 33
         }
       ],
       "rainy": [
         {
           "id": "0246",
           "weight": 30,
-          "levelMin": 18,
-          "levelMax": 29
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0063",
           "weight": 250,
-          "levelMin": 9,
-          "levelMax": 11
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0129",
           "weight": 250,
           "levelMin": 5,
-          "levelMax": 11
+          "levelMax": 15
         },
         {
           "id": "0132",
           "weight": 1,
-          "levelMin": 66,
-          "levelMax": 66
+          "levelMin": 29,
+          "levelMax": 39
         },
         {
           "id": "0248",
           "weight": 1,
-          "levelMin": 51,
-          "levelMax": 61
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0534",
           "weight": 1,
-          "levelMin": 50,
-          "levelMax": 62
+          "levelMin": 44,
+          "levelMax": 54
         },
         {
           "id": "0612",
           "weight": 1,
-          "levelMin": 52,
-          "levelMax": 66
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0784",
           "weight": 1,
-          "levelMin": 68,
-          "levelMax": 69
+          "levelMin": 44,
+          "levelMax": 54
         },
         {
           "id": "0903",
           "weight": 1,
-          "levelMin": 70,
-          "levelMax": 70
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0247",
           "weight": 27,
-          "levelMin": 48,
-          "levelMax": 48
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0610",
           "weight": 27,
-          "levelMin": 50,
-          "levelMax": 50
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0611",
           "weight": 27,
-          "levelMin": 47,
-          "levelMax": 48
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0759",
           "weight": 27,
-          "levelMin": 5,
-          "levelMax": 14
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0760",
           "weight": 27,
-          "levelMin": 42,
-          "levelMax": 50
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0776",
           "weight": 27,
-          "levelMin": 43,
-          "levelMax": 43
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0782",
           "weight": 27,
-          "levelMin": 46,
-          "levelMax": 48
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0783",
           "weight": 27,
-          "levelMin": 46,
-          "levelMax": 49
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0884",
           "weight": 27,
-          "levelMin": 44,
-          "levelMax": 48
+          "levelMin": 23,
+          "levelMax": 33
         }
       ],
       "stormy": [
         {
           "id": "0246",
           "weight": 30,
-          "levelMin": 15,
-          "levelMax": 21
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0063",
           "weight": 250,
-          "levelMin": 22,
-          "levelMax": 29
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0129",
           "weight": 250,
-          "levelMin": 10,
-          "levelMax": 30
+          "levelMin": 5,
+          "levelMax": 15
         },
         {
           "id": "0132",
           "weight": 1,
-          "levelMin": 68,
-          "levelMax": 69
+          "levelMin": 29,
+          "levelMax": 39
         },
         {
           "id": "0248",
           "weight": 1,
-          "levelMin": 70,
-          "levelMax": 70
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0534",
           "weight": 1,
-          "levelMin": 50,
-          "levelMax": 69
+          "levelMin": 44,
+          "levelMax": 54
         },
         {
           "id": "0612",
           "weight": 1,
-          "levelMin": 56,
-          "levelMax": 63
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0784",
           "weight": 1,
-          "levelMin": 51,
-          "levelMax": 60
+          "levelMin": 44,
+          "levelMax": 54
         },
         {
           "id": "0903",
           "weight": 1,
-          "levelMin": 68,
-          "levelMax": 70
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0247",
           "weight": 27,
-          "levelMin": 50,
-          "levelMax": 50
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0610",
           "weight": 27,
-          "levelMin": 36,
-          "levelMax": 42
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0611",
           "weight": 27,
-          "levelMin": 36,
-          "levelMax": 48
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0759",
           "weight": 27,
           "levelMin": 11,
-          "levelMax": 19
+          "levelMax": 21
         },
         {
           "id": "0760",
           "weight": 27,
-          "levelMin": 39,
-          "levelMax": 45
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0776",
           "weight": 27,
-          "levelMin": 46,
-          "levelMax": 50
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0782",
           "weight": 27,
-          "levelMin": 43,
-          "levelMax": 47
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0783",
           "weight": 27,
-          "levelMin": 48,
-          "levelMax": 50
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0884",
           "weight": 27,
-          "levelMin": 48,
-          "levelMax": 50
+          "levelMin": 23,
+          "levelMax": 33
         }
       ],
       "foggy": [
         {
           "id": "0246",
           "weight": 20,
-          "levelMin": 6,
-          "levelMax": 6
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0063",
           "weight": 250,
-          "levelMin": 14,
-          "levelMax": 15
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0129",
           "weight": 250,
-          "levelMin": 6,
-          "levelMax": 25
+          "levelMin": 5,
+          "levelMax": 15
         },
         {
           "id": "0132",
           "weight": 1,
-          "levelMin": 60,
-          "levelMax": 63
+          "levelMin": 29,
+          "levelMax": 39
         },
         {
           "id": "0208",
           "weight": 1,
-          "levelMin": 53,
-          "levelMax": 60
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0248",
           "weight": 1,
-          "levelMin": 51,
-          "levelMax": 65
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0464",
           "weight": 1,
-          "levelMin": 59,
-          "levelMax": 61
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0472",
           "weight": 1,
-          "levelMin": 63,
-          "levelMax": 66
+          "levelMin": 45,
+          "levelMax": 55
         },
         {
           "id": "0476",
           "weight": 1,
-          "levelMin": 58,
-          "levelMax": 65
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0534",
           "weight": 1,
-          "levelMin": 52,
+          "levelMin": 44,
           "levelMax": 54
         },
         {
           "id": "0612",
           "weight": 1,
-          "levelMin": 70,
-          "levelMax": 70
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0784",
           "weight": 1,
-          "levelMin": 53,
-          "levelMax": 70
+          "levelMin": 44,
+          "levelMax": 54
         },
         {
           "id": "0903",
           "weight": 1,
-          "levelMin": 56,
-          "levelMax": 61
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0111",
           "weight": 13,
-          "levelMin": 28,
-          "levelMax": 28
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0112",
           "weight": 13,
-          "levelMin": 36,
-          "levelMax": 44
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0207",
           "weight": 13,
-          "levelMin": 20,
+          "levelMin": 11,
           "levelMax": 21
         },
         {
           "id": "0213",
           "weight": 13,
-          "levelMin": 35,
-          "levelMax": 39
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0247",
           "weight": 13,
-          "levelMin": 41,
-          "levelMax": 46
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0299",
           "weight": 13,
-          "levelMin": 23,
-          "levelMax": 23
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0408",
           "weight": 13,
-          "levelMin": 22,
-          "levelMax": 30
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0409",
           "weight": 13,
-          "levelMin": 48,
-          "levelMax": 48
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0410",
           "weight": 13,
-          "levelMin": 30,
-          "levelMax": 30
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0411",
           "weight": 13,
-          "levelMin": 40,
-          "levelMax": 47
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0610",
           "weight": 13,
-          "levelMin": 46,
-          "levelMax": 47
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0611",
           "weight": 13,
-          "levelMin": 42,
-          "levelMax": 42
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0759",
           "weight": 13,
-          "levelMin": 6,
-          "levelMax": 27
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0760",
           "weight": 13,
-          "levelMin": 38,
-          "levelMax": 38
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0776",
           "weight": 13,
-          "levelMin": 35,
-          "levelMax": 48
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0782",
           "weight": 13,
-          "levelMin": 50,
-          "levelMax": 50
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0783",
           "weight": 13,
-          "levelMin": 40,
+          "levelMin": 33,
           "levelMax": 43
         },
         {
           "id": "0884",
           "weight": 13,
-          "levelMin": 44,
-          "levelMax": 50
+          "levelMin": 23,
+          "levelMax": 33
         }
       ]
     },
@@ -1391,686 +1391,686 @@
         {
           "id": "0246",
           "weight": 12,
-          "levelMin": 16,
-          "levelMax": 17
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0063",
           "weight": 250,
-          "levelMin": 7,
-          "levelMax": 28
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0129",
           "weight": 250,
-          "levelMin": 24,
-          "levelMax": 28
+          "levelMin": 5,
+          "levelMax": 15
         },
         {
           "id": "0076_alola",
           "weight": 1,
-          "levelMin": 54,
-          "levelMax": 68
+          "levelMin": 38,
+          "levelMax": 48
         },
         {
           "id": "0076",
           "weight": 1,
-          "levelMin": 66,
-          "levelMax": 70
+          "levelMin": 38,
+          "levelMax": 48
         },
         {
           "id": "0132",
           "weight": 1,
-          "levelMin": 50,
-          "levelMax": 63
+          "levelMin": 29,
+          "levelMax": 39
         },
         {
           "id": "0208",
           "weight": 1,
-          "levelMin": 65,
-          "levelMax": 69
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0248",
           "weight": 1,
-          "levelMin": 63,
-          "levelMax": 65
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0376",
           "weight": 1,
-          "levelMin": 67,
-          "levelMax": 67
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0464",
           "weight": 1,
-          "levelMin": 53,
-          "levelMax": 68
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0472",
           "weight": 1,
-          "levelMin": 66,
-          "levelMax": 69
+          "levelMin": 45,
+          "levelMax": 55
         },
         {
           "id": "0476",
           "weight": 1,
-          "levelMin": 52,
-          "levelMax": 52
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0534",
           "weight": 1,
-          "levelMin": 54,
+          "levelMin": 44,
           "levelMax": 54
         },
         {
           "id": "0612",
           "weight": 1,
-          "levelMin": 54,
-          "levelMax": 54
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0635",
           "weight": 1,
-          "levelMin": 68,
-          "levelMax": 68
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0784",
           "weight": 1,
-          "levelMin": 68,
-          "levelMax": 68
+          "levelMin": 44,
+          "levelMax": 54
         },
         {
           "id": "0111",
           "weight": 10,
-          "levelMin": 20,
-          "levelMax": 20
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0112",
           "weight": 10,
-          "levelMin": 49,
-          "levelMax": 50
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0207",
           "weight": 10,
-          "levelMin": 19,
-          "levelMax": 30
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0213",
           "weight": 10,
-          "levelMin": 35,
-          "levelMax": 38
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0215_hisui",
           "weight": 10,
-          "levelMin": 35,
-          "levelMax": 35
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0240",
           "weight": 10,
-          "levelMin": 13,
-          "levelMax": 28
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0247",
           "weight": 10,
-          "levelMin": 45,
-          "levelMax": 50
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0299",
           "weight": 10,
-          "levelMin": 18,
-          "levelMax": 20
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0374",
           "weight": 10,
-          "levelMin": 36,
-          "levelMax": 47
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0375",
           "weight": 10,
-          "levelMin": 44,
-          "levelMax": 48
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0610",
           "weight": 10,
-          "levelMin": 37,
-          "levelMax": 40
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0611",
           "weight": 10,
-          "levelMin": 36,
-          "levelMax": 41
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0633",
           "weight": 10,
-          "levelMin": 36,
-          "levelMax": 47
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0634",
           "weight": 10,
-          "levelMin": 45,
+          "levelMin": 39,
           "levelMax": 49
         },
         {
           "id": "0757",
           "weight": 10,
-          "levelMin": 23,
-          "levelMax": 25
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0758",
           "weight": 10,
-          "levelMin": 50,
-          "levelMax": 50
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0759",
           "weight": 10,
-          "levelMin": 19,
-          "levelMax": 22
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0760",
           "weight": 10,
-          "levelMin": 44,
-          "levelMax": 50
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0776",
           "weight": 10,
-          "levelMin": 43,
-          "levelMax": 47
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0782",
           "weight": 10,
-          "levelMin": 47,
-          "levelMax": 49
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0783",
           "weight": 10,
-          "levelMin": 42,
-          "levelMax": 42
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0884",
           "weight": 10,
-          "levelMin": 44,
-          "levelMax": 47
+          "levelMin": 23,
+          "levelMax": 33
         }
       ],
       "rainy": [
         {
           "id": "0246",
           "weight": 250,
-          "levelMin": 13,
-          "levelMax": 29
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0063",
           "weight": 250,
-          "levelMin": 26,
-          "levelMax": 26
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0129",
           "weight": 250,
-          "levelMin": 27,
-          "levelMax": 27
+          "levelMin": 5,
+          "levelMax": 15
         },
         {
           "id": "0132",
           "weight": 1,
-          "levelMin": 63,
-          "levelMax": 66
+          "levelMin": 29,
+          "levelMax": 39
         },
         {
           "id": "0248",
           "weight": 1,
-          "levelMin": 58,
-          "levelMax": 61
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0534",
           "weight": 1,
-          "levelMin": 69,
-          "levelMax": 70
+          "levelMin": 44,
+          "levelMax": 54
         },
         {
           "id": "0612",
           "weight": 1,
-          "levelMin": 61,
-          "levelMax": 66
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0635",
           "weight": 1,
-          "levelMin": 67,
-          "levelMax": 70
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0784",
           "weight": 1,
-          "levelMin": 57,
-          "levelMax": 58
+          "levelMin": 44,
+          "levelMax": 54
         },
         {
           "id": "0247",
           "weight": 18,
-          "levelMin": 42,
-          "levelMax": 49
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0610",
           "weight": 18,
-          "levelMin": 41,
-          "levelMax": 48
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0611",
           "weight": 18,
-          "levelMin": 47,
-          "levelMax": 47
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0633",
           "weight": 18,
-          "levelMin": 47,
-          "levelMax": 49
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0634",
           "weight": 18,
           "levelMin": 39,
-          "levelMax": 50
+          "levelMax": 49
         },
         {
           "id": "0757",
           "weight": 18,
-          "levelMin": 7,
-          "levelMax": 16
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0758",
           "weight": 18,
-          "levelMin": 39,
-          "levelMax": 42
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0759",
           "weight": 18,
-          "levelMin": 30,
-          "levelMax": 30
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0760",
           "weight": 18,
-          "levelMin": 43,
-          "levelMax": 48
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0776",
           "weight": 18,
-          "levelMin": 44,
-          "levelMax": 44
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0782",
           "weight": 18,
-          "levelMin": 38,
-          "levelMax": 38
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0783",
           "weight": 18,
-          "levelMin": 38,
-          "levelMax": 49
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0884",
           "weight": 18,
-          "levelMin": 47,
-          "levelMax": 47
+          "levelMin": 23,
+          "levelMax": 33
         }
       ],
       "stormy": [
         {
           "id": "0246",
           "weight": 30,
-          "levelMin": 30,
-          "levelMax": 30
-        },
-        {
-          "id": "0063",
-          "weight": 250,
-          "levelMin": 23,
+          "levelMin": 17,
           "levelMax": 27
         },
         {
-          "id": "0129",
+          "id": "0063",
           "weight": 250,
           "levelMin": 11,
           "levelMax": 21
         },
         {
+          "id": "0129",
+          "weight": 250,
+          "levelMin": 5,
+          "levelMax": 15
+        },
+        {
           "id": "0132",
           "weight": 1,
-          "levelMin": 66,
-          "levelMax": 68
+          "levelMin": 29,
+          "levelMax": 39
         },
         {
           "id": "0248",
           "weight": 1,
-          "levelMin": 57,
-          "levelMax": 62
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0534",
           "weight": 1,
-          "levelMin": 59,
-          "levelMax": 69
+          "levelMin": 44,
+          "levelMax": 54
         },
         {
           "id": "0612",
           "weight": 1,
           "levelMin": 50,
-          "levelMax": 64
+          "levelMax": 60
         },
         {
           "id": "0635",
           "weight": 1,
-          "levelMin": 63,
-          "levelMax": 67
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0784",
           "weight": 1,
-          "levelMin": 51,
-          "levelMax": 64
+          "levelMin": 44,
+          "levelMax": 54
         },
         {
           "id": "0247",
           "weight": 18,
-          "levelMin": 41,
-          "levelMax": 44
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0610",
           "weight": 18,
-          "levelMin": 36,
-          "levelMax": 36
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0611",
           "weight": 18,
-          "levelMin": 45,
-          "levelMax": 48
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0633",
           "weight": 18,
-          "levelMin": 41,
-          "levelMax": 49
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0634",
           "weight": 18,
-          "levelMin": 41,
+          "levelMin": 39,
           "levelMax": 49
         },
         {
           "id": "0757",
           "weight": 18,
-          "levelMin": 20,
-          "levelMax": 29
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0758",
           "weight": 18,
-          "levelMin": 36,
-          "levelMax": 39
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0759",
           "weight": 18,
-          "levelMin": 8,
-          "levelMax": 15
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0760",
           "weight": 18,
-          "levelMin": 43,
+          "levelMin": 33,
           "levelMax": 43
         },
         {
           "id": "0776",
           "weight": 18,
-          "levelMin": 49,
-          "levelMax": 50
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0782",
           "weight": 18,
-          "levelMin": 35,
-          "levelMax": 49
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0783",
           "weight": 18,
-          "levelMin": 36,
-          "levelMax": 38
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0884",
           "weight": 18,
-          "levelMin": 50,
-          "levelMax": 50
+          "levelMin": 23,
+          "levelMax": 33
         }
       ],
       "foggy": [
         {
           "id": "0246",
           "weight": 20,
-          "levelMin": 25,
+          "levelMin": 17,
           "levelMax": 27
         },
         {
           "id": "0063",
           "weight": 250,
-          "levelMin": 27,
-          "levelMax": 30
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0129",
           "weight": 250,
-          "levelMin": 15,
+          "levelMin": 5,
           "levelMax": 15
         },
         {
           "id": "0132",
           "weight": 1,
-          "levelMin": 54,
-          "levelMax": 62
+          "levelMin": 29,
+          "levelMax": 39
         },
         {
           "id": "0208",
           "weight": 1,
-          "levelMin": 63,
-          "levelMax": 67
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0248",
           "weight": 1,
-          "levelMin": 61,
-          "levelMax": 67
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0464",
           "weight": 1,
-          "levelMin": 69,
-          "levelMax": 69
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0472",
           "weight": 1,
-          "levelMin": 58,
-          "levelMax": 68
+          "levelMin": 45,
+          "levelMax": 55
         },
         {
           "id": "0476",
           "weight": 1,
-          "levelMin": 59,
-          "levelMax": 69
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0534",
           "weight": 1,
-          "levelMin": 66,
-          "levelMax": 67
+          "levelMin": 44,
+          "levelMax": 54
         },
         {
           "id": "0612",
           "weight": 1,
-          "levelMin": 53,
-          "levelMax": 56
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0635",
           "weight": 1,
-          "levelMin": 68,
-          "levelMax": 70
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0784",
           "weight": 1,
-          "levelMin": 63,
-          "levelMax": 64
+          "levelMin": 44,
+          "levelMax": 54
         },
         {
           "id": "0111",
           "weight": 13,
-          "levelMin": 8,
-          "levelMax": 22
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0112",
           "weight": 13,
-          "levelMin": 46,
-          "levelMax": 46
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0207",
           "weight": 13,
-          "levelMin": 10,
-          "levelMax": 18
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0213",
           "weight": 13,
-          "levelMin": 48,
-          "levelMax": 48
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0247",
           "weight": 13,
-          "levelMin": 46,
-          "levelMax": 48
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0299",
           "weight": 13,
-          "levelMin": 19,
-          "levelMax": 28
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0610",
           "weight": 13,
-          "levelMin": 50,
-          "levelMax": 50
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0611",
           "weight": 13,
-          "levelMin": 46,
-          "levelMax": 50
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0633",
           "weight": 13,
-          "levelMin": 36,
-          "levelMax": 42
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0634",
           "weight": 13,
-          "levelMin": 42,
-          "levelMax": 44
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0757",
           "weight": 13,
-          "levelMin": 13,
-          "levelMax": 25
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0758",
           "weight": 13,
-          "levelMin": 44,
-          "levelMax": 50
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0759",
           "weight": 13,
-          "levelMin": 28,
-          "levelMax": 30
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0760",
           "weight": 13,
-          "levelMin": 36,
-          "levelMax": 49
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0776",
           "weight": 13,
-          "levelMin": 42,
-          "levelMax": 45
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0782",
           "weight": 13,
-          "levelMin": 46,
-          "levelMax": 48
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0783",
           "weight": 13,
-          "levelMin": 50,
-          "levelMax": 50
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0884",
           "weight": 13,
-          "levelMin": 36,
-          "levelMax": 50
+          "levelMin": 23,
+          "levelMax": 33
         }
       ]
     },
@@ -2079,758 +2079,758 @@
         {
           "id": "0246",
           "weight": 12,
-          "levelMin": 27,
+          "levelMin": 17,
           "levelMax": 27
         },
         {
           "id": "0063",
           "weight": 250,
-          "levelMin": 23,
-          "levelMax": 29
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0129",
           "weight": 250,
-          "levelMin": 18,
-          "levelMax": 27
+          "levelMin": 5,
+          "levelMax": 15
         },
         {
           "id": "0076_alola",
           "weight": 1,
-          "levelMin": 68,
-          "levelMax": 68
+          "levelMin": 38,
+          "levelMax": 48
         },
         {
           "id": "0076",
           "weight": 1,
-          "levelMin": 57,
-          "levelMax": 69
+          "levelMin": 38,
+          "levelMax": 48
         },
         {
           "id": "0132",
           "weight": 1,
-          "levelMin": 54,
-          "levelMax": 62
+          "levelMin": 29,
+          "levelMax": 39
         },
         {
           "id": "0208",
           "weight": 1,
-          "levelMin": 51,
-          "levelMax": 61
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0248",
           "weight": 1,
-          "levelMin": 64,
-          "levelMax": 67
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0376",
           "weight": 1,
-          "levelMin": 61,
-          "levelMax": 61
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0464",
           "weight": 1,
-          "levelMin": 65,
-          "levelMax": 67
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0472",
           "weight": 1,
-          "levelMin": 61,
-          "levelMax": 69
+          "levelMin": 45,
+          "levelMax": 55
         },
         {
           "id": "0476",
           "weight": 1,
-          "levelMin": 61,
-          "levelMax": 67
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0534",
           "weight": 1,
-          "levelMin": 57,
-          "levelMax": 60
+          "levelMin": 44,
+          "levelMax": 54
         },
         {
           "id": "0612",
           "weight": 1,
-          "levelMin": 68,
-          "levelMax": 69
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0635",
           "weight": 1,
-          "levelMin": 61,
-          "levelMax": 70
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0784",
           "weight": 1,
-          "levelMin": 53,
-          "levelMax": 64
+          "levelMin": 44,
+          "levelMax": 54
         },
         {
           "id": "0887",
           "weight": 1,
           "levelMin": 50,
-          "levelMax": 57
+          "levelMax": 60
         },
         {
           "id": "0111",
           "weight": 9,
-          "levelMin": 21,
-          "levelMax": 21
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0112",
           "weight": 9,
-          "levelMin": 47,
-          "levelMax": 48
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0207",
           "weight": 9,
-          "levelMin": 28,
-          "levelMax": 28
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0213",
           "weight": 9,
-          "levelMin": 46,
-          "levelMax": 48
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0215_hisui",
           "weight": 9,
-          "levelMin": 43,
-          "levelMax": 49
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0240",
           "weight": 9,
-          "levelMin": 24,
+          "levelMin": 17,
           "levelMax": 27
         },
         {
           "id": "0247",
           "weight": 9,
-          "levelMin": 47,
-          "levelMax": 48
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0299",
           "weight": 9,
-          "levelMin": 27,
+          "levelMin": 17,
           "levelMax": 27
         },
         {
           "id": "0374",
           "weight": 9,
-          "levelMin": 45,
-          "levelMax": 50
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0375",
           "weight": 9,
-          "levelMin": 35,
-          "levelMax": 35
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0610",
           "weight": 9,
-          "levelMin": 50,
-          "levelMax": 50
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0611",
           "weight": 9,
-          "levelMin": 45,
-          "levelMax": 50
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0633",
           "weight": 9,
-          "levelMin": 48,
-          "levelMax": 48
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0634",
           "weight": 9,
-          "levelMin": 38,
-          "levelMax": 48
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0757",
           "weight": 9,
-          "levelMin": 14,
-          "levelMax": 16
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0758",
           "weight": 9,
-          "levelMin": 37,
-          "levelMax": 44
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0759",
           "weight": 9,
-          "levelMin": 6,
-          "levelMax": 28
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0760",
           "weight": 9,
-          "levelMin": 45,
-          "levelMax": 48
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0776",
           "weight": 9,
-          "levelMin": 44,
-          "levelMax": 48
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0782",
           "weight": 9,
-          "levelMin": 47,
-          "levelMax": 49
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0783",
           "weight": 9,
-          "levelMin": 36,
-          "levelMax": 36
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0884",
           "weight": 9,
-          "levelMin": 41,
-          "levelMax": 47
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0885",
           "weight": 9,
-          "levelMin": 39,
-          "levelMax": 50
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0886",
           "weight": 9,
-          "levelMin": 42,
-          "levelMax": 45
+          "levelMin": 33,
+          "levelMax": 43
         }
       ],
       "rainy": [
         {
           "id": "0246",
           "weight": 250,
-          "levelMin": 21,
-          "levelMax": 28
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0063",
           "weight": 250,
-          "levelMin": 12,
+          "levelMin": 11,
           "levelMax": 21
         },
         {
           "id": "0129",
           "weight": 250,
-          "levelMin": 11,
-          "levelMax": 29
+          "levelMin": 5,
+          "levelMax": 15
         },
         {
           "id": "0132",
           "weight": 1,
-          "levelMin": 52,
-          "levelMax": 53
+          "levelMin": 29,
+          "levelMax": 39
         },
         {
           "id": "0248",
           "weight": 1,
-          "levelMin": 69,
-          "levelMax": 70
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0534",
           "weight": 1,
-          "levelMin": 62,
-          "levelMax": 70
+          "levelMin": 44,
+          "levelMax": 54
         },
         {
           "id": "0612",
           "weight": 1,
           "levelMin": 50,
-          "levelMax": 59
+          "levelMax": 60
         },
         {
           "id": "0635",
           "weight": 1,
-          "levelMin": 53,
-          "levelMax": 62
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0784",
           "weight": 1,
-          "levelMin": 50,
-          "levelMax": 68
+          "levelMin": 44,
+          "levelMax": 54
         },
         {
           "id": "0887",
           "weight": 1,
-          "levelMin": 51,
-          "levelMax": 54
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0247",
           "weight": 16,
-          "levelMin": 40,
-          "levelMax": 46
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0610",
           "weight": 16,
-          "levelMin": 41,
-          "levelMax": 49
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0611",
           "weight": 16,
-          "levelMin": 41,
-          "levelMax": 45
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0633",
           "weight": 16,
-          "levelMin": 44,
-          "levelMax": 44
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0634",
           "weight": 16,
-          "levelMin": 47,
+          "levelMin": 39,
           "levelMax": 49
         },
         {
           "id": "0757",
           "weight": 16,
-          "levelMin": 12,
-          "levelMax": 17
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0758",
           "weight": 16,
-          "levelMin": 39,
-          "levelMax": 47
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0759",
           "weight": 16,
-          "levelMin": 8,
-          "levelMax": 14
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0760",
           "weight": 16,
-          "levelMin": 48,
-          "levelMax": 48
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0776",
           "weight": 16,
-          "levelMin": 48,
-          "levelMax": 49
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0782",
           "weight": 16,
-          "levelMin": 37,
-          "levelMax": 39
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0783",
           "weight": 16,
-          "levelMin": 50,
-          "levelMax": 50
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0884",
           "weight": 16,
-          "levelMin": 36,
-          "levelMax": 44
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0885",
           "weight": 16,
-          "levelMin": 47,
-          "levelMax": 50
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0886",
           "weight": 16,
-          "levelMin": 47,
-          "levelMax": 48
+          "levelMin": 33,
+          "levelMax": 43
         }
       ],
       "stormy": [
         {
           "id": "0246",
           "weight": 30,
-          "levelMin": 22,
-          "levelMax": 22
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0063",
           "weight": 250,
-          "levelMin": 10,
-          "levelMax": 10
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0129",
           "weight": 250,
-          "levelMin": 16,
-          "levelMax": 25
+          "levelMin": 5,
+          "levelMax": 15
         },
         {
           "id": "0132",
           "weight": 1,
-          "levelMin": 65,
-          "levelMax": 66
+          "levelMin": 29,
+          "levelMax": 39
         },
         {
           "id": "0248",
           "weight": 1,
-          "levelMin": 64,
-          "levelMax": 65
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0534",
           "weight": 1,
-          "levelMin": 56,
-          "levelMax": 61
+          "levelMin": 44,
+          "levelMax": 54
         },
         {
           "id": "0612",
           "weight": 1,
-          "levelMin": 64,
-          "levelMax": 66
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0635",
           "weight": 1,
-          "levelMin": 66,
-          "levelMax": 69
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0784",
           "weight": 1,
-          "levelMin": 51,
-          "levelMax": 67
+          "levelMin": 44,
+          "levelMax": 54
         },
         {
           "id": "0887",
           "weight": 1,
-          "levelMin": 55,
-          "levelMax": 69
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0247",
           "weight": 16,
-          "levelMin": 42,
-          "levelMax": 46
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0610",
           "weight": 16,
-          "levelMin": 40,
-          "levelMax": 48
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0611",
           "weight": 16,
-          "levelMin": 35,
-          "levelMax": 46
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0633",
           "weight": 16,
-          "levelMin": 40,
-          "levelMax": 44
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0634",
           "weight": 16,
-          "levelMin": 36,
-          "levelMax": 36
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0757",
           "weight": 16,
-          "levelMin": 29,
-          "levelMax": 29
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0758",
           "weight": 16,
-          "levelMin": 45,
-          "levelMax": 45
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0759",
           "weight": 16,
-          "levelMin": 27,
-          "levelMax": 28
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0760",
           "weight": 16,
-          "levelMin": 39,
+          "levelMin": 33,
           "levelMax": 43
         },
         {
           "id": "0776",
           "weight": 16,
-          "levelMin": 48,
-          "levelMax": 49
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0782",
           "weight": 16,
-          "levelMin": 37,
-          "levelMax": 45
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0783",
           "weight": 16,
-          "levelMin": 46,
-          "levelMax": 50
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0884",
           "weight": 16,
-          "levelMin": 41,
-          "levelMax": 46
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0885",
           "weight": 16,
-          "levelMin": 43,
-          "levelMax": 49
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0886",
           "weight": 16,
-          "levelMin": 50,
-          "levelMax": 50
+          "levelMin": 33,
+          "levelMax": 43
         }
       ],
       "foggy": [
         {
           "id": "0246",
           "weight": 20,
-          "levelMin": 23,
-          "levelMax": 25
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0063",
           "weight": 250,
-          "levelMin": 21,
-          "levelMax": 27
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0129",
           "weight": 250,
-          "levelMin": 9,
-          "levelMax": 20
+          "levelMin": 5,
+          "levelMax": 15
         },
         {
           "id": "0132",
           "weight": 1,
-          "levelMin": 55,
-          "levelMax": 64
+          "levelMin": 29,
+          "levelMax": 39
         },
         {
           "id": "0208",
           "weight": 1,
-          "levelMin": 50,
-          "levelMax": 54
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0248",
           "weight": 1,
-          "levelMin": 62,
-          "levelMax": 62
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0464",
           "weight": 1,
-          "levelMin": 65,
-          "levelMax": 66
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0472",
           "weight": 1,
-          "levelMin": 55,
-          "levelMax": 61
+          "levelMin": 45,
+          "levelMax": 55
         },
         {
           "id": "0476",
           "weight": 1,
-          "levelMin": 57,
-          "levelMax": 66
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0534",
           "weight": 1,
-          "levelMin": 57,
-          "levelMax": 57
+          "levelMin": 44,
+          "levelMax": 54
         },
         {
           "id": "0612",
           "weight": 1,
-          "levelMin": 53,
-          "levelMax": 68
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0635",
           "weight": 1,
-          "levelMin": 55,
-          "levelMax": 65
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0784",
           "weight": 1,
-          "levelMin": 51,
-          "levelMax": 62
+          "levelMin": 44,
+          "levelMax": 54
         },
         {
           "id": "0887",
           "weight": 1,
-          "levelMin": 52,
-          "levelMax": 69
+          "levelMin": 50,
+          "levelMax": 60
         },
         {
           "id": "0111",
           "weight": 11,
-          "levelMin": 13,
-          "levelMax": 13
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0112",
           "weight": 11,
-          "levelMin": 40,
-          "levelMax": 41
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0207",
           "weight": 11,
-          "levelMin": 12,
-          "levelMax": 26
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0213",
           "weight": 11,
-          "levelMin": 35,
-          "levelMax": 38
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0247",
           "weight": 11,
-          "levelMin": 39,
-          "levelMax": 45
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0299",
           "weight": 11,
-          "levelMin": 22,
-          "levelMax": 30
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0610",
           "weight": 11,
-          "levelMin": 47,
-          "levelMax": 50
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0611",
           "weight": 11,
-          "levelMin": 38,
-          "levelMax": 38
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0633",
           "weight": 11,
-          "levelMin": 47,
-          "levelMax": 48
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0634",
           "weight": 11,
-          "levelMin": 47,
-          "levelMax": 50
+          "levelMin": 39,
+          "levelMax": 49
         },
         {
           "id": "0757",
           "weight": 11,
-          "levelMin": 27,
-          "levelMax": 28
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0758",
           "weight": 11,
-          "levelMin": 48,
-          "levelMax": 49
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0759",
           "weight": 11,
-          "levelMin": 13,
-          "levelMax": 22
+          "levelMin": 11,
+          "levelMax": 21
         },
         {
           "id": "0760",
           "weight": 11,
-          "levelMin": 36,
-          "levelMax": 46
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0776",
           "weight": 11,
-          "levelMin": 44,
-          "levelMax": 45
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0782",
           "weight": 11,
-          "levelMin": 47,
-          "levelMax": 48
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0783",
           "weight": 11,
-          "levelMin": 49,
-          "levelMax": 49
+          "levelMin": 33,
+          "levelMax": 43
         },
         {
           "id": "0884",
           "weight": 11,
-          "levelMin": 40,
-          "levelMax": 44
+          "levelMin": 23,
+          "levelMax": 33
         },
         {
           "id": "0885",
           "weight": 11,
-          "levelMin": 40,
-          "levelMax": 50
+          "levelMin": 17,
+          "levelMax": 27
         },
         {
           "id": "0886",
           "weight": 11,
-          "levelMin": 39,
-          "levelMax": 39
+          "levelMin": 33,
+          "levelMax": 43
         }
       ]
     }
