@@ -38,7 +38,20 @@ const GEN_RANGES: ReadonlyArray<{ from: number; to: number }> = [
   { from: 906, to: TOTAL_POKEDEX },
 ];
 
-const HYPHEN_FORM_BASES = new Set(['0201', '0422', '0423', '0585', '0586', '0669', '0670', '0671']);
+const HYPHEN_FORM_BASES = new Set([
+  '0128',
+  '0201',
+  '0422',
+  '0423',
+  '0585',
+  '0586',
+  '0669',
+  '0670',
+  '0671',
+  '0745',
+  '0892',
+]);
+const HIDDEN_FORM_PATTERN = /-(mega|gmax)\b/;
 
 export class PokedexPhase implements IGamePhase {
   private ui: PokedexUi | null = null;
@@ -122,6 +135,7 @@ export class PokedexPhase implements IGamePhase {
       const sep = m[2];
 
       if (sep === '-' && !HYPHEN_FORM_BASES.has(base)) continue;
+      if (HIDDEN_FORM_PATTERN.test(key)) continue;
       const arr = variantsByBase.get(base);
       if (arr) arr.push(key);
       else variantsByBase.set(base, [key]);
