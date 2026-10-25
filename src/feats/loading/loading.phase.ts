@@ -797,6 +797,7 @@ export class LoadingPhase implements IGamePhase {
     this.scene.loadImage(TEXTURE.ICON_SHINY, 'ui/icons', 'icon_shiny');
     this.scene.loadImage(TEXTURE.ICON_OWNED, 'ui/icons', 'icon_owned');
     this.scene.loadImage(TEXTURE.ICON_LV, 'ui/icons', 'icon_lv');
+    this.scene.loadImage(TEXTURE.ICON_EXCLAMATION, 'ui/icons', 'icon_exclamation');
     this.scene.loadImage(TEXTURE.ICON_REGISTER, 'ui/icons', 'icon_register');
     this.scene.loadImage(TEXTURE.ICON_RATE_UP, 'ui', 'up_rate');
     this.scene.loadImage(TEXTURE.ICON_RATE_DOWN, 'ui', 'down_rate');

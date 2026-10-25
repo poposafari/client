@@ -281,6 +281,27 @@ export function addSprite(
   return scene.add.sprite(x, y, key, frame);
 }
 
+const BADGE_SCALE = 3;
+const BADGE_GLYPH_ORIGIN_X = 8 / 24;
+const BADGE_BLINK_MS = 500;
+
+export function addBlinkingBadge(
+  scene: Phaser.Scene,
+  x: number,
+  y: number,
+): Phaser.GameObjects.Image {
+  const badge = addImage(scene, TEXTURE.ICON_EXCLAMATION, undefined, x, y)
+    .setOrigin(BADGE_GLYPH_ORIGIN_X, 0.5)
+    .setScale(BADGE_SCALE);
+  const timer = scene.time.addEvent({
+    delay: BADGE_BLINK_MS,
+    loop: true,
+    callback: () => badge.setAlpha(badge.alpha > 0 ? 0 : 1),
+  });
+  badge.once(Phaser.GameObjects.Events.DESTROY, () => timer.remove());
+  return badge;
+}
+
 export function runFloatEffect(
   scene: Phaser.Scene,
   target: any,

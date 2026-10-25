@@ -11,7 +11,14 @@ import {
   TEXTSTYLE,
   TEXTURE,
 } from '@poposafari/types';
-import { addContainer, addWindow, addText, addImage, getTextStyle } from '@poposafari/utils';
+import {
+  addContainer,
+  addWindow,
+  addText,
+  addImage,
+  addBlinkingBadge,
+  getTextStyle,
+} from '@poposafari/utils';
 import i18next from 'i18next';
 
 export interface IMenuConfig {
@@ -37,6 +44,7 @@ export class MenuUi extends BaseUi implements IInputHandler, IRefreshableLanguag
     BORDER_PADDING: 40,
     RIGHT_MARGIN: 20,
     LEFT_MARGIN: 20,
+    BADGE_GAP: 12,
   } as const;
 
   protected config: IMenuConfig;
@@ -56,6 +64,7 @@ export class MenuUi extends BaseUi implements IInputHandler, IRefreshableLanguag
 
   protected window!: GWindow;
   protected itemSlots: GContainer[] = [];
+  protected badges: (GImage | null)[] = [];
   protected cursor!: GImage;
 
   public onSelect?: (item: IMenuItem) => void;
@@ -149,6 +158,7 @@ export class MenuUi extends BaseUi implements IInputHandler, IRefreshableLanguag
 
     this.itemSlots.forEach((slot) => slot.destroy());
     this.itemSlots = [];
+    this.badges = [];
 
     this.createItemSlots();
 
@@ -197,6 +207,14 @@ export class MenuUi extends BaseUi implements IInputHandler, IRefreshableLanguag
       } else {
         slotContainer.add([label, count]);
       }
+
+      let badge: GImage | null = null;
+      if (item.badge) {
+        badge = addBlinkingBadge(this.scene, 0, 0);
+        slotContainer.add(badge);
+      }
+      this.badges.push(badge);
+
       this.itemSlots.push(slotContainer);
       this.add(slotContainer);
     }
@@ -254,7 +272,7 @@ export class MenuUi extends BaseUi implements IInputHandler, IRefreshableLanguag
     this.itemSlots.forEach((slot, index) => {
       slot.setY(startY + index * this.config.itemHeight!);
 
-      const hasIcon = slot.list.length === 3;
+      const hasIcon = this.items[index]?.icon != null;
       const label = (hasIcon ? slot.list[1] : slot.list[0]) as any;
       const count = (hasIcon ? slot.list[2] : slot.list[1]) as any;
       const labelX = hasIcon ? labelXWithIcon : contentLeft;
@@ -296,7 +314,7 @@ export class MenuUi extends BaseUi implements IInputHandler, IRefreshableLanguag
   protected refreshList() {
     this.items.forEach((item, index) => {
       const slot = this.itemSlots[index];
-      const hasIcon = slot.list.length === 3;
+      const hasIcon = item.icon != null;
       const labelObj = (hasIcon ? slot.list[1] : slot.list[0]) as any;
       const countObj = (hasIcon ? slot.list[2] : slot.list[1]) as any;
 
@@ -313,6 +331,9 @@ export class MenuUi extends BaseUi implements IInputHandler, IRefreshableLanguag
 
       if (labelObj.setColor) labelObj.setColor(color);
       if (countObj.setColor) countObj.setColor(color);
+
+      const badge = this.badges[index];
+      if (badge) badge.setX(labelObj.x + labelObj.displayWidth + this.LAYOUT.BADGE_GAP);
     });
 
     if (this.itemSlots[this.cursorIndex]) {

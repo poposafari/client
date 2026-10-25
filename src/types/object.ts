@@ -47,6 +47,7 @@ export interface IMenuItem {
   disabled?: boolean;
   registerIcon?: boolean;
   ownedIcon?: boolean;
+  badge?: boolean;
 }
 
 export interface IMenuListConfig {
