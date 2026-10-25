@@ -64,6 +64,7 @@ export const error: TranslationError = {
   OAUTH_CANCELED: 'OAuthログインが キャンセルされました。',
   FOSSIL_RECIPE_NOT_FOUND: 'ふっかつ できない カセキです。',
   FOSSIL_INGREDIENT_INSUFFICIENT: 'ふっかつに ひつような カセキが たりません。',
+  POKEDEX_REWARD_NOT_CLAIMABLE: 'うけとれない ごほうびです。',
   POKEMON_BOX_FULL: 'ポケモンボックスが いっぱいだ！\nボックスを せいりしてください。',
 
   // ===== Client validation =====

@@ -10,6 +10,8 @@ type TranslationTrainer = {
   };
   rewardTitle: string;
   expMax: string;
+  expReceived: string;
+  levelUp: string;
 };
 
 export const trainer: TranslationTrainer = {
@@ -24,4 +26,6 @@ export const trainer: TranslationTrainer = {
   },
   rewardTitle: 'EXP de Entrenador',
   expMax: 'MAX',
+  expReceived: '¡Ganaste {{exp}} de EXP de Entrenador!',
+  levelUp: '¡Tu nivel de Entrenador subió al Nv. {{level}}!',
 };

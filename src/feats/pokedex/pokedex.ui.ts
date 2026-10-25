@@ -4,6 +4,7 @@ import { GameScene } from '@poposafari/scenes';
 import { DEPTH, GameAction, TEXTSHADOW, TEXTSTYLE, TEXTURE } from '@poposafari/types';
 import {
   addBackground,
+  addBlinkingBadge,
   addImage,
   addText,
   getPokedexBaseId,
@@ -14,6 +15,9 @@ import i18next from 'i18next';
 import { buildCaughtSets, isPokedexSeen } from './pokedex.util';
 
 const MASK_NAME = '----------';
+const INPUT_GUIDE_MAX_WIDTH = 1000;
+const REWARD_GUIDE_ENTRY = 2;
+const REWARD_BADGE_RAISE_Y = 22;
 
 export class PokedexUi extends BaseUi {
   private bg!: GImage;
@@ -23,6 +27,7 @@ export class PokedexUi extends BaseUi {
   private titleIconRight!: GImage;
 
   private inputGuide!: KeyGuideBarContainer;
+  private rewardBadge!: GImage;
 
   private infoFront!: GImage;
   private infoName!: GText;
@@ -49,6 +54,7 @@ export class PokedexUi extends BaseUi {
       entries: [
         { keys: [i18next.t('etc:arrowKey')], description: i18next.t('etc:move') },
         { actions: [GameAction.CONFIRM], description: i18next.t('etc:pokedexDetail') },
+        { actions: [GameAction.MENU], description: i18next.t('etc:pokedexReward') },
         { actions: [GameAction.CANCEL], description: i18next.t('etc:cancel') },
       ],
       keycapTextSize: 40,
@@ -63,10 +69,25 @@ export class PokedexUi extends BaseUi {
       gapBetweenEntries: 25,
       gapInsideEntry: 4,
       align: 'left',
-      maxWidth: this.scene.cameras.main.width - 60,
+      maxWidth: INPUT_GUIDE_MAX_WIDTH,
     });
     this.inputGuide.setPosition(-940, +495);
     this.add(this.inputGuide);
+
+    this.rewardBadge = addBlinkingBadge(this.scene, 0, 0).setOrigin(0.5, 0.5).setVisible(false);
+    this.add(this.rewardBadge);
+  }
+
+  setRewardBadge(visible: boolean): void {
+    const desc = this.inputGuide.getEntryDescriptionText(REWARD_GUIDE_ENTRY);
+    if (desc) {
+      const scale = this.inputGuide.scaleX;
+      const centerX =
+        this.inputGuide.x + (desc.x + desc.displayWidth * (0.5 - desc.originX)) * scale;
+      const top = this.inputGuide.y + (desc.y - desc.displayHeight * desc.originY) * scale;
+      this.rewardBadge.setPosition(centerX, top - REWARD_BADGE_RAISE_Y);
+    }
+    this.rewardBadge.setVisible(visible);
   }
 
   private createTitleLayout(): void {

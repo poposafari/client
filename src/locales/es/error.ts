@@ -62,6 +62,7 @@ export const error: TranslationError = {
   OAUTH_CANCELED: 'Se canceló el inicio de sesión de OAuth.',
   FOSSIL_RECIPE_NOT_FOUND: 'Este fósil no se puede restaurar.',
   FOSSIL_INGREDIENT_INSUFFICIENT: 'No hay fósiles suficientes para la restauración.',
+  POKEDEX_REWARD_NOT_CLAIMABLE: 'Esta recompensa no se puede recibir.',
   POKEMON_BOX_FULL: '¡Tu caja de Pokémon está llena!\nOrganiza tus cajas.',
 
   // ===== Client validation =====

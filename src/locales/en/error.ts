@@ -62,6 +62,7 @@ export const error: TranslationError = {
   OAUTH_CANCELED: 'OAuth login was canceled.',
   FOSSIL_RECIPE_NOT_FOUND: 'This fossil cannot be restored.',
   FOSSIL_INGREDIENT_INSUFFICIENT: 'Not enough fossils for restoration.',
+  POKEDEX_REWARD_NOT_CLAIMABLE: 'This reward cannot be claimed.',
   POKEMON_BOX_FULL: 'Your Pokémon Box is full!\nPlease organize your boxes.',
 
   // ===== Client validation =====

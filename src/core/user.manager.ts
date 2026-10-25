@@ -44,6 +44,7 @@ export class UserManager {
   private party!: GetMeRes['party'];
   private itemSlots!: string[];
   private visitedMaps!: Set<string>;
+  private pokedexRewards!: Set<string>;
   private pokemonBoxCount!: number;
   private safariTicket!: SafariTicketStatusRes;
 
@@ -81,6 +82,7 @@ export class UserManager {
     this.party = undefined as unknown as GetMeRes['party'];
     this.itemSlots = undefined as unknown as string[];
     this.visitedMaps = undefined as unknown as Set<string>;
+    this.pokedexRewards = undefined as unknown as Set<string>;
     this.pokemonBoxCount = undefined as unknown as number;
     this.safariTicket = undefined as unknown as SafariTicketStatusRes;
 
@@ -128,6 +130,7 @@ export class UserManager {
     ]);
     this.pokedex = user.pokedex;
     this.visitedMaps = new Set(user.visitedMaps ?? []);
+    this.pokedexRewards = new Set(user.pokedexRewards ?? []);
     this.pokemonBoxCount = user.pokemonBoxCount ?? 0;
     this.safariTicket = user.safariTicket;
   }
@@ -361,6 +364,14 @@ export class UserManager {
     } else {
       this.pokedex.push({ pokedexId, caughtCount: 1 });
     }
+  }
+
+  getPokedexRewards(): ReadonlySet<string> {
+    return this.pokedexRewards ?? new Set();
+  }
+
+  addPokedexRewards(rewardIds: string[]): void {
+    for (const id of rewardIds) this.pokedexRewards.add(id);
   }
 
   getTownMap(): TownMapEntry[] | null {

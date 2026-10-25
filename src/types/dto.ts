@@ -81,6 +81,7 @@ export interface GetMeRes {
     pokedexId: string;
     caughtCount: number;
   }[];
+  pokedexRewards: string[];
   pokemonBoxCount: number;
   visitedMaps: string[];
   safariTicket: SafariTicketStatusRes;
@@ -91,6 +92,12 @@ export interface SafariTicketStatusRes {
   cap: number;
   nextTicketAt: number | null;
   nextTicketInMs: number | null;
+}
+
+export interface ClaimPokedexRewardsRes {
+  claimedRewardIds: string[];
+  items: { itemId: string; quantity: number }[];
+  userExp: UserExpReward | null;
 }
 
 export interface SafariTicketClaimRes {

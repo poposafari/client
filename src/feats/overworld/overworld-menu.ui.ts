@@ -1,9 +1,13 @@
 import { GameScene } from '@poposafari/scenes';
-import { GameAction, SFX, TEXTURE } from '@poposafari/types';
+import { GameAction, IMenuItem, SFX, TEXTURE } from '@poposafari/types';
 import { MenuUi } from '../menu/menu-ui';
 import i18next from '@poposafari/i18n';
+import {
+  computePokedexProgress,
+  hasAnyClaimablePokedexReward,
+} from '../pokedex/pokedex-reward.data';
 
-const BASE_MENU_ITEMS = (gender: 'male' | 'female') => [
+const BASE_MENU_ITEMS = (gender: 'male' | 'female'): IMenuItem[] => [
   { key: 'pokedex', label: i18next.t('etc:pokedex'), icon: TEXTURE.ICON_POKEDEX },
   { key: 'pc', label: i18next.t('etc:pc'), icon: TEXTURE.ICON_PC },
   {
@@ -49,7 +53,7 @@ const MENU_ITEMS = (inSafari: boolean, gender: 'male' | 'female') => {
   return items;
 };
 
-const NEWBIE_MENU_ITEMS = () => [
+const NEWBIE_MENU_ITEMS = (): IMenuItem[] => [
   { key: 'option', label: i18next.t('etc:option'), icon: TEXTURE.ICON_OPTION },
   TITLE_ITEM(),
   CANCEL_ITEM(),
@@ -83,6 +87,13 @@ export class OverworldMenuUi extends MenuUi {
     return map.startsWith('s');
   }
 
+  private hasClaimablePokedexReward(): boolean {
+    const user = this.scene.getUser();
+    if (!user) return false;
+    const progress = computePokedexProgress(this.scene.getMasterData(), user.getPokedex() ?? []);
+    return hasAnyClaimablePokedexReward(progress, user.getPokedexRewards());
+  }
+
   private isNewbie(): boolean {
     const profile = this.scene.getUser()?.getProfile();
     return profile?.lastLocation.map === 's000' && profile?.hasStarter === true;
@@ -92,6 +103,8 @@ export class OverworldMenuUi extends MenuUi {
     const inSafari = this.isInSafari();
     const gender = this.scene.getUser()?.getProfile().gender ?? 'male';
     const items = this.isNewbie() ? NEWBIE_MENU_ITEMS() : MENU_ITEMS(inSafari, gender);
+    const pokedexItem = items.find((item) => item.key === 'pokedex');
+    if (pokedexItem) pokedexItem.badge = this.hasClaimablePokedexReward();
     const foundIndex = initialCursorKey
       ? items.findIndex((item) => item.key === initialCursorKey)
       : -1;

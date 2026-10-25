@@ -62,6 +62,7 @@ export const error: TranslationError = {
   OAUTH_CANCELED: 'La connexion OAuth a été annulée.',
   FOSSIL_RECIPE_NOT_FOUND: 'Ce fossile ne peut pas être restauré.',
   FOSSIL_INGREDIENT_INSUFFICIENT: 'Pas assez de fossiles pour la restauration.',
+  POKEDEX_REWARD_NOT_CLAIMABLE: 'Cette récompense ne peut pas être récupérée.',
   POKEMON_BOX_FULL: 'Votre Boîte Pokémon est pleine !\nVeuillez réorganiser vos boîtes.',
 
   // ===== Client validation =====

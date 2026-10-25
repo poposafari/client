@@ -1,9 +1,10 @@
 import { GameScene } from '@poposafari/scenes';
-import { KEY, SFX, TEXTCOLOR, TEXTURE } from '@poposafari/types';
+import { GameAction, KEY, SFX, TEXTCOLOR, TEXTURE } from '@poposafari/types';
 import { MenuListUi } from '../menu/menu-list.ui';
 
 export class PokedexListUi extends MenuListUi {
   public onFilterShift?: (delta: -1 | 1) => void;
+  public onMenuRequested?: () => void;
 
   constructor(scene: GameScene) {
     super(scene, scene.getInputManager(), {
@@ -19,6 +20,14 @@ export class PokedexListUi extends MenuListUi {
     this.setWindowVisible(false);
     this.setDefaultColor(TEXTCOLOR.BLACK);
     this.setHighlightColor(null);
+  }
+
+  onInput(key: string, action: GameAction | null): void {
+    if (action === GameAction.MENU) {
+      this.onMenuRequested?.();
+      return;
+    }
+    super.onInput(key, action);
   }
 
   protected handleCustomInput(key: string): void {

@@ -108,8 +108,8 @@ export class PokedexFilterUi extends BaseUi {
     }
   }
 
-  setCounts(caught: number, total: number): void {
-    this.countText.setText(`${this.countLabel}  ${caught}/${total}`);
+  setCounts(caught: number, total: number, percent: number): void {
+    this.countText.setText(`${this.countLabel}  ${caught}/${total} (${percent}%)`);
   }
 
   onInput(_key: string): void {}

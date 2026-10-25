@@ -10,6 +10,8 @@ type TranslationTrainer = {
   };
   rewardTitle: string;
   expMax: string;
+  expReceived: string;
+  levelUp: string;
 };
 
 export const trainer: TranslationTrainer = {
@@ -24,4 +26,6 @@ export const trainer: TranslationTrainer = {
   },
   rewardTitle: '트레이너 EXP',
   expMax: 'MAX',
+  expReceived: '트레이너 EXP를 {{exp}} 받았다!',
+  levelUp: '트레이너 레벨이 {{level}}에 도달했다!',
 };

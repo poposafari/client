@@ -63,6 +63,7 @@ export const error: TranslationError = {
   OAUTH_CANCELED: '외부 로그인이 취소되었습니다.',
   FOSSIL_RECIPE_NOT_FOUND: '복원할 수 없는 화석입니다.',
   FOSSIL_INGREDIENT_INSUFFICIENT: '복원에 필요한 화석이 부족합니다.',
+  POKEDEX_REWARD_NOT_CLAIMABLE: '받을 수 없는 보상입니다.',
   POKEMON_BOX_FULL: '포켓몬 박스가 가득 찼다!\n박스를 정리해 주세요.',
 
   // ===== Client validation =====

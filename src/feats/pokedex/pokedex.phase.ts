@@ -1,15 +1,37 @@
 import { IGamePhase } from '@poposafari/core';
-import { GameScene } from '@poposafari/scenes';
+import { GameEvent, GameScene } from '@poposafari/scenes';
 import { IMenuItem, SFX } from '@poposafari/types';
-import { getPokemonI18Name, screenFadeIn } from '@poposafari/utils';
+import {
+  getPokedexBaseId,
+  getPokemonI18Name,
+  screenFadeIn,
+  showApiErrorAsTalk,
+} from '@poposafari/utils';
 import i18next from '@poposafari/i18n';
 import { PokedexUi } from './pokedex.ui';
 import { PokedexListUi } from './pokedex-list.ui';
 import { PokedexFilterUi } from './pokedex-filter.ui';
 import { PokedexDetailUi } from './pokedex-detail.ui';
-import { buildCaughtSets, isPokedexSeen, type CaughtSets } from './pokedex.util';
+import { PokedexRewardUi, type PokedexRewardContent } from './pokedex-reward.ui';
+import {
+  buildCaughtSets,
+  buildPokedexRows,
+  isPokedexSeen,
+  type CaughtSets,
+  type PokedexRow,
+} from './pokedex.util';
+import {
+  POKEDEX_REWARD_SCOPES,
+  computePokedexProgress,
+  floorPercent,
+  getPokedexRewardState,
+  getPokedexRewardSteps,
+  hasAnyClaimablePokedexReward,
+  hasClaimablePokedexReward,
+  sumPokedexRewards,
+  type PokedexProgress,
+} from './pokedex-reward.data';
 
-const TOTAL_POKEDEX = 1025;
 const NAME_MASK = '----------';
 
 const FILTER_KEYS = [
@@ -25,48 +47,27 @@ const FILTER_KEYS = [
   'etc:pokedexFilter_9',
 ] as const;
 
-const GEN_RANGES: ReadonlyArray<{ from: number; to: number }> = [
-  { from: 1, to: TOTAL_POKEDEX },
-  { from: 1, to: 151 },
-  { from: 152, to: 251 },
-  { from: 252, to: 386 },
-  { from: 387, to: 493 },
-  { from: 494, to: 649 },
-  { from: 650, to: 721 },
-  { from: 722, to: 809 },
-  { from: 810, to: 905 },
-  { from: 906, to: TOTAL_POKEDEX },
-];
-
-const HYPHEN_FORM_BASES = new Set([
-  '0128',
-  '0201',
-  '0422',
-  '0423',
-  '0585',
-  '0586',
-  '0669',
-  '0670',
-  '0671',
-  '0745',
-  '0892',
-]);
-const HIDDEN_FORM_PATTERN = /-(mega|gmax)\b/;
-
 export class PokedexPhase implements IGamePhase {
   private ui: PokedexUi | null = null;
   private listUi: PokedexListUi | null = null;
   private filterUi: PokedexFilterUi | null = null;
   private detailUi: PokedexDetailUi | null = null;
+  private rewardUi: PokedexRewardUi | null = null;
 
   private filterIdx = 0;
   private lastItems: IMenuItem[] = [];
+  private rows: PokedexRow[] = [];
   private caughtSets: CaughtSets = { keySet: new Set(), baseSet: new Set() };
+  private progress: PokedexProgress | null = null;
+  private rewardOpen = false;
 
   constructor(private scene: GameScene) {}
 
   async enter(): Promise<void> {
-    this.caughtSets = buildCaughtSets(this.scene.getUser()?.getPokedex() ?? []);
+    const pokedex = this.scene.getUser()?.getPokedex() ?? [];
+    this.caughtSets = buildCaughtSets(pokedex);
+    this.rows = buildPokedexRows(this.scene.getMasterData().getPokemonDataKeys());
+    this.progress = computePokedexProgress(this.scene.getMasterData(), pokedex);
 
     this.ui = new PokedexUi(this.scene);
     this.ui.show();
@@ -83,6 +84,9 @@ export class PokedexPhase implements IGamePhase {
     this.listUi = new PokedexListUi(this.scene);
     this.listUi.onCursorMove = (_idx, item) => this.ui?.updateInfo(item.key);
     this.listUi.onFilterShift = (delta) => this.shiftFilter(delta);
+    this.listUi.onMenuRequested = () => void this.openRewards();
+
+    this.rewardUi = new PokedexRewardUi(this.scene);
 
     this.applyFilter();
     screenFadeIn(this.scene, { duration: 800 });
@@ -120,61 +124,133 @@ export class PokedexPhase implements IGamePhase {
     const caught = this.lastItems.filter((i) => i.ownedIcon).length;
     const total = this.lastItems.length;
     this.filterUi?.setActiveFilter(this.filterIdx);
-    this.filterUi?.setCounts(caught, total);
+    this.filterUi?.setCounts(caught, total, floorPercent(caught, total));
+    this.refreshRewardBadge();
+  }
+
+  private refreshRewardBadge(): void {
+    const progress = this.progress;
+    const claimed = this.scene.getUser()?.getPokedexRewards();
+    if (!progress || !claimed) return;
+    this.ui?.setRewardBadge(hasAnyClaimablePokedexReward(progress, claimed));
+  }
+
+  private async openRewards(): Promise<void> {
+    if (this.rewardOpen || !this.rewardUi || !this.progress) return;
+    this.rewardOpen = true;
+    this.scene.getAudio().playEffect(SFX.OPEN_0);
+
+    let cursorIndex = 0;
+    this.rewardUi.show();
+    while (this.rewardUi && this.progress) {
+      const claimed = this.scene.getUser()?.getPokedexRewards();
+      if (!claimed) break;
+      this.rewardUi.setContent(this.buildRewardContent(this.progress, claimed), cursorIndex);
+
+      const selected = await this.rewardUi.waitForSelect();
+      if (!this.rewardUi || !selected) break;
+      if (selected.type === 'page') {
+        this.shiftFilter(selected.delta);
+        cursorIndex = 0;
+        continue;
+      }
+      cursorIndex = selected.cursorIndex;
+      if (selected.rewardIds.length > 0) await this.claimRewards(selected.rewardIds);
+    }
+
+    this.rewardUi?.hide();
+    this.rewardOpen = false;
+    this.refreshRewardBadge();
+  }
+
+  private buildRewardContent(
+    progress: PokedexProgress,
+    claimed: ReadonlySet<string>,
+  ): PokedexRewardContent {
+    const scope = POKEDEX_REWARD_SCOPES[this.filterIdx];
+    const registered = progress.registered[scope];
+    const total = progress.totals[scope];
+    const claimable = POKEDEX_REWARD_SCOPES.map((s) =>
+      hasClaimablePokedexReward(s, progress, claimed),
+    );
+    return {
+      title: i18next.t('etc:pokedexRewardTitle', {
+        filter: i18next.t(FILTER_KEYS[this.filterIdx]),
+      }),
+      progress: `${i18next.t('etc:pokedexCountLabel')}  ${registered}/${total} (${floorPercent(registered, total)}%)`,
+      rows: getPokedexRewardSteps(scope).map((step) => ({
+        step,
+        state: getPokedexRewardState(step, progress, claimed),
+      })),
+      pageBadges: {
+        prev: claimable.slice(0, this.filterIdx).some(Boolean),
+        next: claimable.slice(this.filterIdx + 1).some(Boolean),
+      },
+    };
+  }
+
+  private async claimRewards(rewardIds: string[]): Promise<void> {
+    const user = this.scene.getUser();
+    if (!user) return;
+
+    try {
+      const res = await this.scene.getApi().claimPokedexRewards(rewardIds);
+      if (!res) return;
+
+      user.addPokedexRewards(rewardIds);
+      for (const item of res.items) user.updateItemQuantity(item.itemId, item.quantity);
+      if (res.userExp) {
+        const { level, exp, expMax } = res.userExp;
+        user.setTrainer({ level, exp, expMax });
+        this.scene.events.emit(GameEvent.PROFILE_CHANGED);
+      }
+
+      const talk = this.scene.getMessage('talk');
+      if (res.claimedRewardIds.length === 0) {
+        await talk.showMessage(i18next.t('etc:pokedexRewardAlreadyClaimed'));
+        return;
+      }
+
+      const granted = sumPokedexRewards(res.claimedRewardIds);
+      const messages = granted.items.map(({ itemId, quantity }) =>
+        i18next.t('etc:pokedexRewardReceived', {
+          item: i18next.t(`item:${itemId}.name`, { defaultValue: itemId }),
+          count: quantity,
+        }),
+      );
+      if (granted.exp > 0) {
+        messages.push(i18next.t('trainer:expReceived', { exp: granted.exp.toLocaleString() }));
+      }
+      if (res.userExp?.leveledUp) {
+        messages.push(i18next.t('trainer:levelUp', { level: res.userExp.level }));
+      }
+
+      this.scene.getAudio().playEffect(SFX.GET_0);
+      await talk.showMessage(messages);
+    } catch (e) {
+      await showApiErrorAsTalk(this.scene, e);
+    }
   }
 
   private buildItems(filterIdx: number): IMenuItem[] {
-    const masterData = this.scene.getMasterData();
-    const { keySet: caughtKeySet, baseSet: caughtBaseSet } = this.caughtSets;
-
-    const variantsByBase = new Map<string, string[]>();
-    for (const key of masterData.getPokemonDataKeys()) {
-      const m = key.match(/^(\d{4})([-_])/);
-      if (!m) continue;
-      const base = m[1];
-      const sep = m[2];
-
-      if (sep === '-' && !HYPHEN_FORM_BASES.has(base)) continue;
-      if (HIDDEN_FORM_PATTERN.test(key)) continue;
-      const arr = variantsByBase.get(base);
-      if (arr) arr.push(key);
-      else variantsByBase.set(base, [key]);
-    }
-    for (const arr of variantsByBase.values()) arr.sort();
-
-    const range = GEN_RANGES[filterIdx];
-    const items: IMenuItem[] = [];
-    for (let i = range.from; i <= range.to; i++) {
-      const id = String(i).padStart(4, '0');
-      const variants = variantsByBase.get(id);
-      const hasBase = !!masterData.getPokemonData(id);
-      if (!hasBase && !variants) continue;
-
-      if (hasBase) {
-        const isBaseSeen = caughtBaseSet.has(id);
-        const baseName = isBaseSeen ? getPokemonI18Name(id) : NAME_MASK;
-        items.push({
-          key: id,
-          label: `${id}  ${baseName}`,
-          ownedIcon: caughtKeySet.has(id),
-        });
-      }
-
-      if (!variants) continue;
-      for (const vKey of variants) {
-        const isVariantSeen = caughtKeySet.has(vKey);
-        const variantName = isVariantSeen ? getPokemonI18Name(vKey) : NAME_MASK;
-        items.push({
-          key: vKey,
-          label: `${id}  ${variantName}`,
-          ownedIcon: isVariantSeen,
-        });
-      }
-    }
-    return items;
+    const { keySet } = this.caughtSets;
+    const rows = filterIdx === 0 ? this.rows : this.rows.filter((r) => r.gen === filterIdx);
+    return rows.map(({ key }) => {
+      const name = isPokedexSeen(key, this.caughtSets) ? getPokemonI18Name(key) : NAME_MASK;
+      return {
+        key,
+        label: `${getPokedexBaseId(key)}  ${name}`,
+        ownedIcon: keySet.has(key),
+      };
+    });
   }
 
   exit(): void {
+    if (this.rewardUi) {
+      this.rewardUi.hide();
+      this.rewardUi.destroy();
+      this.rewardUi = null;
+    }
     if (this.detailUi) {
       this.detailUi.hide();
       this.detailUi.destroy();

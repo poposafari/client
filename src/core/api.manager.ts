@@ -2,6 +2,7 @@ import axios, { AxiosError, AxiosInstance } from 'axios';
 import i18next from 'i18next';
 import { ApiError, ErrorCode } from '@poposafari/types';
 import {
+  ClaimPokedexRewardsRes,
   CostumeEntry,
   CreateUserReq,
   GameConnectRes,
@@ -293,6 +294,14 @@ export class ApiManager {
 
   async getPokedex(): Promise<PokedexEntry[] | null> {
     const res = await this.client.get<ApiResponse<PokedexEntry[]>>('/users/me/pokedex');
+    return res.data.success ? res.data.data : null;
+  }
+
+  async claimPokedexRewards(rewardIds: string[]): Promise<ClaimPokedexRewardsRes | null> {
+    const res = await this.client.post<ApiResponse<ClaimPokedexRewardsRes>>(
+      '/users/me/pokedex/rewards/claim',
+      { rewardIds },
+    );
     return res.data.success ? res.data.data : null;
   }
 
