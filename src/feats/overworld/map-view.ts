@@ -23,6 +23,8 @@ import { AnimatedTiles } from './animated-tiles';
 
 export type MapNpc = NpcObject | MovingNpcObject;
 
+const EVENT_LAYER_NAMES = ['event', 'event_1'];
+
 export class MapView {
   private scene!: GameScene;
   private sceneWidth!: number;
@@ -32,8 +34,7 @@ export class MapView {
   private layers: Phaser.Tilemaps.TilemapLayer[] = [];
 
   private layerContainer!: Phaser.GameObjects.Container;
-  private foregroundContainer!: Phaser.GameObjects.Container;
-  private foreground1Container!: Phaser.GameObjects.Container;
+  private foregroundContainers: Phaser.GameObjects.Container[] = [];
 
   private triggers: TriggerObject[] = [];
   private npcs: MapNpc[] = [];
@@ -54,12 +55,8 @@ export class MapView {
     return this.layerContainer;
   }
 
-  getForegroundContainer(): Phaser.GameObjects.Container {
-    return this.foregroundContainer;
-  }
-
-  getForeground1Container(): Phaser.GameObjects.Container {
-    return this.foreground1Container;
+  getForegroundContainers(): Phaser.GameObjects.Container[] {
+    return this.foregroundContainers;
   }
 
   getTriggers(): TriggerObject[] {
@@ -72,28 +69,21 @@ export class MapView {
 
   setup(config: MapConfig): void {
     this.layerContainer = this.scene.add.container(0, 0);
-    this.foregroundContainer = this.scene.add.container(0, 0);
-    this.foreground1Container = this.scene.add.container(0, 0);
+    this.foregroundContainers = config.foreground.map(() => this.scene.add.container(0, 0));
+    const containers = [this.layerContainer, ...this.foregroundContainers];
 
-    this.layerContainer.setVisible(false);
-    this.foregroundContainer.setVisible(false);
-    this.foreground1Container.setVisible(false);
+    for (const container of containers) container.setVisible(false);
 
     if (config.dayNightFilter !== false) {
-      this.layerContainer.setPostPipeline(DayNightFilter.KEY);
-      this.foregroundContainer.setPostPipeline(DayNightFilter.KEY);
-      this.foreground1Container.setPostPipeline(DayNightFilter.KEY);
+      for (const container of containers) container.setPostPipeline(DayNightFilter.KEY);
     }
 
     if (config.specialFilter?.kind === 'cave') {
       CaveFilter.setVariant(config.specialFilter.variant);
-      this.layerContainer.setPostPipeline(CaveFilter.KEY);
-      this.foregroundContainer.setPostPipeline(CaveFilter.KEY);
-      this.foreground1Container.setPostPipeline(CaveFilter.KEY);
+      for (const container of containers) container.setPostPipeline(CaveFilter.KEY);
     }
 
-    this.foregroundContainer.setDepth(DEPTH.FOREGROUND);
-    this.foreground1Container.setDepth(DEPTH.FOREGROUND);
+    for (const container of this.foregroundContainers) container.setDepth(DEPTH.FOREGROUND);
 
     this.map = this.scene.make.tilemap({ key: config.key });
 
@@ -105,13 +95,9 @@ export class MapView {
       this.addLayer(layer.idx, layer.texture, layer.depth);
     }
 
-    const [fg0, fg1] = config.foreground;
-    if (fg0) {
-      this.addForegroundLayer(fg0.idx, fg0.texture, fg0.depth, this.foregroundContainer);
-    }
-    if (fg1) {
-      this.addForegroundLayer(fg1.idx, fg1.texture, fg1.depth, this.foreground1Container);
-    }
+    config.foreground.forEach((fg, i) => {
+      this.addForegroundLayer(fg.idx, fg.texture, fg.depth, this.foregroundContainers[i]);
+    });
 
     this.triggers = [];
     if (config.triggers?.length) {
@@ -147,9 +133,7 @@ export class MapView {
 
     this.animatedTiles.init(this.map);
 
-    this.layerContainer.setVisible(true);
-    this.foregroundContainer.setVisible(true);
-    this.foreground1Container.setVisible(true);
+    for (const container of containers) container.setVisible(true);
   }
 
   update(delta: number): void {
@@ -171,17 +155,11 @@ export class MapView {
       this.layers = [];
     }
 
-    if (this.foregroundContainer) {
-      this.foregroundContainer.removeAll(true);
-      this.foregroundContainer.destroy();
-      this.foregroundContainer = null!;
+    for (const container of this.foregroundContainers) {
+      container.removeAll(true);
+      container.destroy();
     }
-
-    if (this.foreground1Container) {
-      this.foreground1Container.removeAll(true);
-      this.foreground1Container.destroy();
-      this.foreground1Container = null!;
-    }
+    this.foregroundContainers = [];
 
     for (const npc of this.npcs) {
       npc.destroy();
@@ -256,44 +234,42 @@ export class MapView {
   }
 
   getGrassVariantAt(tileX: number, tileY: number): 1 | 2 | null {
-    if (!this.map) return null;
-    const tile = this.map.getTileAt(Math.floor(tileX), Math.floor(tileY), false, 'event');
-    if (!tile || tile.index === -1) return null;
-    const type = tile.properties?.type;
+    const type = this.getEventTileType(tileX, tileY);
     if (type === 'grass_1') return 1;
     if (type === 'grass_2') return 2;
     return null;
   }
 
   getTileSoundAt(tileX: number, tileY: number): string | null {
-    if (!this.map) return null;
-    const tile = this.map.getTileAt(Math.floor(tileX), Math.floor(tileY), false, 'event');
-    if (!tile || tile.index === -1) return null;
-    const sound = tile.properties?.tile_sound;
+    const sound = this.getEventProperty(tileX, tileY, 'tile_sound');
     return typeof sound === 'string' ? sound : null;
   }
 
   getEventTileType(tileX: number, tileY: number): string | null {
-    if (!this.map) return null;
-    const tile = this.map.getTileAt(Math.floor(tileX), Math.floor(tileY), false, 'event');
-    if (!tile || tile.index === -1) return null;
-    const type = tile.properties?.type;
+    const type = this.getEventProperty(tileX, tileY, 'type');
     return typeof type === 'string' ? type : null;
   }
 
   hasWaterEdgeTileAt(tileX: number, tileY: number): boolean {
-    if (!this.map) return false;
-    const tile = this.map.getTileAt(Math.floor(tileX), Math.floor(tileY), false, 'event');
-    if (!tile || tile.index === -1) return false;
-    return tile.properties?.type === 'water_edge';
+    return this.getEventTileType(tileX, tileY) === 'water_edge';
   }
 
   hasFootprintTileAt(tileX: number, tileY: number): boolean {
-    if (!this.map) return false;
-    const tile = this.map.getTileAt(Math.floor(tileX), Math.floor(tileY), false, 'event');
-    if (!tile || tile.index === -1) return false;
-    const type = tile.properties?.type;
+    const type = this.getEventTileType(tileX, tileY);
     return type === 'snow_1' || type === 'sand_1';
+  }
+
+  private getEventProperty(tileX: number, tileY: number, key: string): unknown {
+    if (!this.map) return undefined;
+    const tx = Math.floor(tileX);
+    const ty = Math.floor(tileY);
+    for (const layerName of EVENT_LAYER_NAMES) {
+      const tile = this.map.getTileAt(tx, ty, false, layerName);
+      if (!tile || tile.index === -1) continue;
+      const value = tile.properties?.[key];
+      if (value !== undefined) return value;
+    }
+    return undefined;
   }
 
   getBlockingTilePositions(): { x: number; y: number }[] {
