@@ -24,7 +24,7 @@ import { AnimatedTiles } from './animated-tiles';
 
 export type MapNpc = NpcObject | MovingNpcObject;
 
-const EVENT_LAYER_NAMES = ['event', 'event_1'];
+const EVENT_LAYER_NAMES = ['event', 'event_0', 'event_1'];
 
 export class MapView {
   private scene!: GameScene;

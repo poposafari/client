@@ -233,6 +233,8 @@ export const enum TILE {
   OUTDOOR_OBJECT_URBAN = 'outdoor_object_urban',
   OUTDOOR_URBAN = 'outdoor_urban',
   OUTDOOR_EVENT = 'outdoor_event',
+  OUTDOOR_EVENT_0 = 'outdoor_event_0',
+  OUTDOOR_EVENT_1 = 'outdoor_event_1',
 }
 
 export const enum MAP {

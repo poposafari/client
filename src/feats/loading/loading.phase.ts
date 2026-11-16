@@ -975,6 +975,8 @@ export class LoadingPhase implements IGamePhase {
     this.scene.loadImage(TILE.OUTDOOR_OBJECT_URBAN, 'ui/maps/outdoor', 'object_urban');
     this.scene.loadImage(TILE.OUTDOOR_URBAN, 'ui/maps/outdoor', 'urban');
     this.scene.loadImage(TILE.OUTDOOR_EVENT, 'ui/maps/outdoor', 'event');
+    this.scene.loadImage(TILE.OUTDOOR_EVENT_0, 'ui/maps/outdoor', 'event');
+    this.scene.loadImage(TILE.OUTDOOR_EVENT_1, 'ui/maps/outdoor', 'event');
 
     //plaza
     this.scene.loadMap(MAP.PLAZA_001, 'ui/maps', MAP.PLAZA_001);
