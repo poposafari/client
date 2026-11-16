@@ -1,8 +1,7 @@
-import { ApiManager, IGamePhase } from '@poposafari/core';
-import { UserManager } from '@poposafari/core/user.manager';
+import { IGamePhase } from '@poposafari/core';
 import { GameScene } from '@poposafari/scenes';
 import { ItemCategory, IMenuItem } from '@poposafari/types';
-import type { BoxMetaItem, PokemonBoxItem } from '@poposafari/types/dto';
+import type { PokemonBoxItem } from '@poposafari/types/dto';
 import i18next from '@poposafari/i18n';
 import { BagUi } from './bag.ui';
 import { BagEntry, BagSelection } from './base-bag.ui';
@@ -11,25 +10,10 @@ import { BagLocalState } from './bag-local-state';
 import { MenuUi } from '../menu/menu-ui';
 import { PokemonPcUi } from '../pc/pokemon-pc.ui';
 import { PcLocalState } from '../pc/pc-local-state';
+import { loadBoxAndMeta } from '../pc/load-box-and-meta';
 import { OverworldUi } from '../overworld/overworld.ui';
 import { KeyItemRegistry } from '../key-items';
 import { getPokemonI18Name } from '@poposafari/utils';
-
-async function loadBoxAndMeta(
-  user: UserManager,
-  api: ApiManager,
-): Promise<{ boxPokemons: PokemonBoxItem[]; boxMeta: BoxMetaItem[] } | null> {
-  const cachedBox = user.getPokemonBox();
-  const cachedMeta = user.getBoxMeta();
-  const [boxRes, metaRes] = await Promise.all([
-    cachedBox ? Promise.resolve(cachedBox) : api.getPokemonBox(),
-    cachedMeta ? Promise.resolve(cachedMeta) : api.getBoxMeta(),
-  ]);
-  if (!boxRes) return null;
-  if (!cachedBox) user.setPokemonBox(boxRes);
-  if (!cachedMeta && metaRes !== null) user.setBoxMeta(metaRes);
-  return { boxPokemons: boxRes, boxMeta: metaRes ?? [] };
-}
 
 export class BagPhase implements IGamePhase {
   private ui: BagUi | null = null;
@@ -173,11 +157,11 @@ export class BagPhase implements IGamePhase {
     const pcUi = new PokemonPcUi(this.scene, pcState, 'selectForTeachMove', itemId);
 
     try {
+      pcUi.show();
       while (true) {
         const selectedPokemon = await new Promise<PokemonBoxItem | null>((resolve) => {
           pcUi.onPokemonSelected = (p) => resolve(p);
           pcUi.onClose = () => resolve(null);
-          pcUi.show();
         });
         if (!selectedPokemon) return;
 
@@ -251,11 +235,11 @@ export class BagPhase implements IGamePhase {
     const pcUi = new PokemonPcUi(this.scene, pcState, 'selectForGive');
 
     try {
+      pcUi.show();
       while (true) {
         const selectedPokemon = await new Promise<PokemonBoxItem | null>((resolve) => {
           pcUi.onPokemonSelected = (p) => resolve(p);
           pcUi.onClose = () => resolve(null);
-          pcUi.show();
         });
         if (!selectedPokemon) return;
 

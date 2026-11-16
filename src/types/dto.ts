@@ -100,6 +100,53 @@ export interface ClaimPokedexRewardsRes {
   userExp: UserExpReward | null;
 }
 
+export interface QuestRewardItem {
+  itemId: string;
+  quantity: number;
+}
+
+export interface QuestReward {
+  items: QuestRewardItem[];
+  exp: number;
+}
+
+export type CatchProStar = 1 | 2 | 3 | 4 | 5;
+
+export interface CatchProQuestView {
+  star: CatchProStar;
+  pokedexId: string;
+  expiresAt: string;
+  remainingMs: number;
+}
+
+export type CatchProTalkState = 'assigned' | 'active' | 'dailyDone' | 'unavailable';
+
+export interface CatchProTalkRes {
+  state: CatchProTalkState;
+  expired: boolean;
+  quest: CatchProQuestView | null;
+  completedToday: number;
+  dailyLimit: number;
+  rerollCost: number | null;
+}
+
+export interface CatchProRerollRes {
+  quest: CatchProQuestView;
+  money: number;
+  rerollCost: number;
+}
+
+export interface CatchProCompleteRes {
+  star: CatchProStar;
+  pokedexId: string;
+  reward: { exp: number; item: QuestRewardItem | null };
+  items: QuestRewardItem[];
+  returnedHeldItemId: string | null;
+  userExp: UserExpReward | null;
+  completedToday: number;
+  dailyLimit: number;
+}
+
 export interface SafariTicketClaimRes {
   claimed: number;
   itemId: string;

@@ -54,7 +54,7 @@ import { ExpBarContainer } from '@poposafari/containers/exp-bar.container';
 import { HudTooltipManager } from '@poposafari/feats/overworld/hud-tooltip.manager';
 
 type PcFocusArea = 'grid' | 'party' | 'top' | 'grab' | 'sellButtons';
-export type PcMode = 'manage' | 'selectForGive' | 'selectForTeachMove';
+export type PcMode = 'manage' | 'selectForGive' | 'selectForTeachMove' | 'selectForCatchPro';
 type PcSortKey = 'pokedex' | 'level' | 'caughtAt' | 'tier' | 'partyBonus';
 type PcSortScope = 'currentBox' | 'all';
 
@@ -282,20 +282,20 @@ export class PokemonPcUi extends BaseUi {
   onBoxChange?: (boxIndex: number) => void;
 
   private mode: PcMode;
-  private teachMoveId: string | null = null;
+  private selectTargetId: string | null = null;
 
   constructor(
     scene: GameScene,
     pcState: PcLocalState,
     mode: PcMode = 'manage',
-    teachMoveId: string | null = null,
+    selectTargetId: string | null = null,
   ) {
     super(scene, scene.getInputManager(), DEPTH.MESSAGE - 1);
 
     this.scene = scene;
     this.pcState = pcState;
     this.mode = mode;
-    this.teachMoveId = teachMoveId;
+    this.selectTargetId = selectTargetId;
 
     this.createLayout();
 
@@ -491,32 +491,37 @@ export class PokemonPcUi extends BaseUi {
     });
   }
 
-  private isEligibleForTeachMove(pokemon: PokemonBoxItem): boolean {
-    if (this.mode !== 'selectForTeachMove' || !this.teachMoveId) return true;
+  private isSelectable(pokemon: PokemonBoxItem): boolean {
+    if (this.mode === 'selectForCatchPro') return pokemon.pokedexId === this.selectTargetId;
+    if (this.mode !== 'selectForTeachMove' || !this.selectTargetId) return true;
     const data = this.scene.getMasterData().getPokemonData(pokemon.pokedexId);
     if (!data) return false;
-    if (!(data.skills as readonly string[]).includes(this.teachMoveId)) return false;
+    if (!(data.skills as readonly string[]).includes(this.selectTargetId)) return false;
     const skills = (pokemon.skills as string[] | null | undefined) ?? [];
-    if (skills.includes(this.teachMoveId)) return false;
+    if (skills.includes(this.selectTargetId)) return false;
     return skills.length < 4;
   }
 
-  private applyTeachMoveFilterToGrid(): void {
-    if (this.mode !== 'selectForTeachMove') return;
-    const eligible = new Set<string>();
-    for (const p of this.boxPokemons) {
-      if (this.isEligibleForTeachMove(p)) eligible.add(String(p.id));
-    }
-    this.gridSelect.applyAlphaFilter(eligible);
+  private isSelectFilterMode(): boolean {
+    return this.mode === 'selectForTeachMove' || this.mode === 'selectForCatchPro';
   }
 
-  private applyTeachMoveFilterToParty(): void {
-    if (this.mode !== 'selectForTeachMove') return;
+  private applySelectFilterToGrid(): void {
+    if (!this.isSelectFilterMode()) return;
+    const selectable = new Set<string>();
+    for (const p of this.boxPokemons) {
+      if (this.isSelectable(p)) selectable.add(String(p.id));
+    }
+    this.gridSelect.applyAlphaFilter(selectable);
+  }
+
+  private applySelectFilterToParty(): void {
+    if (!this.isSelectFilterMode()) return;
     const partyPokemons = this.pcState.getPartyPokemons();
     for (let i = 0; i < 6; i++) {
       const pokemon = partyPokemons[i];
       if (!pokemon || !this.partySlots[i]) continue;
-      this.partySlots[i].setIconAlpha(this.isEligibleForTeachMove(pokemon) ? 1 : 0.3);
+      this.partySlots[i].setIconAlpha(this.isSelectable(pokemon) ? 1 : 0.3);
     }
   }
 
@@ -524,7 +529,7 @@ export class PokemonPcUi extends BaseUi {
     const boxNumber = this.currentBoxIndex + 1;
     this.boxPokemons = this.pcState.getBoxPokemons(boxNumber);
     this.gridSelect.setPokemonItems(this.boxPokemons);
-    this.applyTeachMoveFilterToGrid();
+    this.applySelectFilterToGrid();
 
     const meta = this.pcState.getBoxMeta(boxNumber);
     const displayName = meta.name || `${i18next.t('pc:box')} ${boxNumber}`;
@@ -547,7 +552,7 @@ export class PokemonPcUi extends BaseUi {
     for (let i = 0; i < 6; i++) {
       this.partySlots[i]?.setPokemon(partyPokemons[i] ?? null);
     }
-    this.applyTeachMoveFilterToParty();
+    this.applySelectFilterToParty();
   }
 
   private switchFocus(area: PcFocusArea): void {
@@ -645,7 +650,7 @@ export class PokemonPcUi extends BaseUi {
       // 빈 슬롯이면 무시
       const slotPokemon = this.pcState.getPokemonAtPartySlot(this.partyCursorIndex);
       if (!slotPokemon) return;
-      if (this.mode === 'selectForTeachMove' && !this.isEligibleForTeachMove(slotPokemon)) return;
+      if (this.isSelectFilterMode() && !this.isSelectable(slotPokemon)) return;
       this.scene.getAudio().playEffect(SFX.CURSOR_0);
       this.openPartyMenu();
       return;
@@ -813,8 +818,8 @@ export class PokemonPcUi extends BaseUi {
       return;
     }
 
-    if (this.mode === 'selectForTeachMove') {
-      if (!this.isEligibleForTeachMove(pokemon)) return;
+    if (this.isSelectFilterMode()) {
+      if (!this.isSelectable(pokemon)) return;
       this.scene.getAudio().playEffect(SFX.CURSOR_0);
       this.onPokemonSelected?.(pokemon);
       return;
@@ -969,8 +974,8 @@ export class PokemonPcUi extends BaseUi {
       return;
     }
 
-    if (this.mode === 'selectForTeachMove') {
-      if (!this.isEligibleForTeachMove(pokemon)) return;
+    if (this.isSelectFilterMode()) {
+      if (!this.isSelectable(pokemon)) return;
       this.scene.getAudio().playEffect(SFX.CURSOR_0);
       this.onPokemonSelected?.(pokemon);
       return;

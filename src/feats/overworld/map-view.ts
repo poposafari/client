@@ -12,6 +12,7 @@ import {
   TriggerObject,
 } from './objects';
 import {
+  CatchProNpcObject,
   FossilNpcObject,
   MartNpcObject,
   MusicianNpcObject,
@@ -121,6 +122,8 @@ export class MapView {
           this.npcs.push(new MusicianNpcObject(this.scene, n));
         } else if (n.special === 'safariTicket') {
           this.npcs.push(new SafariTicketNpcObject(this.scene, n));
+        } else if (n.special === 'catchPro') {
+          this.npcs.push(new CatchProNpcObject(this.scene, n));
         } else if (n.type === 'pokemon') {
           this.npcs.push(new PokemonNpcObject(this.scene, n, this));
         } else if (n.type === 'human') {

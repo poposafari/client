@@ -16,6 +16,7 @@ import { petEmotion } from './pet-emotion';
 import { pokemon } from './pokemon';
 import { pokemonHiddenMove } from './pokemon-hidden-move';
 import { pokemonType } from './pokemon-type';
+import { quest } from './quest';
 import { safari } from './safari';
 import { splash } from './splash';
 import { trainer } from './trainer';
@@ -39,6 +40,7 @@ export const enConfig = {
   pokemonHiddenMove: pokemonHiddenMove,
   pokemonType: pokemonType,
   pokemon: pokemon,
+  quest: quest,
   safari: safari,
   splash: splash,
   trainer: trainer,

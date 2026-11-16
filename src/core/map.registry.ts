@@ -58,7 +58,8 @@ export type SpecialNpc =
   | 'mart'
   | 'fossil'
   | 'musician'
-  | 'safariTicket';
+  | 'safariTicket'
+  | 'catchPro';
 
 export type NpcType = 'human' | 'pokemon';
 

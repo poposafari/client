@@ -2,6 +2,9 @@ import axios, { AxiosError, AxiosInstance } from 'axios';
 import i18next from 'i18next';
 import { ApiError, ErrorCode } from '@poposafari/types';
 import {
+  CatchProCompleteRes,
+  CatchProRerollRes,
+  CatchProTalkRes,
   ClaimPokedexRewardsRes,
   CostumeEntry,
   CreateUserReq,
@@ -301,6 +304,26 @@ export class ApiManager {
     const res = await this.client.post<ApiResponse<ClaimPokedexRewardsRes>>(
       '/users/me/pokedex/rewards/claim',
       { rewardIds },
+    );
+    return res.data.success ? res.data.data : null;
+  }
+
+  async talkCatchPro(): Promise<CatchProTalkRes | null> {
+    const res = await this.client.post<ApiResponse<CatchProTalkRes>>('/users/me/catch-pro/talk');
+    return res.data.success ? res.data.data : null;
+  }
+
+  async rerollCatchPro(): Promise<CatchProRerollRes | null> {
+    const res = await this.client.post<ApiResponse<CatchProRerollRes>>(
+      '/users/me/catch-pro/reroll',
+    );
+    return res.data.success ? res.data.data : null;
+  }
+
+  async completeCatchPro(pokemonId: number): Promise<CatchProCompleteRes | null> {
+    const res = await this.client.post<ApiResponse<CatchProCompleteRes>>(
+      '/users/me/catch-pro/complete',
+      { pokemonId },
     );
     return res.data.success ? res.data.data : null;
   }

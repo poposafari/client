@@ -65,6 +65,11 @@ export const error: TranslationError = {
   FOSSIL_RECIPE_NOT_FOUND: 'ふっかつ できない カセキです。',
   FOSSIL_INGREDIENT_INSUFFICIENT: 'ふっかつに ひつような カセキが たりません。',
   POKEDEX_REWARD_NOT_CLAIMABLE: 'うけとれない ごほうびです。',
+  CATCH_PRO_NOT_ACTIVE: 'すすめている　いらいが　ありません。',
+  CATCH_PRO_EXPIRED: 'いらいの　じかんが　すぎてしまいました。',
+  CATCH_PRO_UNAVAILABLE: 'いまは　いらいを　とりかえられません。',
+  CATCH_PRO_WRONG_POKEMON: 'いらいされた　ポケモンでは　ありません。',
+  CATCH_PRO_DAILY_LIMIT: 'きょうは　これいじょう　いらいを　おえられません。',
   POKEMON_BOX_FULL: 'ポケモンボックスが いっぱいだ！\nボックスを せいりしてください。',
 
   // ===== Client validation =====

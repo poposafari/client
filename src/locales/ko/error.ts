@@ -64,6 +64,11 @@ export const error: TranslationError = {
   FOSSIL_RECIPE_NOT_FOUND: '복원할 수 없는 화석입니다.',
   FOSSIL_INGREDIENT_INSUFFICIENT: '복원에 필요한 화석이 부족합니다.',
   POKEDEX_REWARD_NOT_CLAIMABLE: '받을 수 없는 보상입니다.',
+  CATCH_PRO_NOT_ACTIVE: '진행 중인 의뢰가 없다.',
+  CATCH_PRO_EXPIRED: '의뢰 시간이 지나 버렸다.',
+  CATCH_PRO_UNAVAILABLE: '지금은 의뢰를 바꿀 수 없다.',
+  CATCH_PRO_WRONG_POKEMON: '의뢰한 포켓몬이 아니다.',
+  CATCH_PRO_DAILY_LIMIT: '오늘은 의뢰를 더 끝낼 수 없다.',
   POKEMON_BOX_FULL: '포켓몬 박스가 가득 찼다!\n박스를 정리해 주세요.',
 
   // ===== Client validation =====

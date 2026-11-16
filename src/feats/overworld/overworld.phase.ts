@@ -14,6 +14,7 @@ import { SafariPhase } from '../safari/safari.phase';
 import { SafariMapPhase } from '../safari-map/safari-map.phase';
 import { MartPhase } from '../mart';
 import { FossilPhase } from '../fossil';
+import { CatchProPhase } from '../catch-pro';
 import { MartNpcObject } from './objects/special-npc.object';
 import { BattlePhase } from '../battle';
 import { RewardPhase } from '../battle/reward/reward.phase';
@@ -289,6 +290,8 @@ export class OverworldPhase implements IGamePhase {
         void this.handleMusicianTalk();
       } else if (phaseKey === 'safariTicket') {
         void this.handleSafariTicketTalk();
+      } else if (phaseKey === 'catchPro' && !this.scene.hasPhaseOfType(CatchProPhase)) {
+        this.scene.pushPhase(new CatchProPhase(this.scene));
       }
     };
     this.overworldUi.onWildEncounterRequested = (wild) => {

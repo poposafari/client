@@ -63,6 +63,11 @@ export const error: TranslationError = {
   FOSSIL_RECIPE_NOT_FOUND: 'This fossil cannot be restored.',
   FOSSIL_INGREDIENT_INSUFFICIENT: 'Not enough fossils for restoration.',
   POKEDEX_REWARD_NOT_CLAIMABLE: 'This reward cannot be claimed.',
+  CATCH_PRO_NOT_ACTIVE: 'There is no request in progress.',
+  CATCH_PRO_EXPIRED: 'The request has run out of time.',
+  CATCH_PRO_UNAVAILABLE: 'The request cannot be swapped right now.',
+  CATCH_PRO_WRONG_POKEMON: 'That is not the requested Pokémon.',
+  CATCH_PRO_DAILY_LIMIT: 'You cannot finish any more requests today.',
   POKEMON_BOX_FULL: 'Your Pokémon Box is full!\nPlease organize your boxes.',
 
   // ===== Client validation =====

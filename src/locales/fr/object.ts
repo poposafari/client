@@ -14,6 +14,7 @@ export const object: TranslationObject = {
   shopkeeper_1: 'Vendeur 2',
   professor: 'Professeur Ho',
   fossil_restorer: 'Restaurateur de fossiles',
+  catch_pro_npc: 'Pro de la capture recherché !',
   musician: 'Musicien',
   musician_question: 'La-la-la~\nVoulez-vous changer la musique de fond de Bourg Popo ?',
   musician_confirm: 'La régler sur « {{name}} » ?',

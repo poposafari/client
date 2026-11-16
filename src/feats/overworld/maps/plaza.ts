@@ -85,6 +85,15 @@ export const p001Config: MapConfig = {
       reaction: [],
     },
     {
+      key: 'npc2',
+      name: 'catch_pro_npc',
+      special: 'catchPro',
+      x: 31,
+      y: 22,
+      direction: DIRECTION.DOWN,
+      reaction: [],
+    },
+    {
       key: 'npc_1_0',
       name: 'musician',
       special: 'musician',

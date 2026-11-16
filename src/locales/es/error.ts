@@ -63,6 +63,11 @@ export const error: TranslationError = {
   FOSSIL_RECIPE_NOT_FOUND: 'Este fósil no se puede restaurar.',
   FOSSIL_INGREDIENT_INSUFFICIENT: 'No hay fósiles suficientes para la restauración.',
   POKEDEX_REWARD_NOT_CLAIMABLE: 'Esta recompensa no se puede recibir.',
+  CATCH_PRO_NOT_ACTIVE: 'No hay ningún encargo en curso.',
+  CATCH_PRO_EXPIRED: 'El plazo del encargo ha terminado.',
+  CATCH_PRO_UNAVAILABLE: 'Ahora mismo no se puede cambiar el encargo.',
+  CATCH_PRO_WRONG_POKEMON: 'Ese no es el Pokémon del encargo.',
+  CATCH_PRO_DAILY_LIMIT: 'Hoy no puedes completar más encargos.',
   POKEMON_BOX_FULL: '¡Tu caja de Pokémon está llena!\nOrganiza tus cajas.',
 
   // ===== Client validation =====
