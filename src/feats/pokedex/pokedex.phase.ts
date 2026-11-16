@@ -1,5 +1,5 @@
 import { IGamePhase } from '@poposafari/core';
-import { GameEvent, GameScene } from '@poposafari/scenes';
+import { GameEvent, GameScene, ProfileChangedPayload } from '@poposafari/scenes';
 import { IMenuItem, SFX } from '@poposafari/types';
 import {
   getPokedexBaseId,
@@ -201,8 +201,10 @@ export class PokedexPhase implements IGamePhase {
       for (const item of res.items) user.updateItemQuantity(item.itemId, item.quantity);
       if (res.userExp) {
         const { level, exp, expMax } = res.userExp;
+        const trainerBefore = user.getProfile().trainer;
         user.setTrainer({ level, exp, expMax });
-        this.scene.events.emit(GameEvent.PROFILE_CHANGED);
+        const payload: ProfileChangedPayload = { trainerBefore, deferTrainerAnimation: true };
+        this.scene.events.emit(GameEvent.PROFILE_CHANGED, payload);
       }
 
       const talk = this.scene.getMessage('talk');
@@ -220,9 +222,6 @@ export class PokedexPhase implements IGamePhase {
       );
       if (granted.exp > 0) {
         messages.push(i18next.t('trainer:expReceived', { exp: granted.exp.toLocaleString() }));
-      }
-      if (res.userExp?.leveledUp) {
-        messages.push(i18next.t('trainer:levelUp', { level: res.userExp.level }));
       }
 
       this.scene.getAudio().playEffect(SFX.GET_0);
@@ -271,6 +270,7 @@ export class PokedexPhase implements IGamePhase {
       this.ui.destroy();
       this.ui = null;
     }
+    this.scene.events.emit(GameEvent.TRAINER_GAIN_REVEAL);
   }
 
   onPause?(): void {}

@@ -1,23 +1,30 @@
 import { ExpBarContainer } from '@poposafari/containers/exp-bar.container';
+import {
+  playLevelUpFlash,
+  playRankChangeEffect,
+} from '@poposafari/containers/trainer-level-effects';
 import { ImageTextListContainer } from '@poposafari/containers/image-text-list.container';
 import { PartyListContainer } from '@poposafari/containers/party-list.container';
 import { WindowStripContainer } from '@poposafari/containers/window-strip.container';
-import { GameEvent, GameScene } from '@poposafari/scenes';
+import { GameEvent, GameScene, ProfileChangedPayload } from '@poposafari/scenes';
 import {
   ANIMATION,
   DEPTH,
   EASE,
   GameAction,
   MONEY_SYMBOL,
+  SFX,
+  TEXTCOLOR,
   TEXTSHADOW,
   TEXTSTROKE,
   TEXTSTYLE,
   TEXTURE,
+  TrainerProgress,
 } from '@poposafari/types';
 import { addContainer, addImage, addText } from '@poposafari/utils';
 import DayNightFilter from '@poposafari/utils/day-night-filter';
 import i18next from 'i18next';
-import { trainerRankLabel } from '../trainer/trainer-rank';
+import { isRankChanged, trainerRankLabel } from '../trainer/trainer-rank';
 import { HudTooltipManager } from './hud-tooltip.manager';
 import {
   equippedCostumesToParts,
@@ -55,6 +62,7 @@ const PROFILE_NAME_Y = +160;
 const PROFILE_LEVEL_X = -5;
 const PROFILE_LEVEL_Y = +88;
 const PROFILE_RANK_Y = +88;
+const TRAINER_GAIN_DURATION_MS = 1500;
 const PROFILE_LEVEL_FONT_SIZE = 50;
 const PROFILE_LV_ICON_SCALE = 3;
 const PROFILE_LV_ICON_GAP = 4;
@@ -210,6 +218,9 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
   private profileLevelText!: GText;
   private profileRankText!: GText;
   private profileExpBar!: ExpBarContainer;
+  private trainerGainBefore: TrainerProgress | null = null;
+  private trainerGainAnimating = false;
+  private trainerExpLoop: Phaser.Sound.WebAudioSound | null = null;
 
   private minimap!: MinimapContainer;
 
@@ -263,6 +274,7 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
     this.scene.events.on(GameEvent.GAME_TIME_CHANGED, this.onGameTimeChanged, this);
     this.scene.events.on(GameEvent.WEATHER_CHANGED, this.onWeatherChanged, this);
     this.scene.events.on(GameEvent.PROFILE_CHANGED, this.onProfileChanged, this);
+    this.scene.events.on(GameEvent.TRAINER_GAIN_REVEAL, this.onTrainerGainReveal, this);
 
     // 파티 슬롯은 UserManager.setParty()를 단일 진실 공급원으로 삼아 갱신한다.
     // (포획/화석/PC/가방 등 모든 파티 변경이 setParty()를 거치므로 갱신 누락이 없다.)
@@ -278,6 +290,9 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
       this.scene.events.off(GameEvent.GAME_TIME_CHANGED, this.onGameTimeChanged, this);
       this.scene.events.off(GameEvent.WEATHER_CHANGED, this.onWeatherChanged, this);
       this.scene.events.off(GameEvent.PROFILE_CHANGED, this.onProfileChanged, this);
+      this.scene.events.off(GameEvent.TRAINER_GAIN_REVEAL, this.onTrainerGainReveal, this);
+      this.scene.getAudio().stopEffectLoop(this.trainerExpLoop);
+      this.trainerExpLoop = null;
       this.unsubscribeParty?.();
       this.unsubscribeParty = null;
       this.timerTickEvent?.remove(false);
@@ -313,8 +328,15 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
     this.partyList?.refresh();
   };
 
-  private onProfileChanged = (): void => {
+  private onProfileChanged = (payload?: ProfileChangedPayload): void => {
+    const before = payload?.trainerBefore;
+    if (before) this.trainerGainBefore ??= before;
     this.refreshProfile();
+    if (before && !payload.deferTrainerAnimation) void this.playTrainerGain();
+  };
+
+  private onTrainerGainReveal = (): void => {
+    void this.playTrainerGain();
   };
 
   private getTimeTooltipText(): string {
@@ -744,13 +766,68 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
   }
 
   private refreshTrainer(): void {
-    const trainer = this.scene.getUser()?.getProfile()?.trainer;
+    if (this.trainerGainAnimating) return;
+    const trainer = this.trainerGainBefore ?? this.scene.getUser()?.getProfile()?.trainer;
     if (!trainer) return;
+    this.renderTrainer(trainer);
+  }
+
+  private renderTrainer(trainer: TrainerProgress): void {
     this.profileLevelText?.setText(`${trainer.level}`);
     this.layoutProfileLevel();
     this.profileRankText?.setText(trainerRankLabel(trainer.level));
     const atMax = trainer.expMax <= 0;
     this.profileExpBar?.setRatio(atMax ? 1 : trainer.exp / trainer.expMax, atMax);
+  }
+
+  async playTrainerGain(): Promise<void> {
+    const before = this.trainerGainBefore;
+    const after = this.scene.getUser()?.getProfile()?.trainer;
+    if (!before || !after || this.trainerGainAnimating) return;
+    this.trainerGainBefore = null;
+
+    const gained =
+      after.level > before.level || (after.level === before.level && after.exp > before.exp);
+    if (!this.visible || !gained || before.expMax <= 0) {
+      this.refreshTrainer();
+      return;
+    }
+
+    this.trainerGainAnimating = true;
+    this.renderTrainer(before);
+
+    const audio = this.scene.getAudio();
+    this.trainerExpLoop = audio.playEffectLoop(SFX.EXP_GAIN);
+    try {
+      await this.profileExpBar.animate({
+        beforeLevel: before.level,
+        beforeExp: 0,
+        afterLevel: after.level,
+        afterExp: after.exp,
+        afterRatio: after.expMax <= 0 ? 1 : after.exp / after.expMax,
+        totalDuration: TRAINER_GAIN_DURATION_MS,
+        onLevelUp: async (newLevel) => {
+          this.profileLevelText.setText(`${newLevel}`);
+          this.layoutProfileLevel();
+          await playLevelUpFlash(this.scene, this.profileLevelText, newLevel);
+          if (isRankChanged(newLevel - 1, newLevel)) {
+            await playRankChangeEffect(this.scene, this.profileRankText, {
+              baseY: PROFILE_RANK_Y,
+              applyLabel: () => this.profileRankText.setText(trainerRankLabel(newLevel)),
+            });
+          }
+        },
+      });
+    } finally {
+      audio.stopEffectLoop(this.trainerExpLoop);
+      this.trainerExpLoop = null;
+      this.trainerGainAnimating = false;
+      this.trainerGainBefore = null;
+      this.scene.tweens.killTweensOf([this.profileLevelText, this.profileRankText]);
+      this.profileLevelText.setScale(1);
+      this.profileRankText.setScale(1).setAlpha(1).setY(PROFILE_RANK_Y).setColor(TEXTCOLOR.WHITE);
+      this.refreshTrainer();
+    }
   }
 
   private layoutProfileLevel(): void {

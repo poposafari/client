@@ -26,6 +26,10 @@ import {
 } from '@poposafari/utils';
 import { PokemonTypeContainer } from '@poposafari/containers/pokemon-type.container';
 import { ExpBarContainer } from '@poposafari/containers/exp-bar.container';
+import {
+  playLevelUpFlash,
+  playRankChangeEffect,
+} from '@poposafari/containers/trainer-level-effects';
 import type { CaughtPokemon, PartyExpReward, RewardItem } from '../battle.types';
 import type { TrainerProgress, UserExpReward } from '@poposafari/types';
 import { isRankChanged, trainerRankLabel } from '../../trainer/trainer-rank';
@@ -1101,60 +1105,15 @@ export class RewardUi extends BaseUi {
     row.expBar.setRatio(atMax ? 1 : row.afterExp / row.afterExpMax, atMax);
   }
 
-  private async flashLevelUp(levelText: Phaser.GameObjects.Text, newLevel: number): Promise<void> {
-    const scene = this.scene as GameScene;
-    scene.getAudio().playEffect(SFX.EXP_FULL);
-    levelText.setText(`${newLevel}`);
-    await new Promise<void>((resolve) => {
-      this.scene.tweens.add({
-        targets: levelText,
-        scale: { from: 1.35, to: 1.0 },
-        duration: scaled(240),
-        ease: 'Back.easeOut',
-        onComplete: () => resolve(),
-      });
-    });
+  private flashLevelUp(levelText: Phaser.GameObjects.Text, newLevel: number): Promise<void> {
+    return playLevelUpFlash(this.scene as GameScene, levelText, newLevel, scaled);
   }
 
-  private async playRankChange(row: TrainerExpRow, newLevel: number): Promise<void> {
-    const text = row.rankText;
-    await new Promise<void>((resolve) => {
-      this.scene.tweens.add({
-        targets: text,
-        y: CONST.trainerRankY - 20,
-        alpha: 0,
-        duration: scaled(200),
-        ease: 'Cubic.easeIn',
-        onComplete: () => resolve(),
-      });
-    });
-
-    (this.scene as GameScene).getAudio().playEffect(SFX.LEVEL_UP);
-    this.setFittedRankText(text, trainerRankLabel(newLevel));
-    text.setY(CONST.trainerRankY);
-    text.setAlpha(1);
-    text.setColor(TEXTCOLOR.YELLOW);
-
-    const from = Phaser.Display.Color.HexStringToColor(TEXTCOLOR.YELLOW);
-    const to = Phaser.Display.Color.HexStringToColor(TEXTCOLOR.WHITE);
-    await new Promise<void>((resolve) => {
-      this.scene.tweens.addCounter({
-        from: 0,
-        to: 100,
-        duration: scaled(360),
-        ease: 'Back.easeOut',
-        onUpdate: (tween) => {
-          const t = Phaser.Math.Clamp(tween.getValue() ?? 0, 0, 100);
-          text.setScale(1.6 - 0.6 * (t / 100));
-          const c = Phaser.Display.Color.Interpolate.ColorWithColor(from, to, 100, t);
-          text.setColor(Phaser.Display.Color.RGBToString(c.r, c.g, c.b, 255, '#'));
-        },
-        onComplete: () => {
-          text.setScale(1);
-          text.setColor(TEXTCOLOR.WHITE);
-          resolve();
-        },
-      });
+  private playRankChange(row: TrainerExpRow, newLevel: number): Promise<void> {
+    return playRankChangeEffect(this.scene as GameScene, row.rankText, {
+      baseY: CONST.trainerRankY,
+      applyLabel: () => this.setFittedRankText(row.rankText, trainerRankLabel(newLevel)),
+      scaleDuration: scaled,
     });
   }
 

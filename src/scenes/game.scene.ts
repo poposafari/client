@@ -29,7 +29,7 @@ import { CountdownPhase } from '@poposafari/feats/countdown';
 import { MapBuilder, OverworldEntryPhase, OverworldPhase } from '@poposafari/feats/overworld';
 import { DIRECTION } from '@poposafari/feats/overworld/overworld.constants';
 import { BaseScene } from '@poposafari/scenes';
-import { DEPTH, GetMeRes, TEXTURE } from '@poposafari/types';
+import { DEPTH, GetMeRes, TEXTURE, TrainerProgress } from '@poposafari/types';
 import { debugLog } from '@poposafari/utils/debug';
 import { VITE_API_BASE_URL } from '@poposafari/env';
 import { FadeToBlackPipeline } from '@poposafari/utils/fade-to-black.pipeline';
@@ -46,7 +46,13 @@ export enum GameEvent {
   WEATHER_CHANGED = 'WEATHER_CHANGED',
   WEATHER_EFFECT_CHANGED = 'WEATHER_EFFECT_CHANGED',
   PROFILE_CHANGED = 'PROFILE_CHANGED',
+  TRAINER_GAIN_REVEAL = 'TRAINER_GAIN_REVEAL',
   SAFARI_TICKET_CHANGED = 'SAFARI_TICKET_CHANGED',
+}
+
+export interface ProfileChangedPayload {
+  trainerBefore?: TrainerProgress;
+  deferTrainerAnimation?: boolean;
 }
 
 export interface SafariWildInfo {
