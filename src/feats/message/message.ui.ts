@@ -6,6 +6,13 @@ import { addContainer, addText, addWindow } from '@poposafari/utils';
 
 const HINT_DELAY_MS = 5000;
 const HINT_BLINK_MS = 500;
+const NAME_TAG_FONT_SIZE = 56;
+const NAME_TAG_OFFSET_Y = 0;
+
+export interface NameTag {
+  text: string;
+  anchor: string;
+}
 
 export interface MessageConfig {
   name?: string;
@@ -13,6 +20,7 @@ export interface MessageConfig {
   window?: TEXTURE | string;
   resolveWhen?: 'close' | 'displayed';
   showHint?: boolean;
+  nameTag?: NameTag;
 
   unlockInputAfter?: Promise<void>;
   onPageStart?: (index: number) => void;
@@ -25,6 +33,8 @@ export abstract class MessageUi extends BaseUi implements IInputHandler, IRefres
   protected window!: GWindow;
   protected text!: GText;
   protected hintText!: GText;
+  protected nameTagText!: GText;
+  private nameTagConfig: NameTag | null = null;
   protected fullText: string = '';
   protected isTyping: boolean = false;
   protected currentShowHint: boolean = true;
@@ -92,8 +102,21 @@ export abstract class MessageUi extends BaseUi implements IInputHandler, IRefres
     this.hintText.setOrigin(1, 0);
     this.hintText.setVisible(false);
 
+    this.nameTagText = addText(
+      this.scene,
+      0,
+      0,
+      '',
+      NAME_TAG_FONT_SIZE,
+      '100',
+      'left',
+      TEXTSTYLE.YELLOW,
+      TEXTSHADOW.GRAY,
+    ).setOrigin(0.5, 1);
+    this.nameTagText.setVisible(false);
+
     this.container.setY(405);
-    this.container.add([this.window, this.text, this.hintText]);
+    this.container.add([this.window, this.text, this.hintText, this.nameTagText]);
   }
 
   public async showMessage(content: string | string[], config: MessageConfig = {}): Promise<void> {
@@ -132,6 +155,8 @@ export abstract class MessageUi extends BaseUi implements IInputHandler, IRefres
 
     this.fullText = content;
     this.text.setText('');
+    this.nameTagConfig = config.nameTag ?? null;
+    this.hideNameTag();
 
     const speed = config.speed !== undefined ? config.speed : this.scene.getOption().getTextSpeed();
     this.resolveWhenDisplayed = config.resolveWhen === 'displayed';
@@ -147,6 +172,39 @@ export abstract class MessageUi extends BaseUi implements IInputHandler, IRefres
     return new Promise<void>((resolve) => {
       this.resolveFunction = resolve;
     });
+  }
+
+  private hideNameTag(): void {
+    this.nameTagText.setText('');
+    this.nameTagText.setVisible(false);
+  }
+
+  private showNameTag(): void {
+    const tag = this.nameTagConfig;
+    if (!tag) return;
+    const anchorIndex = this.fullText.indexOf(tag.anchor);
+    if (anchorIndex < 0) return;
+
+    const linesBefore = this.fullText.slice(0, anchorIndex).split('\n');
+    const lineIndex = linesBefore.length - 1;
+    const prefix = linesBefore[lineIndex];
+
+    const measure = (content: string) => {
+      const probe = this.scene.add.text(0, 0, content, this.text.style).setVisible(false);
+      const size = { width: probe.displayWidth, height: probe.displayHeight };
+      probe.destroy();
+      return size;
+    };
+    const lineHeight = measure('Ag').height;
+    const prefixWidth = prefix ? measure(prefix).width : 0;
+    const anchorWidth = measure(tag.anchor).width;
+
+    this.nameTagText.setText(tag.text);
+    this.nameTagText.setPosition(
+      this.text.x + prefixWidth + anchorWidth / 2,
+      this.text.y + lineIndex * lineHeight + NAME_TAG_OFFSET_Y,
+    );
+    this.nameTagText.setVisible(true);
   }
 
   protected startTyping(speed: number) {
@@ -186,6 +244,7 @@ export abstract class MessageUi extends BaseUi implements IInputHandler, IRefres
     if (!this.keepWindowOpen) {
       this.hide();
       this.setVisible(false);
+      this.hideNameTag();
     }
 
     if (this.resolveFunction) {
@@ -195,6 +254,7 @@ export abstract class MessageUi extends BaseUi implements IInputHandler, IRefres
   }
 
   protected onTypingComplete(): void {
+    this.showNameTag();
     if (this.resolveWhenDisplayed && this.resolveFunction) {
       this.resolveFunction();
       this.resolveFunction = null;
@@ -257,6 +317,7 @@ export abstract class MessageUi extends BaseUi implements IInputHandler, IRefres
 
   override hide(): void {
     this.setScale(1);
+    this.hideNameTag();
     super.hide();
   }
 }
