@@ -209,11 +209,13 @@ export class SafariTicketNpcObject extends NpcObject {
 export class MartNpcObject extends NpcObject {
   scene: GameScene;
   private readonly martId: MartId | null;
+  private readonly martNpcKey: string;
 
   constructor(scene: GameScene, config: NpcConfig) {
     super(scene, config);
     this.scene = scene;
     this.martId = config.martId ?? null;
+    this.martNpcKey = config.martNpcKey ?? config.key;
   }
 
   override getPhaseRequest(): string | null {
@@ -227,6 +229,10 @@ export class MartNpcObject extends NpcObject {
 
   getMartId(): MartId | null {
     return this.martId;
+  }
+
+  getMartNpcKey(): string {
+    return this.martNpcKey;
   }
 }
 

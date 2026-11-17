@@ -79,6 +79,7 @@ export interface NpcConfig {
   name: string;
   special?: SpecialNpc;
   martId?: MartId;
+  martNpcKey?: string;
   x: number;
   y: number;
   /** NPC 생성 시 바라보는 방향 */

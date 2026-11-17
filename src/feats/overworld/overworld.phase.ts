@@ -282,7 +282,7 @@ export class OverworldPhase implements IGamePhase {
         this.scene.pushPhase(new SafariPhase(this.scene));
       } else if (phaseKey === 'mart' && _object instanceof MartNpcObject) {
         const martId = _object.getMartId();
-        if (martId) this.scene.pushPhase(new MartPhase(this.scene, martId, _object.getNpcKey()));
+        if (martId) this.scene.pushPhase(new MartPhase(this.scene, martId, _object.getMartNpcKey()));
       } else if (phaseKey === 'fossil') {
         this.scene.pushPhase(new FossilPhase(this.scene));
       } else if (phaseKey === 'musician') {
