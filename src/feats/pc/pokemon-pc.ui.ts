@@ -2264,7 +2264,8 @@ export class PokemonPcUi extends BaseUi {
     this.inputManager.push(this);
 
     const api = this.scene.getApi();
-    let resp: { id: number; pokedexId: string; tier: string | null } | null = null;
+    let resp: { id: number; pokedexId: string; tier: string | null; abilityId?: string } | null =
+      null;
     try {
       resp = await api.evolvePokemon(pokemon.id, selectedOption.cost);
     } catch (err) {
@@ -2290,6 +2291,8 @@ export class PokemonPcUi extends BaseUi {
     // 로컬 상태 동기화 (진화체에 맞춰 서버가 재계산한 tier도 반영)
     this.pcState.setPokedexId(resp.id, resp.pokedexId);
     this.pcState.setTier(resp.id, resp.tier);
+    const abilityId = resp.abilityId ?? pokemon.abilityId;
+    this.pcState.setAbilityId(resp.id, abilityId);
 
     const user = this.scene.getUser();
 
@@ -2306,13 +2309,18 @@ export class PokemonPcUi extends BaseUi {
     if (cachedBox) {
       const idx = cachedBox.findIndex((p) => p.id === resp.id);
       if (idx >= 0)
-        cachedBox[idx] = { ...cachedBox[idx], pokedexId: resp.pokedexId, tier: resp.tier };
+        cachedBox[idx] = {
+          ...cachedBox[idx],
+          pokedexId: resp.pokedexId,
+          tier: resp.tier,
+          abilityId,
+        };
     }
     const party = user?.getParty();
     if (party) {
       const idx = party.findIndex((p) => p.id === resp.id);
       if (idx >= 0) {
-        party[idx] = { ...party[idx], pokedexId: resp.pokedexId, tier: resp.tier };
+        party[idx] = { ...party[idx], pokedexId: resp.pokedexId, tier: resp.tier, abilityId };
         user?.setParty(party);
       }
     }
