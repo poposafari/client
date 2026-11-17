@@ -1121,7 +1121,7 @@
   },
   "fairy-feather": {
     "id": "fairy-feather",
-    "buyPrice": 999999999,
+    "buyPrice": 20000,
     "category": "etc",
     "comment": "요정의 깃털",
     "purchasable": true,
