@@ -154,11 +154,22 @@ export class MartPhase implements IGamePhase {
         continue;
       }
 
-      const maxQty =
+      const maxByCapacity =
         itemId === 'bicycle' ? 1 : Math.min(MAX_ITEM_QUANTITY - owned, MAX_BUY_QUANTITY);
 
-      if (maxQty < 1) {
+      if (maxByCapacity < 1) {
         await talk.showMessage(i18next.t('mart:itemMaxExceeded'));
+        continue;
+      }
+
+      const maxByMoney =
+        itemData.buyPrice > 0
+          ? Math.floor(user.getProfile().money / itemData.buyPrice)
+          : maxByCapacity;
+      const maxQty = Math.min(maxByCapacity, maxByMoney);
+
+      if (maxQty < 1) {
+        await talk.showMessage(i18next.t('mart:notEnoughMoney'));
         continue;
       }
 
