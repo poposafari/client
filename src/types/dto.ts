@@ -291,6 +291,7 @@ export type SafariCatchRes =
       partyExp?: SafariPartyExp[];
       partyFriendship?: SafariPartyFriendship[];
       userExp?: UserExpReward;
+      pokemonBoxCount: number;
     }
   | { result: 'fail'; partyFriendship?: SafariPartyFriendship[] }
   | { result: 'flee'; partyFriendship?: SafariPartyFriendship[] };
@@ -319,4 +320,5 @@ export interface RestoreFossilPokemon {
 
 export interface RestoreFossilRes {
   pokemon: RestoreFossilPokemon;
+  pokemonBoxCount: number;
 }

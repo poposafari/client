@@ -1938,7 +1938,7 @@ export class PokemonPcUi extends BaseUi {
       if (cachedBox) {
         user.setPokemonBox(cachedBox.filter((p) => !soldSet.has(p.id)));
       }
-      user.adjustPokemonBoxCount(-ids.length);
+      user.setPokemonBoxCount(result.pokemonBoxCount);
 
       const bag = user.getItemBag();
       for (const reward of result.rewards) {

@@ -175,9 +175,9 @@ export class ApiManager {
 
   async sellPokemons(
     ids: number[],
-  ): Promise<{ rewards: { itemId: string; quantity: number }[] } | null> {
+  ): Promise<{ rewards: { itemId: string; quantity: number }[]; pokemonBoxCount: number } | null> {
     const res = await this.client.post<
-      ApiResponse<{ rewards: { itemId: string; quantity: number }[] }>
+      ApiResponse<{ rewards: { itemId: string; quantity: number }[]; pokemonBoxCount: number }>
     >('/users/me/pokemons/sell', { ids });
     return res.data.success ? res.data.data : null;
   }

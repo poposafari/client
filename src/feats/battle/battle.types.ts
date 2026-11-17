@@ -52,6 +52,7 @@ export type CatchResult =
       rewards: RewardItem[];
       partyExp: PartyExpReward[];
       userExp: UserExpReward | null;
+      pokemonBoxCount: number;
     }
   | { kind: 'fail' }
   | { kind: 'flee' }
@@ -89,6 +90,7 @@ export type SafariCatchRes =
       rewards: RewardItem[];
       partyExp?: PartyExpReward[];
       userExp?: UserExpReward;
+      pokemonBoxCount: number;
     }
   | { result: 'fail' }
   | { result: 'flee' }
@@ -103,6 +105,7 @@ export function toCatchResult(res: SafariCatchRes): CatchResult {
         rewards: res.rewards ?? [],
         partyExp: res.partyExp ?? [],
         userExp: res.userExp ?? null,
+        pokemonBoxCount: res.pokemonBoxCount,
       };
     case 'fail':
       return { kind: 'fail' };

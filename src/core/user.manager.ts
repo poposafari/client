@@ -237,10 +237,6 @@ export class UserManager {
     this.pokemonBoxCount = Math.max(0, count);
   }
 
-  adjustPokemonBoxCount(delta: number): void {
-    this.pokemonBoxCount = Math.max(0, (this.pokemonBoxCount ?? 0) + delta);
-  }
-
   /** 박스 전체 칸과 파티 6칸이 모두 가득 차야 true. 둘 중 한 곳이라도 빈 슬롯이 있으면 포획 가능. */
   isPokemonBoxFull(): boolean {
     return (

@@ -217,7 +217,7 @@ export class BattlePhase implements IGamePhase {
 
           audio.playBackground(BGM.BATTLE_VICTORY, 1000, getBattleBgmSpeed());
 
-          const { pokemon, rewards, partyExp, userExp } = next.outcome;
+          const { pokemon, rewards, partyExp, userExp, pokemonBoxCount } = next.outcome;
 
           const user = this.scene.getUser();
           const beforeProfile = user?.getProfile();
@@ -277,8 +277,8 @@ export class BattlePhase implements IGamePhase {
               caughtAt: new Date().toISOString(),
               friendship: pokemon.friendship,
             });
-            user?.adjustPokemonBoxCount(1);
           }
+          user?.setPokemonBoxCount(pokemonBoxCount);
           user?.incrementPokedexCount(pokemon.pokedexId);
 
           await new Promise<void>((resolve) => {

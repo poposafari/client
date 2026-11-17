@@ -180,8 +180,8 @@ export class FossilPhase implements IGamePhase {
         caughtLocation: p.caughtLocation,
         caughtAt: p.caughtAt ?? new Date().toISOString(),
       });
-      user.adjustPokemonBoxCount(1);
     }
+    user.setPokemonBoxCount(result.pokemonBoxCount);
     user.incrementPokedexCount(p.pokedexId);
     for (const ingredientId of recipe.ingredients) {
       user.decreaseItemQuantity(ingredientId, 1);
