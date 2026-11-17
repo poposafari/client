@@ -215,10 +215,11 @@ export class ApiManager {
   async evolvePokemon(
     id: number,
     cost: string,
+    nextPokedexId: string,
   ): Promise<{ id: number; pokedexId: string; tier: string | null; abilityId?: string } | null> {
     const res = await this.client.post<
       ApiResponse<{ id: number; pokedexId: string; tier: string | null; abilityId?: string }>
-    >(`/users/me/pokemons/${id}/evolve`, { cost });
+    >(`/users/me/pokemons/${id}/evolve`, { cost, nextPokedexId });
     return res.data.success ? res.data.data : null;
   }
 

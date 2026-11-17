@@ -2267,7 +2267,7 @@ export class PokemonPcUi extends BaseUi {
     let resp: { id: number; pokedexId: string; tier: string | null; abilityId?: string } | null =
       null;
     try {
-      resp = await api.evolvePokemon(pokemon.id, selectedOption.cost);
+      resp = await api.evolvePokemon(pokemon.id, selectedOption.cost, selectedOption.nextPokedexId);
     } catch (err) {
       await showApiErrorAsTalk(this.scene, err);
       this.inputManager.pop(this);
