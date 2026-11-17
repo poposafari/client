@@ -302,6 +302,13 @@ export class PcLocalState {
     }
   }
 
+  setAbilityId(id: number, abilityId: string): void {
+    const pokemon = this.allPokemons.get(id);
+    if (pokemon) {
+      pokemon.abilityId = abilityId;
+    }
+  }
+
   setNickname(id: number, nickname: string | null): void {
     const pokemon = this.allPokemons.get(id);
     if (pokemon) {

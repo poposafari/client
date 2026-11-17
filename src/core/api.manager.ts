@@ -214,9 +214,9 @@ export class ApiManager {
   async evolvePokemon(
     id: number,
     cost: string,
-  ): Promise<{ id: number; pokedexId: string; tier: string | null } | null> {
+  ): Promise<{ id: number; pokedexId: string; tier: string | null; abilityId?: string } | null> {
     const res = await this.client.post<
-      ApiResponse<{ id: number; pokedexId: string; tier: string | null }>
+      ApiResponse<{ id: number; pokedexId: string; tier: string | null; abilityId?: string }>
     >(`/users/me/pokemons/${id}/evolve`, { cost });
     return res.data.success ? res.data.data : null;
   }
