@@ -100,7 +100,8 @@ export function getPokemonTexture(
 
   // 2. 프레임 이름 조합
   // 시작: "0079_galar"
-  let frameName = pokemonKey;
+  const frameKey = pokemonKey === '0744-own-tempo' ? '0744' : pokemonKey;
+  let frameName = frameKey;
 
   // 암컷 처리: "0079_galar_female" (맨 뒤에 붙음)
   if (options.isFemale) {
@@ -118,7 +119,7 @@ export function getPokemonTexture(
     const texture = scene.textures.get(atlasKey);
     if (texture && !texture.has(frameName)) {
       // _female 을 제거한 기본 프레임으로 폴백
-      const maleName = options.isShiny ? `shiny/${pokemonKey}` : pokemonKey;
+      const maleName = options.isShiny ? `shiny/${frameKey}` : frameKey;
       frameName = maleName;
     }
   }

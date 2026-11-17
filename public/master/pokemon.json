@@ -35835,6 +35835,39 @@
     "growthGroup": "medium_fast",
     "baseExp": 56
   },
+  "0744-own-tempo": {
+    "ability": [
+      "own-tempo"
+    ],
+    "comment": "암멍이(마이페이스)",
+    "nextEvol": {
+      "cost": [
+        "candy_50+time_dusk"
+      ],
+      "next": [
+        "0745-dusk"
+      ]
+    },
+    "form": [],
+    "generation": "7",
+    "height_m": "0.5",
+    "rate": {
+      "capture": 0.6,
+      "female": 0.5,
+      "flee": 0.35,
+      "male": 0.5
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "common",
+    "type1": "rock",
+    "type2": "",
+    "weight_kg": "9.2",
+    "growthGroup": "medium_fast",
+    "baseExp": 56
+  },
   "0745": {
     "ability": [
       "keen-eye",
