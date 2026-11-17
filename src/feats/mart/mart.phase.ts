@@ -3,6 +3,8 @@ import { GameScene } from '@poposafari/scenes';
 import { ApiError, MONEY_SYMBOL, SFX } from '@poposafari/types';
 import { MenuUi } from '@poposafari/feats/menu/menu-ui';
 import { BaseBagUi, BagEntry } from '@poposafari/feats/bag/base-bag.ui';
+import type { MartId } from '@poposafari/core/map.registry';
+import { showApiErrorAsTalk } from '@poposafari/utils';
 import i18next from 'i18next';
 import { MartQuantityUi } from './mart-quantity.ui';
 import { MartBuyUi } from './mart-buy.ui';
@@ -27,7 +29,7 @@ export class MartPhase implements IGamePhase {
 
   constructor(
     private scene: GameScene,
-    private martItems: string[],
+    private martId: MartId,
     private npcTextureKey: string,
   ) {}
 
@@ -77,6 +79,29 @@ export class MartPhase implements IGamePhase {
     }
   }
 
+  private async loadMartItems(): Promise<string[] | null> {
+    const user = this.scene.getUser();
+    if (!user) return null;
+
+    const cached = user.getMartItems(this.martId);
+    if (cached) return cached;
+
+    let items: string[] | null;
+    try {
+      items = await this.scene.getApi().getMartItems(this.martId);
+    } catch (e) {
+      await showApiErrorAsTalk(this.scene, e);
+      return null;
+    }
+    if (!items) {
+      await this.scene.getMessage('talk').showMessage(i18next.t('error:INTERNAL_SERVER_ERROR'));
+      return null;
+    }
+
+    user.setMartItems(this.martId, items);
+    return items;
+  }
+
   private async runBuyLoop(): Promise<void> {
     const talk = this.scene.getMessage('talk');
     const question = this.scene.getMessage('question');
@@ -89,6 +114,9 @@ export class MartPhase implements IGamePhase {
       if (bagData) user.hydrateItemBag(bagData);
     }
 
+    const martItems = await this.loadMartItems();
+    if (!martItems) return;
+
     if (!this.buyUi) {
       this.buyUi = new MartBuyUi(this.scene, this.scene.getInputManager());
     }
@@ -97,7 +125,7 @@ export class MartPhase implements IGamePhase {
     this.buyUi.setQuantityLookup((id) => user.getItemBag()?.get(id)?.quantity ?? 0);
     this.buyUi.setMoneyLookup(() => user.getProfile().money);
 
-    const items = this.martItems.map((itemId) => {
+    const items = martItems.map((itemId) => {
       const itemData = this.scene.getMasterData().getItemData(itemId);
       const label = i18next.exists(`item:${itemId}.name`)
         ? i18next.t(`item:${itemId}.name`)
@@ -183,7 +211,7 @@ export class MartPhase implements IGamePhase {
 
       let result;
       try {
-        result = await this.scene.getApi().buyItem(itemId, qty);
+        result = await this.scene.getApi().buyItem(itemId, qty, this.martId);
       } catch (e) {
         const msg = this.resolveErrorMessage(e);
         await talk.showMessage(msg);

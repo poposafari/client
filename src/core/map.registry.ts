@@ -52,6 +52,8 @@ export type ReactionStep =
   | { key: 'question'; content: QuestionStepContent }
   | { key: 'notice'; content: NoticeStepContent };
 
+export type MartId = 'evolution' | 'ball' | 'bicycle';
+
 export type SpecialNpc =
   | 'professor'
   | 'safari'
@@ -76,8 +78,7 @@ export interface NpcConfig {
   key: string;
   name: string;
   special?: SpecialNpc;
-  /** special === 'mart'일 때 상점이 판매하는 아이템 id 목록 */
-  martItems?: string[];
+  martId?: MartId;
   x: number;
   y: number;
   /** NPC 생성 시 바라보는 방향 */

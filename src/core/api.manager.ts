@@ -30,6 +30,7 @@ import {
   TownMapEntry,
 } from '@poposafari/types/dto';
 import { SafariMapInfo, SafariWildInfo, SafariItemInfo } from '@poposafari/scenes';
+import type { MartId } from './map.registry';
 
 export interface ApiSuccess<T> {
   success: true;
@@ -261,16 +262,22 @@ export class ApiManager {
     return res.data.success ? res.data.data : null;
   }
 
+  async getMartItems(martId: MartId): Promise<string[] | null> {
+    const res = await this.client.get<ApiResponse<{ items: string[] }>>(`/marts/${martId}/items`);
+    return res.data.success ? res.data.data.items : null;
+  }
+
   async buyItem(
     item: string,
     quantity: number,
+    martId: MartId,
   ): Promise<{
     money: number;
     item: { itemId: string; quantity: number; register: boolean };
   } | null> {
     const res = await this.client.post<
       ApiResponse<{ money: number; item: { itemId: string; quantity: number; register: boolean } }>
-    >(`/users/me/items/${item}/buy`, { quantity });
+    >(`/users/me/items/${item}/buy`, { quantity, martId });
     return res.data.success ? res.data.data : null;
   }
 

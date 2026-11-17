@@ -1,4 +1,4 @@
-import type { NpcConfig, ReactionStep } from '@poposafari/core/map.registry';
+import type { MartId, NpcConfig, ReactionStep } from '@poposafari/core/map.registry';
 import { GameEvent, GameScene } from '@poposafari/scenes';
 import { DIRECTION } from '../overworld.constants';
 import { NpcObject } from './npc.object';
@@ -208,12 +208,12 @@ export class SafariTicketNpcObject extends NpcObject {
 
 export class MartNpcObject extends NpcObject {
   scene: GameScene;
-  private readonly martItems: string[];
+  private readonly martId: MartId | null;
 
   constructor(scene: GameScene, config: NpcConfig) {
     super(scene, config);
     this.scene = scene;
-    this.martItems = config.martItems ?? [];
+    this.martId = config.martId ?? null;
   }
 
   override getPhaseRequest(): string | null {
@@ -225,8 +225,8 @@ export class MartNpcObject extends NpcObject {
     return [];
   }
 
-  getMartItems(): string[] {
-    return this.martItems;
+  getMartId(): MartId | null {
+    return this.martId;
   }
 }
 

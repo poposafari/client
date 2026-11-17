@@ -15,6 +15,7 @@ import {
 import { MasterData } from './master.data.ts';
 import { PC_GRID_PER_BOX, PC_MAX_BOX } from '@poposafari/feats/pc/pc.const';
 import { SAFARI_BALL_ID } from '@poposafari/feats/battle/ball-rules';
+import type { MartId } from './map.registry';
 
 export interface ItemBagEntry {
   quantity: number;
@@ -57,6 +58,8 @@ export class UserManager {
   private townMap: TownMapEntry[] | null = null;
   private costumeList: CostumeEntry[] | null = null;
 
+  private martItems = new Map<MartId, string[]>();
+
   /** PC 박스 커서 상태 (세션 내 유지) */
   private pcBoxIndex = 0;
   private pcGridIndex = 0;
@@ -93,6 +96,7 @@ export class UserManager {
     this.pokedex = null;
     this.townMap = null;
     this.costumeList = null;
+    this.martItems.clear();
 
     this.pcBoxIndex = 0;
     this.pcGridIndex = 0;
@@ -243,6 +247,14 @@ export class UserManager {
       (this.pokemonBoxCount ?? 0) >= MAX_POKEMON_BOX_CAPACITY &&
       (this.party?.length ?? 0) >= MAX_PARTY_SIZE
     );
+  }
+
+  getMartItems(martId: MartId): string[] | null {
+    return this.martItems.get(martId) ?? null;
+  }
+
+  setMartItems(martId: MartId, items: string[]): void {
+    this.martItems.set(martId, items);
   }
 
   getBoxMeta(): BoxMetaItem[] | null {
