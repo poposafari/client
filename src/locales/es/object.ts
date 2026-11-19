@@ -16,6 +16,7 @@ export const object: TranslationObject = {
   fossil_restorer: 'Restaurador de Fósiles',
   catch_pro_npc: '¡Se busca Pro de la captura!',
   musician: 'Músico',
+  patissier: 'Pastelero',
   musician_question: '¡La-la-la~\n¿Quieres cambiar la música de fondo de Pueblo Popo?',
   musician_confirm: '¿La ponemos en «{{name}}»?',
   musician_done: '¡Excelente elección! La-la-la~',

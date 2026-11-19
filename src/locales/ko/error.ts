@@ -37,6 +37,7 @@ export const error: TranslationError = {
   EVOLUTION_NOT_AVAILABLE: '진화할 수 없는 포켓몬입니다.',
   EVOLUTION_COST_INVALID: '올바르지 않은 진화 조건입니다.',
   EVOLUTION_COST_NOT_ENOUGH: '진화에 필요한 재료가 부족합니다.',
+  FORM_CHANGE_NOT_AVAILABLE: '모양을 바꿀 수 없습니다.',
   MOVE_NOT_LEARNABLE: '이 포켓몬은 해당 기술을 배울 수 없습니다.',
   MOVE_ITEM_NOT_FOUND: '기술 머신을 찾을 수 없습니다.',
   MOVE_ALREADY_LEARNED: '이미 배운 기술입니다.',

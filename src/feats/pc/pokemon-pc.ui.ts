@@ -52,9 +52,15 @@ import { PokemonSlotContainer } from '@poposafari/containers/pokemon-slot.contai
 import { KeyGuideBarContainer } from '@poposafari/containers/key-guide-bar.container';
 import { ExpBarContainer } from '@poposafari/containers/exp-bar.container';
 import { HudTooltipManager } from '@poposafari/feats/overworld/hud-tooltip.manager';
+import { isAlcremie } from '@poposafari/feats/alcremie-form/alcremie-form.const';
 
 type PcFocusArea = 'grid' | 'party' | 'top' | 'grab' | 'sellButtons';
-export type PcMode = 'manage' | 'selectForGive' | 'selectForTeachMove' | 'selectForCatchPro';
+export type PcMode =
+  | 'manage'
+  | 'selectForGive'
+  | 'selectForTeachMove'
+  | 'selectForCatchPro'
+  | 'selectForFormChange';
 type PcSortKey = 'pokedex' | 'level' | 'caughtAt' | 'tier' | 'partyBonus';
 type PcSortScope = 'currentBox' | 'all';
 
@@ -493,6 +499,7 @@ export class PokemonPcUi extends BaseUi {
 
   private isSelectable(pokemon: PokemonBoxItem): boolean {
     if (this.mode === 'selectForCatchPro') return pokemon.pokedexId === this.selectTargetId;
+    if (this.mode === 'selectForFormChange') return isAlcremie(pokemon.pokedexId);
     if (this.mode !== 'selectForTeachMove' || !this.selectTargetId) return true;
     const data = this.scene.getMasterData().getPokemonData(pokemon.pokedexId);
     if (!data) return false;
@@ -503,7 +510,11 @@ export class PokemonPcUi extends BaseUi {
   }
 
   private isSelectFilterMode(): boolean {
-    return this.mode === 'selectForTeachMove' || this.mode === 'selectForCatchPro';
+    return (
+      this.mode === 'selectForTeachMove' ||
+      this.mode === 'selectForCatchPro' ||
+      this.mode === 'selectForFormChange'
+    );
   }
 
   private applySelectFilterToGrid(): void {

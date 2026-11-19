@@ -38,6 +38,7 @@ export const error: TranslationError = {
   EVOLUTION_NOT_AVAILABLE: 'このポケモンは しんかできません。',
   EVOLUTION_COST_INVALID: 'むこうな しんかじょうけんです。',
   EVOLUTION_COST_NOT_ENOUGH: 'しんかに ひつような そざいが ふそくしています。',
+  FORM_CHANGE_NOT_AVAILABLE: 'すがたを かえられません。',
   MOVE_NOT_LEARNABLE: 'このポケモンは そのわざを おぼえられません。',
   MOVE_ITEM_NOT_FOUND: 'わざマシンが みつかりません。',
   MOVE_ALREADY_LEARNED: 'このわざは すでに おぼえています。',

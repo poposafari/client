@@ -322,3 +322,8 @@ export interface RestoreFossilRes {
   pokemon: RestoreFossilPokemon;
   pokemonBoxCount: number;
 }
+
+export interface ChangePokemonFormRes {
+  pokemon: { id: number; pokedexId: string; isShiny: boolean };
+  money: number;
+}

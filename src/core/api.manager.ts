@@ -5,6 +5,7 @@ import {
   CatchProCompleteRes,
   CatchProRerollRes,
   CatchProTalkRes,
+  ChangePokemonFormRes,
   ClaimPokedexRewardsRes,
   CostumeEntry,
   CreateUserReq,
@@ -220,6 +221,14 @@ export class ApiManager {
     const res = await this.client.post<
       ApiResponse<{ id: number; pokedexId: string; tier: string | null; abilityId?: string }>
     >(`/users/me/pokemons/${id}/evolve`, { cost, nextPokedexId });
+    return res.data.success ? res.data.data : null;
+  }
+
+  async changePokemonForm(id: number, formId: string): Promise<ChangePokemonFormRes | null> {
+    const res = await this.client.post<ApiResponse<ChangePokemonFormRes>>(
+      `/users/me/pokemons/${id}/form`,
+      { formId },
+    );
     return res.data.success ? res.data.data : null;
   }
 

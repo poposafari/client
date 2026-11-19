@@ -1,4 +1,5 @@
 import { ability } from './ability';
+import { alcremieForm } from './alcremie-form';
 import { bag } from './bag';
 import { battle } from './battle';
 import { costume } from './costume';
@@ -23,6 +24,7 @@ import { trainer } from './trainer';
 
 export const esConfig = {
   ability: ability,
+  alcremieForm: alcremieForm,
   bag: bag,
   battle: battle,
   costume: costume,

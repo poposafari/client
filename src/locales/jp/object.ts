@@ -16,6 +16,7 @@ export const object: TranslationObject = {
   fossil_restorer: 'カセキふっかつし',
   catch_pro_npc: 'ポケモンつかまえの プロぼしゅう！',
   musician: 'おんがくか',
+  patissier: 'パティシエ',
   musician_question: 'ランララ～\nポポタウンの BGMを かえたい?',
   musician_confirm: '「{{name}}」に する?',
   musician_done: 'いい せんたくだ! ランララ～',

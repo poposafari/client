@@ -36,6 +36,7 @@ export const error: TranslationError = {
   EVOLUTION_NOT_AVAILABLE: 'Ce Pokémon ne peut pas évoluer.',
   EVOLUTION_COST_INVALID: "Conditions d'évolution invalides.",
   EVOLUTION_COST_NOT_ENOUGH: 'Pas assez de ressources pour évoluer.',
+  FORM_CHANGE_NOT_AVAILABLE: 'Impossible de changer cette forme.',
   MOVE_NOT_LEARNABLE: 'Ce Pokémon ne peut pas apprendre cette capacité.',
   MOVE_ITEM_NOT_FOUND: 'Objet de capacité introuvable.',
   MOVE_ALREADY_LEARNED: 'Cette capacité a déjà été apprise.',

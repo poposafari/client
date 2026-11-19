@@ -16,6 +16,7 @@ export const object: TranslationObject = {
   fossil_restorer: 'Fossil Restorer',
   catch_pro_npc: 'Pokémon Catching Pro Wanted!',
   musician: 'Musician',
+  patissier: 'Patissier',
   musician_question: "La-la-la~\nWant to change PopoTown's background music?",
   musician_confirm: 'Set it to "{{name}}"?',
   musician_done: 'Great choice! La-la-la~',
