@@ -52,7 +52,7 @@ import { PokemonSlotContainer } from '@poposafari/containers/pokemon-slot.contai
 import { KeyGuideBarContainer } from '@poposafari/containers/key-guide-bar.container';
 import { ExpBarContainer } from '@poposafari/containers/exp-bar.container';
 import { HudTooltipManager } from '@poposafari/feats/overworld/hud-tooltip.manager';
-import { isAlcremie } from '@poposafari/feats/alcremie-form/alcremie-form.const';
+import { ALCREMIE_BASE_ID, isAlcremie } from '@poposafari/feats/alcremie-form/alcremie-form.const';
 
 type PcFocusArea = 'grid' | 'party' | 'top' | 'grab' | 'sellButtons';
 export type PcMode =
@@ -2308,6 +2308,9 @@ export class PokemonPcUi extends BaseUi {
     const user = this.scene.getUser();
 
     user?.incrementPokedexCount(resp.pokedexId);
+    if (isAlcremie(resp.pokedexId) && resp.pokedexId !== ALCREMIE_BASE_ID) {
+      user?.incrementPokedexCount(ALCREMIE_BASE_ID);
+    }
 
     // 진화 비용(아이템) 로컬 차감
     const costParts = parseCostParts(selectedOption.cost, selectedOption.type1);
