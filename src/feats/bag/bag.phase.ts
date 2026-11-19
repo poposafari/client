@@ -13,7 +13,7 @@ import { PcLocalState } from '../pc/pc-local-state';
 import { loadBoxAndMeta } from '../pc/load-box-and-meta';
 import { OverworldUi } from '../overworld/overworld.ui';
 import { KeyItemRegistry } from '../key-items';
-import { getPokemonI18Name } from '@poposafari/utils';
+import { getPokemonI18Name, showApiErrorAsTalk } from '@poposafari/utils';
 
 export class BagPhase implements IGamePhase {
   private ui: BagUi | null = null;
@@ -82,17 +82,28 @@ export class BagPhase implements IGamePhase {
 
       if (!selection) {
         this.ui.hide();
-        await this.flushRegisterChanges();
-        this.scene.popPhase();
+        await this.closeBag();
         return;
       }
 
-      const handled = await this.handleItemSelection(selection);
+      let handled = true;
+      try {
+        handled = await this.handleItemSelection(selection);
+      } catch (e) {
+        await showApiErrorAsTalk(this.scene, e);
+      }
       if (!handled) {
-        await this.flushRegisterChanges();
-        this.scene.popPhase();
+        await this.closeBag();
         return;
       }
+    }
+  }
+
+  private async closeBag(): Promise<void> {
+    try {
+      await this.flushRegisterChanges();
+    } finally {
+      this.scene.popPhase();
     }
   }
 
@@ -316,7 +327,13 @@ export class BagPhase implements IGamePhase {
     if (changes.length === 0) return;
 
     for (const { itemId, register } of changes) {
-      const res = await api.setItemRegister(itemId, register);
+      let res;
+      try {
+        res = await api.setItemRegister(itemId, register);
+      } catch (e) {
+        await showApiErrorAsTalk(this.scene, e);
+        return;
+      }
       if (!res) continue;
       user.updateItemQuantity(res.itemId, res.quantity, res.register);
       this.localState.markCommitted(res.itemId, res.register);
