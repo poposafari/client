@@ -2,7 +2,7 @@ import { getPokedexBaseId } from '@poposafari/utils';
 
 export const ALCREMIE_FORM_PRICE = 500;
 
-const ALCREMIE_BASE_ID = '0869';
+export const ALCREMIE_BASE_ID = '0869';
 
 export const ALCREMIE_CREAMS: readonly string[] = [
   'vanilla',

@@ -12,6 +12,7 @@ import {
   TriggerObject,
 } from './objects';
 import {
+  AlcremieFormNpcObject,
   CatchProNpcObject,
   FossilNpcObject,
   MartNpcObject,
@@ -124,6 +125,8 @@ export class MapView {
           this.npcs.push(new SafariTicketNpcObject(this.scene, n));
         } else if (n.special === 'catchPro') {
           this.npcs.push(new CatchProNpcObject(this.scene, n));
+        } else if (n.special === 'alcremieForm') {
+          this.npcs.push(new AlcremieFormNpcObject(this.scene, n));
         } else if (n.type === 'pokemon') {
           this.npcs.push(new PokemonNpcObject(this.scene, n, this));
         } else if (n.type === 'human') {

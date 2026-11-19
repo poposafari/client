@@ -61,7 +61,8 @@ export type SpecialNpc =
   | 'fossil'
   | 'musician'
   | 'safariTicket'
-  | 'catchPro';
+  | 'catchPro'
+  | 'alcremieForm';
 
 export type NpcType = 'human' | 'pokemon';
 
