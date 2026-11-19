@@ -36,6 +36,12 @@ export class RegisteredItemsPhase implements IGamePhase {
       return;
     }
 
+    if (registered.length === 1) {
+      this.overworldUi.useRegisteredItem(registered[0]);
+      this.scene.popPhase();
+      return;
+    }
+
     this.ui = new RegisteredItemsUi(this.scene);
     const selected = await this.ui.waitForSelect(registered);
     this.ui.hide();
