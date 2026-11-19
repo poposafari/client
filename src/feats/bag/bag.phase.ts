@@ -90,7 +90,7 @@ export class BagPhase implements IGamePhase {
       try {
         handled = await this.handleItemSelection(selection);
       } catch (e) {
-        await showApiErrorAsTalk(this.scene, e);
+        if (this.isTopPhase()) await showApiErrorAsTalk(this.scene, e);
       }
       if (!handled) {
         await this.closeBag();
@@ -99,11 +99,15 @@ export class BagPhase implements IGamePhase {
     }
   }
 
+  private isTopPhase(): boolean {
+    return this.scene.getCurrentPhase() === this;
+  }
+
   private async closeBag(): Promise<void> {
     try {
       await this.flushRegisterChanges();
     } finally {
-      this.scene.popPhase();
+      if (this.isTopPhase()) this.scene.popPhase();
     }
   }
 
@@ -331,7 +335,7 @@ export class BagPhase implements IGamePhase {
       try {
         res = await api.setItemRegister(itemId, register);
       } catch (e) {
-        await showApiErrorAsTalk(this.scene, e);
+        if (this.isTopPhase()) await showApiErrorAsTalk(this.scene, e);
         return;
       }
       if (!res) continue;
