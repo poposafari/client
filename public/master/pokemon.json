@@ -41026,12 +41026,12 @@
       ],
       "next": [
         "0869",
-        "0869",
-        "0869",
-        "0869",
-        "0869",
-        "0869",
-        "0869"
+        "0869-1",
+        "0869-2",
+        "0869-3",
+        "0869-4",
+        "0869-5",
+        "0869-6"
       ]
     },
     "form": [],
@@ -41055,6 +41055,1866 @@
     "baseExp": 54
   },
   "0869": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-1": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-2": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-3": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-4": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-5": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-6": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-7": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-8": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-9": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-10": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-11": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-12": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-13": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-14": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-15": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-16": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-17": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-18": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-19": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-20": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-21": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-22": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-23": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-24": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-25": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-26": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-27": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-28": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-29": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-30": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-31": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-32": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-33": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-34": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-35": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-36": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-37": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-38": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-39": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-40": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-41": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-42": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-43": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-44": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-45": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-46": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-47": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-48": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-49": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-50": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-51": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-52": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-53": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-54": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-55": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-56": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-57": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-58": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-59": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-60": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-61": {
+    "ability": [
+      "sweet-veil",
+      "aroma-veil"
+    ],
+    "comment": "마휘핑",
+    "nextEvol": {
+      "cost": [],
+      "next": []
+    },
+    "form": [],
+    "generation": "8",
+    "height_m": "0.3",
+    "rate": {
+      "capture": 0.31,
+      "female": 1.0,
+      "flee": 0.45,
+      "male": 0.0
+    },
+    "skills": [],
+    "spawn": [
+      "land"
+    ],
+    "rank": "super-rare",
+    "type1": "fairy",
+    "type2": "",
+    "weight_kg": "0.5",
+    "growthGroup": "medium_fast",
+    "baseExp": 173
+  },
+  "0869-62": {
     "ability": [
       "sweet-veil",
       "aroma-veil"
