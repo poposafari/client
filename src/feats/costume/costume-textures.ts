@@ -21,12 +21,16 @@ const COSTUME_ASSET_FOLDER = 'ui/costume';
 export type CostumeTextureRequest = {
   view: CostumeView;
   costumeId: string;
-  body: CostumeBody;
+  body: CostumeBody | null;
   hatVariant: boolean;
 };
 
-export function costumeFileName(costumeId: string, body: CostumeBody, hatVariant: boolean): string {
-  return `${costumeId}_${body}${hatVariant ? '_hat' : ''}`;
+export function costumeFileName(
+  costumeId: string,
+  body: CostumeBody | null,
+  hatVariant: boolean,
+): string {
+  return `${costumeId}${body ? `_${body}` : ''}${hatVariant ? '_hat' : ''}`;
 }
 
 export function costumeTextureKey(req: CostumeTextureRequest): string {

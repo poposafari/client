@@ -8,7 +8,6 @@ import { PartyListContainer } from '@poposafari/containers/party-list.container'
 import { WindowStripContainer } from '@poposafari/containers/window-strip.container';
 import { GameEvent, GameScene, ProfileChangedPayload } from '@poposafari/scenes';
 import {
-  ANIMATION,
   DEPTH,
   EASE,
   GameAction,
@@ -26,13 +25,8 @@ import DayNightFilter from '@poposafari/utils/day-night-filter';
 import i18next from 'i18next';
 import { isRankChanged, trainerRankLabel } from '../trainer/trainer-rank';
 import { HudTooltipManager } from './hud-tooltip.manager';
-import {
-  equippedCostumesToParts,
-  getDefaultOverworldKeys,
-  getHairTextureKey,
-  getOutfitTextureKey,
-  getSkinTextureKey,
-} from './overworld-costume-keys';
+import { AvatarLayers } from '../costume/avatar-layers';
+import { bodyOfGender, normalizeEquip } from '../costume/avatar-equip';
 import {
   HUD_CIRCLE_HOLE_RADIUS,
   MinimapContainer,
@@ -210,9 +204,7 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
   private profileContainer!: GContainer;
   private profileAvatarContainer!: GContainer;
   private profileAvatarBg!: Phaser.GameObjects.Graphics;
-  private profileSkin!: GSprite;
-  private profileOutfit!: GSprite;
-  private profileHair!: GSprite;
+  private profileAvatar: AvatarLayers | null = null;
   private profileNameText!: GText;
   private profileLevelIcon!: GImage;
   private profileLevelText!: GText;
@@ -300,6 +292,8 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
       this.clearLocationBanner();
       this.tooltipManager?.destroy();
       this.partyHoverTooltip?.destroy();
+      this.profileAvatar?.destroy();
+      this.profileAvatar = null;
     });
 
     this.updateTime(DayNightFilter.getCurrentTimeLabel());
@@ -651,13 +645,7 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
 
     const user = this.scene.getUser();
     const profile = user?.getProfile();
-    const gender = profile?.gender ?? 'male';
-    const equipped = user?.getEquippedCostumes();
-    const parts = equipped?.length ? equippedCostumesToParts(equipped) : null;
-    const defaults = getDefaultOverworldKeys(this.scene, gender);
-    const skinKey = parts?.skin ? getSkinTextureKey(parts.skin) : defaults.skin;
-    const hairKey = parts?.hair ? getHairTextureKey(gender, parts.hair) : defaults.hair;
-    const outfitKey = parts?.outfit ? getOutfitTextureKey(gender, parts.outfit) : defaults.outfit;
+    const body = bodyOfGender(profile?.gender);
 
     const bg = this.scene.add.graphics();
     bg.fillStyle(0x000000, 0.5);
@@ -666,33 +654,24 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
     bg.strokeCircle(0, 0, AVATAR_RADIUS);
     this.profileAvatarBg = bg;
 
-    const frameName = `${ANIMATION.PLAYER_OVERWORLD_SKIN}-0`;
-    const makeAvatarSprite = (key: string): GSprite => {
-      const sprite = this.scene.add.sprite(0, PROFILE_AVATAR_SPRITE_Y, key);
-      sprite.setOrigin(0.5, 0.5);
-      sprite.setScale(PROFILE_AVATAR_SPRITE_SCALE);
-      if (this.scene.textures.exists(key) && this.scene.textures.get(key).has(frameName)) {
-        sprite.setFrame(frameName);
-      }
-      return sprite;
-    };
-
-    this.profileSkin = makeAvatarSprite(skinKey);
-    this.profileOutfit = makeAvatarSprite(outfitKey);
-    this.profileHair = makeAvatarSprite(hairKey);
-
     this.profileAvatarContainer = addContainer(
       this.scene,
       DEPTH.HUD,
       PROFILE_AVATAR_X,
       PROFILE_AVATAR_Y,
     );
-    this.profileAvatarContainer.add([
-      this.profileAvatarBg,
-      this.profileSkin,
-      this.profileOutfit,
-      this.profileHair,
-    ]);
+    this.profileAvatarContainer.add(this.profileAvatarBg);
+    this.profileAvatar = new AvatarLayers(this.scene, {
+      view: 'overworld',
+      body,
+      equip: normalizeEquip(this.scene.getMasterData(), user?.getEquip(), body).equip,
+      container: this.profileAvatarContainer,
+      x: 0,
+      y: PROFILE_AVATAR_SPRITE_Y,
+      scale: PROFILE_AVATAR_SPRITE_SCALE,
+      originY: 0.5,
+      frame: 0,
+    });
 
     this.profileNameText = addText(
       this.scene,

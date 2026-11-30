@@ -2,7 +2,7 @@ import type { IGamePhase } from '@poposafari/core';
 import type { GameScene } from '@poposafari/scenes/game.scene';
 import type { CaughtPokemon, PartyExpReward, RewardItem } from '../battle.types';
 import { RewardUi } from './reward.ui';
-import { SFX, type TrainerProgress, type UserExpReward } from '@poposafari/types';
+import { SFX, type EquipData, type TrainerProgress, type UserExpReward } from '@poposafari/types';
 
 export interface PartySnapshotEntry {
   id: number;
@@ -23,7 +23,7 @@ export interface RewardContext {
   userExp: UserExpReward | null;
   userSnapshot: {
     gender: 'male' | 'female';
-    equippedCostumes: { costumeId: string }[];
+    equip: EquipData;
     trainer: TrainerProgress | null;
   };
   onComplete: () => void;

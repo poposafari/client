@@ -41,7 +41,7 @@ export interface MappedProfile {
 export class UserManager {
   // ── 게임 진입 시 즉시 로드되는 데이터 ──
   private profile!: MappedProfile;
-  private equippedCostumes!: GetMeRes['equippedCostumes'];
+  private equip!: GetMeRes['equip'];
   private party!: GetMeRes['party'];
   private itemSlots!: string[];
   private visitedMaps!: Set<string>;
@@ -81,7 +81,7 @@ export class UserManager {
 
   reset(): void {
     this.profile = undefined as unknown as MappedProfile;
-    this.equippedCostumes = undefined as unknown as GetMeRes['equippedCostumes'];
+    this.equip = undefined as unknown as GetMeRes['equip'];
     this.party = undefined as unknown as GetMeRes['party'];
     this.itemSlots = undefined as unknown as string[];
     this.visitedMaps = undefined as unknown as Set<string>;
@@ -125,7 +125,7 @@ export class UserManager {
         y: p.lastY,
       },
     };
-    this.equippedCostumes = user.equippedCostumes;
+    this.equip = user.equip;
     this.party = user.party;
     this.itemSlots = user.itemSlots.map((s) => String(s.itemId));
     this.setItemBag([
@@ -178,8 +178,8 @@ export class UserManager {
     this.safariTicket = { ...state };
   }
 
-  getEquippedCostumes(): GetMeRes['equippedCostumes'] {
-    return this.equippedCostumes;
+  getEquip(): GetMeRes['equip'] {
+    return this.equip;
   }
 
   getParty(): GetMeRes['party'] {

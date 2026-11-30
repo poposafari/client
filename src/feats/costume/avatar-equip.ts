@@ -1,0 +1,109 @@
+import type { MasterData } from '@poposafari/core/master.data.ts';
+import type {
+  CostumeBody,
+  CostumeMasterEntry,
+  CostumeSlot,
+  EquipData,
+  EquipSlotData,
+  UserGender,
+} from '@poposafari/types';
+
+export const COSTUME_SLOTS: readonly CostumeSlot[] = [
+  'skin',
+  'hair',
+  'top',
+  'bottom',
+  'bag',
+  'hat',
+];
+
+const REQUIRED_SLOTS: readonly CostumeSlot[] = ['skin', 'hair', 'top', 'bottom'];
+
+export function bodyOfGender(gender: UserGender | undefined): CostumeBody {
+  return gender === 'female' ? 'f' : 'm';
+}
+
+function isWearable(entry: CostumeMasterEntry, body: CostumeBody): boolean {
+  return entry.body === 'both' || entry.body === body;
+}
+
+function defaultSlot(
+  master: MasterData,
+  slot: CostumeSlot,
+  body: CostumeBody,
+): EquipSlotData | null {
+  const costumeId = master
+    .getCostumeMasterIds()
+    .sort()
+    .find((id) => {
+      const entry = master.getCostumeMaster(id);
+      return !!entry && entry.slot === slot && entry.isDefault && isWearable(entry, body);
+    });
+  const entry = costumeId ? master.getCostumeMaster(costumeId) : null;
+  if (!costumeId || !entry) return null;
+  return { costumeId, colorA: entry.defaultA, colorB: entry.defaultB };
+}
+
+function pickColor(
+  master: MasterData,
+  value: unknown,
+  needed: boolean,
+  fallback: string | null,
+): string | null {
+  if (!needed) return null;
+  if (typeof value === 'string' && master.getPaletteIndex(value) !== null) return value;
+  return fallback;
+}
+
+function readSlot(
+  master: MasterData,
+  slot: CostumeSlot,
+  raw: unknown,
+  body: CostumeBody,
+): EquipSlotData | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const { costumeId, colorA, colorB } = raw as Record<string, unknown>;
+  if (typeof costumeId !== 'string') return null;
+  const entry = master.getCostumeMaster(costumeId);
+  if (!entry || entry.slot !== slot || !isWearable(entry, body)) return null;
+  return {
+    costumeId,
+    colorA: pickColor(master, colorA, entry.ramps >= 1, entry.defaultA),
+    colorB: pickColor(master, colorB, entry.ramps === 2, entry.defaultB),
+  };
+}
+
+export function normalizeEquip(
+  master: MasterData,
+  raw: unknown,
+  body: CostumeBody,
+): { equip: EquipData; invalidSlots: CostumeSlot[] } {
+  const source = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
+  const invalidSlots: CostumeSlot[] = [];
+  const equip = COSTUME_SLOTS.reduce<EquipData>((acc, slot) => {
+    const read = readSlot(master, slot, source[slot], body);
+    if (source[slot] !== undefined && !read) invalidSlots.push(slot);
+    const data = read ?? (REQUIRED_SLOTS.includes(slot) ? defaultSlot(master, slot, body) : null);
+    if (data) acc[slot] = data;
+    return acc;
+  }, {});
+  return { equip, invalidSlots };
+}
+
+export function parseCostumeJson(
+  master: MasterData,
+  json: string | undefined,
+  body: CostumeBody,
+): EquipData {
+  let raw: unknown = null;
+  try {
+    raw = json ? JSON.parse(json) : null;
+  } catch {
+    raw = null;
+  }
+  const { equip, invalidSlots } = normalizeEquip(master, raw, body);
+  if (!raw || typeof raw !== 'object' || invalidSlots.length > 0) {
+    console.warn('[AvatarEquip] costume fell back to defaults', { json, invalidSlots });
+  }
+  return equip;
+}

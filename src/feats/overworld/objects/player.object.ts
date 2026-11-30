@@ -1,6 +1,12 @@
 import { GameScene } from '@poposafari/scenes';
-import { OverworldMovementState, TEXTSTYLE } from '@poposafari/types';
-import type { UserGender } from '@poposafari/types';
+import { OverworldMovementState } from '@poposafari/types';
+import type { EquipData } from '@poposafari/types';
+import {
+  AvatarLayers,
+  BIKE_VEHICLE_ID,
+  avatarSkinTextureKey,
+} from '@poposafari/feats/costume/avatar-layers';
+import { bodyOfGender, normalizeEquip } from '@poposafari/feats/costume/avatar-equip';
 import {
   calcOverworldTilePos,
   directionToDelta,
@@ -13,13 +19,6 @@ import {
   getSurfAnimationKey,
   getWalkAnimationKey,
 } from '../overworld-animation-keys';
-import {
-  equippedCostumesToParts,
-  getDefaultOverworldKeys,
-  getHairTextureKey,
-  getOutfitTextureKey,
-  getSkinTextureKey,
-} from '../overworld-costume-keys';
 import type { IOverworldBlockingRef, IOverworldMapAdapter } from './movable.object';
 import { MovableObject } from './movable.object';
 
@@ -30,12 +29,8 @@ export class PlayerObject extends MovableObject {
   private rideStopFrameNumbers: number[] = [];
   private surfStopFrameNumbers: number[] = [];
 
-  private hairSprite: Phaser.GameObjects.Sprite | null = null;
-  private outfitSprite: Phaser.GameObjects.Sprite | null = null;
+  private avatar: AvatarLayers | null = null;
   private avatarContainer: Phaser.GameObjects.Container | null = null;
-  private skinKey = '';
-  private hairKey = '';
-  private outfitKey = '';
 
   private jumpFromSurf = false;
   private surfBobOffset = 0;
@@ -48,55 +43,38 @@ export class PlayerObject extends MovableObject {
     options?: { blockingRefs?: IOverworldBlockingRef[]; initDirection?: DIRECTION },
   ) {
     const user = scene.getUser();
-    const profile = user?.getProfile();
-    const equippedCostumes = user?.getEquippedCostumes();
-    const costume = equippedCostumes?.length ? equippedCostumesToParts(equippedCostumes) : null;
-    const gender = profile?.gender ?? 'male';
-    const defaults = getDefaultOverworldKeys(scene, gender);
-
-    const skinKeyRequested = costume?.skin ? getSkinTextureKey(costume.skin) : defaults.skin;
-    const key = scene.textures.exists(skinKeyRequested) ? skinKeyRequested : defaults.skin;
+    const body = bodyOfGender(user?.getProfile()?.gender);
+    const equip: EquipData = normalizeEquip(scene.getMasterData(), user?.getEquip(), body).equip;
     const initDirection = options?.initDirection ?? DIRECTION.DOWN;
 
-    super(scene, mapAdapter, key, tileX, tileY, { text: '' }, initDirection, {
-      scale: PLAYER_SCALE,
-      blockingRefs: options?.blockingRefs,
-    });
+    super(
+      scene,
+      mapAdapter,
+      avatarSkinTextureKey('overworld', body, equip),
+      tileX,
+      tileY,
+      { text: '' },
+      initDirection,
+      {
+        scale: PLAYER_SCALE,
+        blockingRefs: options?.blockingRefs,
+      },
+    );
 
-    const hairKeyRequested = costume ? getHairTextureKey(gender, costume.hair) : defaults.hair;
-    const hairKeyResolved = scene.textures.exists(hairKeyRequested)
-      ? hairKeyRequested
-      : defaults.hair;
-    const outfitKeyRequested = costume
-      ? getOutfitTextureKey(gender, costume.outfit)
-      : defaults.outfit;
-    const outfitKeyResolved = scene.textures.exists(outfitKeyRequested)
-      ? outfitKeyRequested
-      : defaults.outfit;
-
-    const useLayered =
-      scene.textures.exists(hairKeyResolved) && scene.textures.exists(outfitKeyResolved);
-
-    if (useLayered) {
-      this.skinKey = key;
-      this.hairKey = hairKeyResolved;
-      this.outfitKey = outfitKeyResolved;
-      const [px, py] = calcOverworldTilePos(this.tileX, this.tileY);
-      this.outfitSprite = scene.add
-        .sprite(px, py, outfitKeyResolved)
-        .setOrigin(0.5, 1)
-        .setScale(PLAYER_SCALE);
-      this.hairSprite = scene.add
-        .sprite(px, py, hairKeyResolved)
-        .setOrigin(0.5, 1)
-        .setScale(PLAYER_SCALE);
-    }
-
+    const [px, py] = calcOverworldTilePos(this.tileX, this.tileY);
     this.avatarContainer = scene.add.container(0, 0);
     this.avatarContainer.add(this.getShadow());
-    this.avatarContainer.add(this.getSprite());
-    if (this.outfitSprite) this.avatarContainer.add(this.outfitSprite);
-    if (this.hairSprite) this.avatarContainer.add(this.hairSprite);
+    this.avatar = new AvatarLayers(scene, {
+      view: 'overworld',
+      body,
+      equip,
+      container: this.avatarContainer,
+      x: px,
+      y: py,
+      scale: PLAYER_SCALE,
+      originY: 1,
+      skinSprite: this.getSprite(),
+    });
     this.avatarContainer.setDepth(this.tileY);
 
     this.smoothFrameNumbers = [12, 0, 4, 8];
@@ -127,8 +105,7 @@ export class PlayerObject extends MovableObject {
     this.surfBobOffset = offset;
     const newY = logicalY + this.getSurfYOffset();
     sprite.setPosition(sprite.x, newY);
-    this.hairSprite?.setPosition(sprite.x, newY);
-    this.outfitSprite?.setPosition(sprite.x, newY);
+    this.avatar?.setPosition(sprite.x, newY);
   }
 
   getSurfBobOffset(): number {
@@ -146,8 +123,7 @@ export class PlayerObject extends MovableObject {
   override setPosition(px: number, py: number): void {
     const adjustedY = py + this.getSurfYOffset();
     super.setPosition(px, adjustedY);
-    this.hairSprite?.setPosition(px, adjustedY);
-    this.outfitSprite?.setPosition(px, adjustedY);
+    this.avatar?.setPosition(px, adjustedY);
   }
 
   override getSpritePos(): { x: number; y: number } {
@@ -160,32 +136,25 @@ export class PlayerObject extends MovableObject {
     const [px, py] = calcOverworldTilePos(this.tileX, this.tileY);
     const adjustedY = py + this.getSurfYOffset();
     this.getSprite().setPosition(px, adjustedY);
-    this.hairSprite?.setPosition(px, adjustedY);
-    this.outfitSprite?.setPosition(px, adjustedY);
+    this.avatar?.setPosition(px, adjustedY);
     this.avatarContainer?.setDepth(this.tileY);
   }
 
   override startSpriteAnimation(key: string): void {
+    this.syncVehicle();
+    if (!this.scene.anims.exists(key)) return;
     super.startSpriteAnimation(key);
-    if (!this.skinKey) return;
-    const outfitAnimKey = key.replace(this.skinKey, this.outfitKey);
-    const hairAnimKey = key.replace(this.skinKey, this.hairKey);
-    if (this.scene.anims.exists(outfitAnimKey)) this.outfitSprite?.play(outfitAnimKey);
-    if (this.scene.anims.exists(hairAnimKey)) this.hairSprite?.play(hairAnimKey);
   }
 
   override stopSpriteAnimation(frameIndex: number): void {
-    super.stopSpriteAnimation(frameIndex);
-    if (!this.hairSprite && !this.outfitSprite) return;
-    const textureKey = this.getSprite().texture.key;
-    const frameKeys = this.getScene().textures.get(textureKey).getFrameNames();
-    const frameName = frameKeys[frameIndex];
-    if (frameName) {
-      this.hairSprite?.anims.stop();
-      this.outfitSprite?.anims.stop();
-      this.hairSprite?.setFrame(frameName);
-      this.outfitSprite?.setFrame(frameName);
-    }
+    this.syncVehicle();
+    this.getSprite().anims.stop();
+    this.avatar?.setFrame(frameIndex);
+  }
+
+  private syncVehicle(): void {
+    const state = this.getScene().getUser()?.getOverworldMovementState();
+    this.avatar?.setVehicle(state === OverworldMovementState.RIDE ? BIKE_VEHICLE_ID : null);
   }
 
   override setSpriteDepth(value: number): void {
@@ -198,10 +167,8 @@ export class PlayerObject extends MovableObject {
   }
 
   override destroy(): void {
-    this.hairSprite?.destroy();
-    this.outfitSprite?.destroy();
-    this.hairSprite = null;
-    this.outfitSprite = null;
+    this.avatar?.destroy();
+    this.avatar = null;
     super.destroy();
     this.avatarContainer?.destroy();
     this.avatarContainer = null;
@@ -296,13 +263,5 @@ export class PlayerObject extends MovableObject {
 
   getTileY(): number {
     return this.tileY;
-  }
-
-  getOutfitSprite(): Phaser.GameObjects.Sprite | null {
-    return this.outfitSprite;
-  }
-
-  getHairSprite(): Phaser.GameObjects.Sprite | null {
-    return this.hairSprite;
   }
 }

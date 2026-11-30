@@ -59,12 +59,6 @@ export interface Location {
   map: string;
 }
 
-export interface CurrentUserCostume {
-  skin: string;
-  hair: string;
-  outfit: string;
-}
-
 export type UserGender = 'male' | 'female';
 export interface UserPcSettingsData {
   background: [number, number][]; // [[boxId, backgroundId], ...]
@@ -100,7 +94,6 @@ export interface UserProfile {
   isNewbie: boolean;
   gender: UserGender;
   lastLocation: Location;
-  lastCostume: CurrentUserCostume;
   lastParty: string[];
   lastQuickslot: string[];
   lastTownmap: string[];

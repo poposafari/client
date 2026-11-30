@@ -31,15 +31,10 @@ import {
   playRankChangeEffect,
 } from '@poposafari/containers/trainer-level-effects';
 import type { CaughtPokemon, PartyExpReward, RewardItem } from '../battle.types';
-import type { TrainerProgress, UserExpReward } from '@poposafari/types';
+import type { EquipData, TrainerProgress, UserExpReward } from '@poposafari/types';
 import { isRankChanged, trainerRankLabel } from '../../trainer/trainer-rank';
-import {
-  equippedCostumesToParts,
-  getDefaultOverworldKeys,
-  getHairTextureKey,
-  getOutfitTextureKey,
-  getSkinTextureKey,
-} from '../../overworld/overworld-costume-keys';
+import { AvatarLayers } from '../../costume/avatar-layers';
+import { bodyOfGender, normalizeEquip } from '../../costume/avatar-equip';
 import type { PartySnapshotEntry } from './reward.phase';
 import { refreshBattleSpeed, scaled } from '../anim/timing';
 
@@ -51,7 +46,7 @@ export interface RewardDisplayData {
   userExp: UserExpReward | null;
   userSnapshot: {
     gender: 'male' | 'female';
-    equippedCostumes: { costumeId: string }[];
+    equip: EquipData;
     trainer: TrainerProgress | null;
   };
 }
@@ -261,6 +256,7 @@ export class RewardUi extends BaseUi {
   private partyRows: PartyExpRow[] = [];
   private partyContainer: Phaser.GameObjects.Container | null = null;
   private trainerRow: TrainerExpRow | null = null;
+  private trainerAvatar: AvatarLayers | null = null;
 
   private animating = false;
   private skipRequested = false;
@@ -270,6 +266,12 @@ export class RewardUi extends BaseUi {
     private readonly inputManager2: InputManager,
   ) {
     super(scene, inputManager2, DEPTH.HUD + 10);
+  }
+
+  override destroy(fromScene?: boolean): void {
+    this.trainerAvatar?.destroy();
+    this.trainerAvatar = null;
+    super.destroy(fromScene);
   }
 
   createLayout(): void {}
@@ -410,11 +412,7 @@ export class RewardUi extends BaseUi {
       this.addSectionTitle(partyContainer, CONST.playerTitleY, i18next.t('battle:rewardPlayerExp'));
       const trainerContainer = scene.add.container(0, CONST.trainerRowY);
       partyContainer.add(trainerContainer);
-      this.buildTrainerAvatar(
-        data.userSnapshot.gender,
-        data.userSnapshot.equippedCostumes,
-        trainerContainer,
-      );
+      this.buildTrainerAvatar(data.userSnapshot.gender, data.userSnapshot.equip, trainerContainer);
       this.trainerRow = this.buildTrainerRow(
         data.userSnapshot.trainer,
         data.userExp,
@@ -868,15 +866,11 @@ export class RewardUi extends BaseUi {
 
   private buildTrainerAvatar(
     gender: 'male' | 'female',
-    equipped: { costumeId: string }[],
+    equip: EquipData,
     target: Phaser.GameObjects.Container,
   ): void {
     const scene = this.scene as GameScene;
-    const parts = equipped.length ? equippedCostumesToParts(equipped) : null;
-    const defaults = getDefaultOverworldKeys(scene, gender);
-    const skinKey = parts?.skin ? getSkinTextureKey(parts.skin) : defaults.skin;
-    const hairKey = parts?.hair ? getHairTextureKey(gender, parts.hair) : defaults.hair;
-    const outfitKey = parts?.outfit ? getOutfitTextureKey(gender, parts.outfit) : defaults.outfit;
+    const body = bodyOfGender(gender);
 
     const bg = scene.add.graphics();
     bg.fillStyle(0x000000, 0.5);
@@ -884,20 +878,21 @@ export class RewardUi extends BaseUi {
     bg.lineStyle(4, 0x5aa7ff, 1);
     bg.strokeCircle(0, 0, CONST.trainerAvatarRadius);
 
-    const frameName = `${ANIMATION.PLAYER_OVERWORLD_SKIN}-0`;
-    const makeSprite = (key: string): Phaser.GameObjects.Sprite => {
-      const sprite = scene.add.sprite(0, -5, key);
-      sprite.setOrigin(0.5, 0.5);
-      sprite.setScale(CONST.trainerAvatarSpriteScale);
-      if (scene.textures.exists(key) && scene.textures.get(key).has(frameName)) {
-        sprite.setFrame(frameName);
-      }
-      return sprite;
-    };
-
     const avatar = scene.add.container(CONST.trainerAvatarX, CONST.trainerAvatarY);
-    avatar.add([bg, makeSprite(skinKey), makeSprite(outfitKey), makeSprite(hairKey)]);
+    avatar.add(bg);
     target.add(avatar);
+    this.trainerAvatar?.destroy();
+    this.trainerAvatar = new AvatarLayers(scene, {
+      view: 'overworld',
+      body,
+      equip: normalizeEquip(scene.getMasterData(), equip, body).equip,
+      container: avatar,
+      x: 0,
+      y: -5,
+      scale: CONST.trainerAvatarSpriteScale,
+      originY: 0.5,
+      frame: 0,
+    });
   }
 
   private buildTrainerRow(

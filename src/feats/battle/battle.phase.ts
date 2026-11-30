@@ -223,7 +223,7 @@ export class BattlePhase implements IGamePhase {
           const beforeProfile = user?.getProfile();
           const userSnapshot = {
             gender: beforeProfile?.gender ?? 'male',
-            equippedCostumes: [...(user?.getEquippedCostumes() ?? [])],
+            equip: { ...(user?.getEquip() ?? {}) },
             trainer: beforeProfile?.trainer ? { ...beforeProfile.trainer } : null,
           };
 

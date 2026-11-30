@@ -1,5 +1,11 @@
-import type { CurrentUserCostume, UserGender } from '@poposafari/types';
+import type { UserGender } from '@poposafari/types';
 import { GameScene } from '@poposafari/scenes';
+import {
+  AvatarLayers,
+  BIKE_VEHICLE_ID,
+  avatarSkinTextureKey,
+} from '@poposafari/feats/costume/avatar-layers';
+import { bodyOfGender, parseCostumeJson } from '@poposafari/feats/costume/avatar-equip';
 import { ANIMATION, TEXTCOLOR, TEXTURE } from '@poposafari/types';
 import { calcOverworldTilePos, DIRECTION, MOVEMENT_SPEED } from '../overworld.constants';
 import {
@@ -8,13 +14,6 @@ import {
   getSurfAnimationKey,
   getWalkAnimationKey,
 } from '../overworld-animation-keys';
-import {
-  equippedCostumesToParts,
-  getDefaultOverworldKeys,
-  getHairTextureKey,
-  getOutfitTextureKey,
-  getSkinTextureKey,
-} from '../overworld-costume-keys';
 import { BaseObject } from './base.object';
 import { PetObject } from './pet.object';
 
@@ -25,26 +24,9 @@ const BASE_SURF_Y_OFFSET = +20;
 
 export interface OtherPlayerObjectOptions {
   scale?: number;
-  /** 서버에서 오는 JSON 문자열 또는 파싱된 객체 */
-  costume?: string | CurrentUserCostume;
+  costume?: string;
   gender?: UserGender;
   name: string;
-}
-
-function parseCostume(costume: string | CurrentUserCostume | undefined): CurrentUserCostume | null {
-  if (!costume) return null;
-  if (typeof costume === 'string') {
-    try {
-      const parsed = JSON.parse(costume);
-      if (Array.isArray(parsed)) {
-        return equippedCostumesToParts(parsed);
-      }
-      return parsed as CurrentUserCostume;
-    } catch {
-      return null;
-    }
-  }
-  return costume;
 }
 
 type MoveDir = 'up' | 'down' | 'left' | 'right';
@@ -62,12 +44,8 @@ function toDIRECTION(d: MoveDir): DIRECTION {
 export class OtherPlayerObject extends BaseObject {
   private moveTween: Phaser.Tweens.Tween | null = null;
   private moveNameTween: Phaser.Tweens.Tween | null = null;
-  private outfitSprite: Phaser.GameObjects.Sprite | null = null;
-  private hairSprite: Phaser.GameObjects.Sprite | null = null;
+  private avatar: AvatarLayers | null = null;
   private avatarContainer: Phaser.GameObjects.Container | null = null;
-  private skinKey = '';
-  private outfitKey = '';
-  private hairKey = '';
   private lastDirection: MoveDir = 'down';
   private lastMoveType: string = 'walk';
   private animStep = 0;
@@ -81,17 +59,13 @@ export class OtherPlayerObject extends BaseObject {
   private static readonly JUMP_ARC_HEIGHT = 60;
 
   constructor(scene: GameScene, tileX: number, tileY: number, options?: OtherPlayerObjectOptions) {
-    const gender: UserGender = options?.gender === 'female' ? 'female' : 'male';
-    const costume = parseCostume(options?.costume);
-    const defaults = getDefaultOverworldKeys(scene, gender);
-
-    const skinKeyRequested = costume?.skin ? getSkinTextureKey(costume.skin) : defaults.skin;
-    const skinKey = scene.textures.exists(skinKeyRequested) ? skinKeyRequested : defaults.skin;
+    const body = bodyOfGender(options?.gender);
+    const equip = parseCostumeJson(scene.getMasterData(), options?.costume, body);
     const scale = options?.scale ?? PLAYER_SCALE;
 
     super(
       scene,
-      skinKey,
+      avatarSkinTextureKey('overworld', body, equip),
       tileX,
       tileY,
       { text: options?.name || '', color: TEXTCOLOR.WHITE },
@@ -99,38 +73,20 @@ export class OtherPlayerObject extends BaseObject {
       { scale },
     );
 
-    this.skinKey = skinKey;
-
-    const hairKeyRequested = costume ? getHairTextureKey(gender, costume.hair) : defaults.hair;
-    const hairKeyResolved = scene.textures.exists(hairKeyRequested)
-      ? hairKeyRequested
-      : defaults.hair;
-    const outfitKeyRequested = costume
-      ? getOutfitTextureKey(gender, costume.outfit)
-      : defaults.outfit;
-    const outfitKeyResolved = scene.textures.exists(outfitKeyRequested)
-      ? outfitKeyRequested
-      : defaults.outfit;
-
-    const useLayered =
-      scene.textures.exists(hairKeyResolved) && scene.textures.exists(outfitKeyResolved);
-
-    if (useLayered) {
-      this.outfitKey = outfitKeyResolved;
-      this.hairKey = hairKeyResolved;
-      const [px, py] = calcOverworldTilePos(this.tileX, this.tileY);
-      this.outfitSprite = scene.add
-        .sprite(px, py, outfitKeyResolved)
-        .setOrigin(0.5, 1)
-        .setScale(scale);
-      this.hairSprite = scene.add.sprite(px, py, hairKeyResolved).setOrigin(0.5, 1).setScale(scale);
-    }
-
+    const [px, py] = calcOverworldTilePos(this.tileX, this.tileY);
     this.avatarContainer = scene.add.container(0, 0);
     this.avatarContainer.add(this.getShadow());
-    this.avatarContainer.add(this.getSprite());
-    if (this.outfitSprite) this.avatarContainer.add(this.outfitSprite);
-    if (this.hairSprite) this.avatarContainer.add(this.hairSprite);
+    this.avatar = new AvatarLayers(scene, {
+      view: 'overworld',
+      body,
+      equip,
+      container: this.avatarContainer,
+      x: px,
+      y: py,
+      scale,
+      originY: 1,
+      skinSprite: this.getSprite(),
+    });
     this.avatarContainer.setDepth(this.tileY);
   }
 
@@ -138,41 +94,15 @@ export class OtherPlayerObject extends BaseObject {
     return this.avatarContainer!;
   }
 
-  getOutfitSprite(): Phaser.GameObjects.Sprite | null {
-    return this.outfitSprite;
-  }
-
-  getHairSprite(): Phaser.GameObjects.Sprite | null {
-    return this.hairSprite;
-  }
-
   setFacingDirection(direction: MoveDir): void {
     this.lastDirection = direction;
-    const frameIndex =
-      direction === 'down' ? 0 : direction === 'up' ? 12 : direction === 'left' ? 4 : 8;
-    this.setFrameByIndex(this.sprite, frameIndex);
-    if (this.outfitSprite) this.setFrameByIndex(this.outfitSprite, frameIndex);
-    if (this.hairSprite) this.setFrameByIndex(this.hairSprite, frameIndex);
-  }
-
-  private setFrameByIndex(sprite: Phaser.GameObjects.Sprite, frameIndex: number): void {
-    const textureKey = sprite.texture.key;
-    const frameNames = this.scene.textures.get(textureKey)?.getFrameNames();
-    if (frameNames?.[frameIndex]) sprite.setFrame(frameNames[frameIndex]);
+    this.avatar?.setFrame(OtherPlayerObject.WALK_IDLE_FRAMES[direction]);
   }
 
   override stopSpriteAnimation(frameIndex: number): void {
-    super.stopSpriteAnimation(frameIndex);
-    if (!this.outfitSprite && !this.hairSprite) return;
-    const textureKey = this.sprite.texture.key;
-    const frameKeys = this.scene.textures.get(textureKey)?.getFrameNames();
-    const frameName = frameKeys?.[frameIndex];
-    if (frameName) {
-      this.outfitSprite?.anims.stop();
-      this.hairSprite?.anims.stop();
-      this.outfitSprite?.setFrame(frameName);
-      this.hairSprite?.setFrame(frameName);
-    }
+    this.sprite.anims.stop();
+    this.avatar?.setVehicle(this.lastMoveType === 'ride' ? BIKE_VEHICLE_ID : null);
+    this.avatar?.setFrame(frameIndex);
   }
 
   private static readonly RIDE_IDLE_FRAMES: Record<MoveDir, number> = {
@@ -202,18 +132,14 @@ export class OtherPlayerObject extends BaseObject {
 
   override setPosition(px: number, py: number): void {
     super.setPosition(px, py);
-    this.outfitSprite?.setPosition(px, py);
-    this.hairSprite?.setPosition(px, py);
+    this.avatar?.setPosition(px, py);
   }
 
   override refreshPosition(): void {
     super.refreshPosition();
-    if (this.hairSprite || this.outfitSprite) {
-      const [px, py] = calcOverworldTilePos(this.tileX, this.tileY);
-      this.outfitSprite?.setPosition(px, py);
-      this.hairSprite?.setPosition(px, py);
-      this.avatarContainer?.setDepth(this.tileY);
-    }
+    const [px, py] = calcOverworldTilePos(this.tileX, this.tileY);
+    this.avatar?.setPosition(px, py);
+    this.avatarContainer?.setDepth(this.tileY);
   }
 
   override setSpriteDepth(value: number): void {
@@ -270,9 +196,10 @@ export class OtherPlayerObject extends BaseObject {
       (this.pet as PetObject | null)?.followStep(targetX, targetY, toDIRECTION(dir));
     }
 
-    const targets: Phaser.GameObjects.GameObject[] = [this.shadow, this.sprite];
-    if (this.outfitSprite) targets.push(this.outfitSprite);
-    if (this.hairSprite) targets.push(this.hairSprite);
+    const targets: Phaser.GameObjects.GameObject[] = [
+      this.shadow,
+      ...(this.avatar?.getSprites() ?? [this.sprite]),
+    ];
 
     if (moveType === 'jump') {
       const [startX, startY] = calcOverworldTilePos(this.tileX, this.tileY);
@@ -331,32 +258,26 @@ export class OtherPlayerObject extends BaseObject {
   private startMoveAnimation(moveType: string | undefined, direction: MoveDir): void {
     if (!moveType || moveType === 'jump') return;
     const dir = toDIRECTION(direction);
+    const skinKey = this.sprite.texture.key;
     let key: string;
     switch (moveType) {
       case 'walk':
-        key = getWalkAnimationKey(this.skinKey, dir, this.animStep);
+        key = getWalkAnimationKey(skinKey, dir, this.animStep);
         break;
       case 'running':
-        key = getRunningAnimationKey(this.skinKey, dir, this.animStep);
+        key = getRunningAnimationKey(skinKey, dir, this.animStep);
         break;
       case 'ride':
-        key = getRideAnimationKey(this.skinKey, dir, this.animStep);
+        key = getRideAnimationKey(skinKey, dir, this.animStep);
         break;
       case 'surf':
-        key = getSurfAnimationKey(this.skinKey, dir, this.animStep);
+        key = getSurfAnimationKey(skinKey, dir, this.animStep);
         break;
       default:
         return;
     }
+    this.avatar?.setVehicle(moveType === 'ride' ? BIKE_VEHICLE_ID : null);
     if (this.scene.anims.exists(key)) this.sprite.play(key);
-    if (this.outfitKey && this.outfitSprite) {
-      const outfitKey = key.replace(this.skinKey, this.outfitKey);
-      if (this.scene.anims.exists(outfitKey)) this.outfitSprite.play(outfitKey);
-    }
-    if (this.hairKey && this.hairSprite) {
-      const hairKey = key.replace(this.skinKey, this.hairKey);
-      if (this.scene.anims.exists(hairKey)) this.hairSprite.play(hairKey);
-    }
   }
 
   private stopMoveTween(): void {
@@ -524,10 +445,8 @@ export class OtherPlayerObject extends BaseObject {
     this.pet?.destroy();
     this.pet = null;
     this.petOwnerSignature = null;
-    this.outfitSprite?.destroy();
-    this.hairSprite?.destroy();
-    this.outfitSprite = null;
-    this.hairSprite = null;
+    this.avatar?.destroy();
+    this.avatar = null;
     super.destroy();
     this.avatarContainer?.destroy();
     this.avatarContainer = null;

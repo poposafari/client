@@ -1,12 +1,9 @@
 import type { GameScene } from '@poposafari/scenes/game.scene';
-import { ANIMATION, DEPTH, EASE, TEXTURE } from '@poposafari/types';
+import { DEPTH, EASE, TEXTURE } from '@poposafari/types';
 import { addContainer, addImage, addSprite } from '@poposafari/utils';
 import { getPokemonTexture } from '@poposafari/utils/string';
-import {
-  equippedCostumesToParts,
-  genderCode,
-  idToSuffix,
-} from '@poposafari/feats/overworld/overworld-costume-keys';
+import { AvatarLayers } from '@poposafari/feats/costume/avatar-layers';
+import { bodyOfGender, normalizeEquip } from '@poposafari/feats/costume/avatar-equip';
 import type { BattleContext } from '../battle.types';
 import {
   PLAYER_BASE,
@@ -27,9 +24,7 @@ export class BattleSpriteUi extends Phaser.GameObjects.Container {
   private wildContainer!: Phaser.GameObjects.Container;
 
   private playerBase!: Phaser.GameObjects.Image;
-  private playerSprite!: Phaser.GameObjects.Sprite;
-  private playerOutfit: Phaser.GameObjects.Sprite | null = null;
-  private playerHair: Phaser.GameObjects.Sprite | null = null;
+  private playerAvatar: AvatarLayers | null = null;
 
   private wildBase!: Phaser.GameObjects.Image;
   private wildShadow!: Phaser.GameObjects.Image;
@@ -41,6 +36,12 @@ export class BattleSpriteUi extends Phaser.GameObjects.Container {
     this.setScrollFactor(0);
     this.setDepth(DEPTH.HUD + 1);
     scene.add.existing(this);
+  }
+
+  override destroy(fromScene?: boolean): void {
+    this.playerAvatar?.destroy();
+    this.playerAvatar = null;
+    super.destroy(fromScene);
   }
 
   build(ctx: BattleContext): void {
@@ -110,39 +111,19 @@ export class BattleSpriteUi extends Phaser.GameObjects.Container {
     ).setScale(PLAYER_BASE.scale);
     this.playerContainer.add(this.playerBase);
 
-    const backKeys = this.resolvePlayerBackKeys();
-    const backStopFrame = `${ANIMATION.PLAYER_BACK_SKIN}-0`;
-
-    this.playerSprite = addSprite(
-      scene,
-      backKeys.skin,
-      backStopFrame,
-      PLAYER_SPRITE.x,
-      PLAYER_SPRITE.y,
-    ).setScale(PLAYER_SPRITE.scale);
-    this.playerContainer.add(this.playerSprite);
-
-    if (backKeys.outfit && scene.textures.exists(backKeys.outfit)) {
-      this.playerOutfit = addSprite(
-        scene,
-        backKeys.outfit,
-        backStopFrame,
-        PLAYER_SPRITE.x,
-        PLAYER_SPRITE.y,
-      ).setScale(PLAYER_SPRITE.scale);
-      this.playerContainer.add(this.playerOutfit);
-    }
-
-    if (backKeys.hair && scene.textures.exists(backKeys.hair)) {
-      this.playerHair = addSprite(
-        scene,
-        backKeys.hair,
-        backStopFrame,
-        PLAYER_SPRITE.x,
-        PLAYER_SPRITE.y,
-      ).setScale(PLAYER_SPRITE.scale);
-      this.playerContainer.add(this.playerHair);
-    }
+    const user = scene.getUser();
+    const body = bodyOfGender(user?.getProfile()?.gender);
+    this.playerAvatar = new AvatarLayers(scene, {
+      view: 'back',
+      body,
+      equip: normalizeEquip(scene.getMasterData(), user?.getEquip(), body).equip,
+      container: this.playerContainer,
+      x: PLAYER_SPRITE.x,
+      y: PLAYER_SPRITE.y,
+      scale: PLAYER_SPRITE.scale,
+      originY: 0.5,
+      frame: 0,
+    });
 
     this.add(this.playerContainer);
 
@@ -236,12 +217,8 @@ export class BattleSpriteUi extends Phaser.GameObjects.Container {
   getPlayerBase() {
     return this.playerBase;
   }
-  /** skin/outfit/hair 순서의 백뷰 레이어. outfit/hair 는 장착 시에만 존재. */
   getPlayerSpriteLayers(): Phaser.GameObjects.Sprite[] {
-    const layers: Phaser.GameObjects.Sprite[] = [this.playerSprite];
-    if (this.playerOutfit) layers.push(this.playerOutfit);
-    if (this.playerHair) layers.push(this.playerHair);
-    return layers;
+    return this.playerAvatar?.getSprites() ?? [];
   }
   getWildContainer() {
     return this.wildContainer;
@@ -274,73 +251,12 @@ export class BattleSpriteUi extends Phaser.GameObjects.Container {
     }
   }
 
-  private resolvePlayerBackKeys(): {
-    skin: string;
-    outfit: string | null;
-    hair: string | null;
-  } {
-    const scene = this.scene as GameScene;
-    const user = scene.getUser();
-    const profile = user?.getProfile();
-    const gender = profile?.gender ?? 'male';
-    const g = genderCode(gender);
-
-    const equipped = user?.getEquippedCostumes();
-    const parts = equipped?.length ? equippedCostumesToParts(equipped) : null;
-
-    // ── skin ─────────────────────────────────────────────
-    let skinKey = '';
-    if (parts?.skin) {
-      skinKey = `player_back_${g}_skin_${idToSuffix(parts.skin)}`;
-    }
-    if (!skinKey || !scene.textures.exists(skinKey)) {
-      const master = scene.getMasterData?.().getCostume?.();
-      const first = master?.skin?.[0];
-      if (first) {
-        skinKey = `player_back_${g}_skin_${idToSuffix(first)}`;
-      }
-    }
-
-    // ── outfit ───────────────────────────────────────────
-    let outfitKey: string | null = null;
-    if (parts?.outfit) {
-      const raw = parts.outfit;
-      // outfit id 가 "m_outfit_0" / "f_outfit_0" 처럼 gender prefix 를 포함할 수도,
-      // 단순히 "outfit_0" 일 수도 있다. 후자는 현재 gender 를 붙여 사용.
-      if (/^[mf]_outfit_/.test(raw)) {
-        outfitKey = `player_back_${raw}`;
-      } else {
-        outfitKey = `player_back_${g}_outfit_${idToSuffix(raw)}`;
-      }
-    }
-
-    // ── hair ─────────────────────────────────────────────
-    let hairKey: string | null = null;
-    if (parts?.hair) {
-      const raw = parts.hair;
-      // "m_hair_0_c0" 또는 "f_hair_0_c0" 처럼 gender prefix 포함
-      if (/^[mf]_hair_/.test(raw)) {
-        hairKey = `player_back_${raw}`;
-      } else {
-        // "hair_0_c0" → suffix + color 형태로 그대로 붙이기
-        const suffix = raw.replace(/^hair_/, '');
-        hairKey = `player_back_${g}_hair_${suffix}`;
-      }
-    }
-
-    return { skin: skinKey, outfit: outfitKey, hair: hairKey };
-  }
-
   async playPlayerBackThrowAnim(duration: number = 650): Promise<void> {
     const scene = this.scene as GameScene;
-    const layers: Phaser.GameObjects.Sprite[] = [this.playerSprite];
-    if (this.playerOutfit) layers.push(this.playerOutfit);
-    if (this.playerHair) layers.push(this.playerHair);
-    if (layers.length === 0) return;
+    const avatar = this.playerAvatar;
+    if (!avatar) return;
 
-    const prefix = ANIMATION.PLAYER_BACK_SKIN;
-    const frameCount = 5; // `player_back_skin-0` ~ `player_back_skin-4`
-    const stopFrame = `${prefix}-0`;
+    const frameCount = 5;
 
     const proxy = { t: 0 };
     let lastIdx = -1;
@@ -356,14 +272,12 @@ export class BattleSpriteUi extends Phaser.GameObjects.Container {
           const idx = Math.min(frameCount - 1, Math.max(0, Math.floor(proxy.t * frameCount)));
           if (idx === lastIdx) return;
           lastIdx = idx;
-          const frameName = `${prefix}-${idx}`;
-          for (const layer of layers) layer.setFrame(frameName);
+          avatar.setFrame(idx);
         },
         onComplete: () => {
           // 마지막 프레임 유지 — 이 상태에서 아이템이 throw 된다.
           // 투척 완료 후 `resetPlayerBackFrame()` 으로 복귀.
-          const lastFrame = `${prefix}-${frameCount - 1}`;
-          for (const layer of layers) layer.setFrame(lastFrame);
+          avatar.setFrame(frameCount - 1);
           resolve();
         },
       });
@@ -372,10 +286,7 @@ export class BattleSpriteUi extends Phaser.GameObjects.Container {
 
   /** 플레이어 뒷모습을 정지 프레임(0)으로 되돌린다. 투척 완료 후 호출. */
   resetPlayerBackFrame(): void {
-    const stopFrame = `${ANIMATION.PLAYER_BACK_SKIN}-0`;
-    this.playerSprite.setFrame(stopFrame);
-    this.playerOutfit?.setFrame(stopFrame);
-    this.playerHair?.setFrame(stopFrame);
+    this.playerAvatar?.setFrame(0);
   }
 
   async playWildEatAnim(): Promise<void> {

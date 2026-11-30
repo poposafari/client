@@ -1703,8 +1703,4 @@ export class MasterData {
 
     return [];
   }
-
-  getCostume(): CostumeData {
-    return this._costumeData;
-  }
 }
