@@ -93,7 +93,7 @@ export class WardrobeUi extends BaseUi implements IInputHandler, IRefreshableLan
   createLayout(): void {
     const { width, height } = this.scene.cameras.main;
 
-    const dim = this.scene.add.rectangle(0, 0, width, height, 0x000000, 0.7).setInteractive();
+    const dim = this.scene.add.rectangle(0, 0, width, height, 0x000000, 0.7);
     this.add(dim);
 
     const topContainer = addContainer(this.scene, DEPTH.DEFAULT);
@@ -143,6 +143,7 @@ export class WardrobeUi extends BaseUi implements IInputHandler, IRefreshableLan
 
     this.blocker = this.scene.add
       .rectangle(0, 0, width, height, 0x000000, 0)
+      .setScrollFactor(0)
       .setInteractive()
       .setVisible(false);
 

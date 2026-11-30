@@ -115,6 +115,7 @@ export class SelectBoxContainer extends Phaser.GameObjects.Container {
 
   private addArrowEvent(target: GImage, direction: number) {
     target
+      .setScrollFactor(0)
       .setInteractive({ cursor: 'pointer' })
       .on('pointerdown', () => target.setTint(0xcccccc))
       .on('pointerout', () => target.clearTint())

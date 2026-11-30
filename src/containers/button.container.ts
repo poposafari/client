@@ -88,7 +88,7 @@ export class ButtonContainer extends Phaser.GameObjects.Container {
   }
 
   private addInteraction(target: GWindow, onAction: () => void) {
-    target.setInteractive({ cursor: 'pointer' });
+    target.setScrollFactor(0).setInteractive({ cursor: 'pointer' });
 
     target.on('pointerover', () => {
       this.window.setTint(0xcccccc);
