@@ -93,4 +93,6 @@ export const error: TranslationError = {
   MAINTENANCE:
     'ただいま サーバーメンテナンスちゅうです。\nしばらくして からもういちど おためしください。',
   OAUTH_FAILED: 'がいぶログインに しっぱいしました。\nもういちど おためしください。',
+  WEBGL_UNAVAILABLE:
+    'WebGLが つかえないため ゲームを はじめられません。\nブラウザの せっていで ハードウェアアクセラレーションを オンにして ブラウザを さいきどう してください。',
 };

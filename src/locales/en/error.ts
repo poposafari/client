@@ -89,4 +89,6 @@ export const error: TranslationError = {
   KICKED: 'You were logged in from another device.\nPlease log in again.',
   MAINTENANCE: 'The server is under maintenance.\nPlease try again in a moment.',
   OAUTH_FAILED: 'External login failed.\nPlease try again.',
+  WEBGL_UNAVAILABLE:
+    'The game cannot start because WebGL is unavailable.\nTurn on hardware acceleration in your browser settings, then restart the browser.',
 };

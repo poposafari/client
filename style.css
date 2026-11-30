@@ -13,3 +13,12 @@ body {
 #app > div:first-child {
   transform-origin: top !important;
 }
+
+.webgl-unavailable {
+  max-width: 720px;
+  margin: 20vh 24px 0;
+  color: #f0f0f0;
+  font: 20px/1.6 sans-serif;
+  text-align: center;
+  white-space: pre-line;
+}

@@ -90,4 +90,6 @@ export const error: TranslationError = {
   KICKED: 'Vous vous êtes connecté depuis un autre appareil.\nVeuillez vous reconnecter.',
   MAINTENANCE: 'Le serveur est en maintenance.\nVeuillez réessayer dans un instant.',
   OAUTH_FAILED: 'La connexion externe a échoué.\nVeuillez réessayer.',
+  WEBGL_UNAVAILABLE:
+    "Le jeu ne peut pas démarrer car WebGL est indisponible.\nActivez l'accélération matérielle dans les paramètres du navigateur, puis redémarrez-le.",
 };

@@ -89,4 +89,6 @@ export const error: TranslationError = {
   KICKED: 'Has iniciado sesión desde otro dispositivo.\nInicia sesión de nuevo.',
   MAINTENANCE: 'El servidor está en mantenimiento.\nVuelve a intentarlo en un momento.',
   OAUTH_FAILED: 'Falló el inicio de sesión externo.\nInténtalo de nuevo.',
+  WEBGL_UNAVAILABLE:
+    'El juego no puede iniciarse porque WebGL no está disponible.\nActiva la aceleración por hardware en la configuración del navegador y reinícialo.',
 };

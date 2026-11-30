@@ -90,4 +90,6 @@ export const error: TranslationError = {
   KICKED: '다른 기기에서 접속했습니다.\n다시 로그인해 주세요.',
   MAINTENANCE: '현재 서버 점검 중입니다.\n잠시 후 다시 시도해 주세요.',
   OAUTH_FAILED: '외부 로그인에 실패했습니다.\n다시 시도해주세요.',
+  WEBGL_UNAVAILABLE:
+    'WebGL을 사용할 수 없어 게임을 시작할 수 없습니다.\n브라우저 설정에서 하드웨어 가속을 켜고 브라우저를 다시 시작해 주세요.',
 };
