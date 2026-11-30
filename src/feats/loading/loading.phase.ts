@@ -136,6 +136,7 @@ export class LoadingPhase implements IGamePhase {
     const pokemon = this.scene.cache.json.get('pokemon');
     const costume = this.scene.cache.json.get('costume');
     const palette = this.scene.cache.json.get('palette');
+    const vehicle = this.scene.cache.json.get('vehicle');
     const mapArea = this.scene.cache.json.get('map-area');
 
     const map: Record<string, unknown> = {};
@@ -145,7 +146,7 @@ export class LoadingPhase implements IGamePhase {
     }
 
     const master = this.scene.getMasterData();
-    master.loadJsonDataFromCache(costume, palette, item, pokemon, mapArea, map);
+    master.loadJsonDataFromCache(costume, palette, vehicle, item, pokemon, mapArea, map);
     registerPaletteSwapPipeline(this.scene, master.getPaletteEntriesInOrder());
   }
 
@@ -193,6 +194,7 @@ export class LoadingPhase implements IGamePhase {
     this.scene.loadJson('pokemon', 'master', 'pokemon');
     this.scene.loadJson('costume', 'master', 'costume');
     this.scene.loadJson('palette', 'master', 'palette');
+    this.scene.loadJson('vehicle', 'master', 'vehicle');
     this.scene.loadJson('map-area', 'master', 'map-area');
     for (const id of MAP_MASTER_IDS) {
       this.scene.loadJson(`map.${id}`, 'master/map', id);

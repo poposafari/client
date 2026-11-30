@@ -5,6 +5,7 @@ import {
   ItemData,
   PaletteEntry,
   PokemonData,
+  VehicleMasterEntry,
 } from '@poposafari/types';
 export const pokemonCryNames = [
   '0001',
@@ -1530,12 +1531,14 @@ export class MasterData {
   private _paletteData: Record<string, PaletteEntry> = {};
   private _paletteIds: string[] = [];
   private _paletteIndex: Map<string, number> = new Map();
+  private _vehicleMaster: Record<string, VehicleMasterEntry> = {};
   private _mapAreaData: Record<string, string> = {};
   private _mapData: Record<string, MapMasterEntry> = {};
 
   loadJsonDataFromCache(
     costumeData: any,
     paletteData: any,
+    vehicleData: any,
     itemData: any,
     pokemonData: any,
     mapAreaData: any,
@@ -1544,6 +1547,7 @@ export class MasterData {
     try {
       this.loadCostumeMaster(costumeData);
       this.loadPaletteData(paletteData);
+      this.loadVehicleMaster(vehicleData);
       this.loadItemData(itemData);
       this.loadPokemonData(pokemonData);
       this.loadMapAreaData(mapAreaData);
@@ -1578,6 +1582,14 @@ export class MasterData {
     this._paletteData = { ...data };
     this._paletteIds = Object.keys(data).sort();
     this._paletteIndex = new Map(this._paletteIds.map((id, i) => [id, i]));
+  }
+
+  loadVehicleMaster(data: Record<string, VehicleMasterEntry>): void {
+    this._vehicleMaster = { ...data };
+  }
+
+  getVehicleMaster(vehicleId: string): VehicleMasterEntry | null {
+    return this._vehicleMaster[vehicleId] ?? null;
   }
 
   getCostumeMaster(costumeId: string): CostumeMasterEntry | null {

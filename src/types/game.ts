@@ -244,6 +244,9 @@ export type CostumeData = {
 export type CostumeSlot = 'skin' | 'hair' | 'top' | 'bottom' | 'bag' | 'hat';
 export type CostumeBody = 'm' | 'f';
 export type CostumeView = 'back' | 'overworld';
+export type AvatarDirection = 'up' | 'down' | 'left' | 'right';
+export type CostumeLayerZone = 'back' | 'default' | 'front';
+export type VehicleLayerZone = 'back' | 'front';
 
 export type CostumeMasterEntry = {
   slot: CostumeSlot;
@@ -253,6 +256,11 @@ export type CostumeMasterEntry = {
   isDefault: boolean;
   defaultA: string | null;
   defaultB: string | null;
+  layers: Record<AvatarDirection, CostumeLayerZone>;
+};
+
+export type VehicleMasterEntry = {
+  layers: Record<AvatarDirection, VehicleLayerZone>;
 };
 
 export type PaletteEntry = {

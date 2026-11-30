@@ -1,0 +1,11 @@
+{
+  "vehicle_0001": {
+    "comment": "자전거",
+    "layers": {
+      "up": "back",
+      "down": "front",
+      "left": "front",
+      "right": "front"
+    }
+  }
+}

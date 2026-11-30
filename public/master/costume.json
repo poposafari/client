@@ -7,7 +7,13 @@
     "coversHair": false,
     "isDefault": true,
     "defaultA": "color_0001",
-    "defaultB": null
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
   },
   "hair_0001": {
     "comment": "남자 머리 1",
@@ -17,7 +23,13 @@
     "coversHair": false,
     "isDefault": true,
     "defaultA": "color_0005",
-    "defaultB": null
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
   },
   "hair_0002": {
     "comment": "남자 머리 2",
@@ -27,7 +39,13 @@
     "coversHair": false,
     "isDefault": true,
     "defaultA": "color_0005",
-    "defaultB": null
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
   },
   "hair_0003": {
     "comment": "남자 머리 3",
@@ -37,7 +55,13 @@
     "coversHair": false,
     "isDefault": true,
     "defaultA": "color_0005",
-    "defaultB": null
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
   },
   "hair_0004": {
     "comment": "여자 머리 1",
@@ -47,7 +71,13 @@
     "coversHair": false,
     "isDefault": true,
     "defaultA": "color_0005",
-    "defaultB": null
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
   },
   "hair_0005": {
     "comment": "여자 머리 2",
@@ -57,7 +87,13 @@
     "coversHair": false,
     "isDefault": true,
     "defaultA": "color_0005",
-    "defaultB": null
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
   },
   "top_0001": {
     "comment": "빨간 점퍼",
@@ -67,7 +103,13 @@
     "coversHair": false,
     "isDefault": true,
     "defaultA": "color_0011",
-    "defaultB": "color_0012"
+    "defaultB": "color_0012",
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
   },
   "top_0002": {
     "comment": "연두 상의",
@@ -77,7 +119,13 @@
     "coversHair": false,
     "isDefault": true,
     "defaultA": "color_0023",
-    "defaultB": null
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
   },
   "bottom_0001": {
     "comment": "남색 바지",
@@ -87,7 +135,13 @@
     "coversHair": false,
     "isDefault": true,
     "defaultA": "color_0013",
-    "defaultB": null
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
   },
   "bottom_0002": {
     "comment": "청회색 하의",
@@ -97,7 +151,13 @@
     "coversHair": false,
     "isDefault": true,
     "defaultA": "color_0024",
-    "defaultB": null
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
   },
   "bag_0001": {
     "comment": "사각 백팩",
@@ -107,7 +167,13 @@
     "coversHair": false,
     "isDefault": true,
     "defaultA": "color_0012",
-    "defaultB": "color_0014"
+    "defaultB": "color_0014",
+    "layers": {
+      "up": "default",
+      "down": "back",
+      "left": "default",
+      "right": "default"
+    }
   },
   "bag_0002": {
     "comment": "둥근 가방",
@@ -117,7 +183,13 @@
     "coversHair": false,
     "isDefault": true,
     "defaultA": "color_0012",
-    "defaultB": "color_0014"
+    "defaultB": "color_0014",
+    "layers": {
+      "up": "default",
+      "down": "back",
+      "left": "default",
+      "right": "default"
+    }
   },
   "hat_0001": {
     "comment": "캡 모자",
@@ -127,6 +199,12 @@
     "coversHair": true,
     "isDefault": false,
     "defaultA": "color_0012",
-    "defaultB": "color_0011"
+    "defaultB": "color_0011",
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
   }
 }
