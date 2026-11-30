@@ -17,6 +17,7 @@ import { MartPhase } from '../mart';
 import { FossilPhase } from '../fossil';
 import { CatchProPhase } from '../catch-pro';
 import { AlcremieFormPhase } from '../alcremie-form';
+import { CostumeShopPhase, WardrobePhase } from '../wardrobe';
 import { MartNpcObject } from './objects/special-npc.object';
 import { BattlePhase } from '../battle';
 import { RewardPhase } from '../battle/reward/reward.phase';
@@ -300,6 +301,10 @@ export class OverworldPhase implements IGamePhase {
         this.scene.pushPhase(new CatchProPhase(this.scene));
       } else if (phaseKey === 'alcremieForm' && !this.scene.hasPhaseOfType(AlcremieFormPhase)) {
         this.scene.pushPhase(new AlcremieFormPhase(this.scene));
+      } else if (phaseKey === 'costumeShop' && !this.scene.hasPhaseOfType(CostumeShopPhase)) {
+        this.scene.pushPhase(new CostumeShopPhase(this.scene));
+      } else if (phaseKey === 'wardrobe' && !this.scene.hasPhaseOfType(WardrobePhase)) {
+        this.scene.pushPhase(new WardrobePhase(this.scene));
       }
     };
     this.overworldUi.onWildEncounterRequested = (wild) => {

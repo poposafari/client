@@ -335,12 +335,11 @@ export const p002Config: MapConfig = {
     {
       key: TEXTURE.BLANK,
       name: '',
+      special: 'costumeShop',
       x: 6,
       y: 6,
       direction: DIRECTION.DOWN,
-      type: 'human',
-      path: [],
-      reaction: [{ key: 'talk', content: { text: ['object:coming_soon'], name: 'NPC' } }],
+      reaction: [],
     },
     {
       key: 'npc34',
@@ -355,12 +354,11 @@ export const p002Config: MapConfig = {
     {
       key: TEXTURE.BLANK,
       name: '',
+      special: 'wardrobe',
       x: 7,
       y: 6,
       direction: DIRECTION.DOWN,
-      type: 'human',
-      path: [],
-      reaction: [{ key: 'talk', content: { text: ['object:coming_soon'], name: 'NPC' } }],
+      reaction: [],
     },
   ],
 };

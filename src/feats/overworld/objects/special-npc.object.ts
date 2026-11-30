@@ -290,6 +290,42 @@ export class AlcremieFormNpcObject extends NpcObject {
   }
 }
 
+export class CostumeShopNpcObject extends NpcObject {
+  scene: GameScene;
+
+  constructor(scene: GameScene, config: NpcConfig) {
+    super(scene, config);
+    this.scene = scene;
+  }
+
+  override getPhaseRequest(): string | null {
+    return 'costumeShop';
+  }
+
+  override reaction(direction: DIRECTION): ReactionStep[] {
+    this.lookAt(direction);
+    return [];
+  }
+}
+
+export class WardrobeNpcObject extends NpcObject {
+  scene: GameScene;
+
+  constructor(scene: GameScene, config: NpcConfig) {
+    super(scene, config);
+    this.scene = scene;
+  }
+
+  override getPhaseRequest(): string | null {
+    return 'wardrobe';
+  }
+
+  override reaction(direction: DIRECTION): ReactionStep[] {
+    this.lookAt(direction);
+    return [];
+  }
+}
+
 export class MusicianNpcObject extends NpcObject {
   scene: GameScene;
 
