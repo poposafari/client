@@ -29,6 +29,7 @@ import {
   DEFAULT_MOVE_DURATION_MS,
   MOVE_TYPE_DURATION_MS,
   type MovePayload,
+  type OtherCostumeChangedPayload,
   type OtherPetChangedPayload,
   type PetChangePayload,
   type PetState,
@@ -1817,6 +1818,11 @@ export class OverworldUi extends BaseUi {
       other.setPet(initialPet.pokedexId, initialPet.isShiny, false);
     }
     this.sortWorldContainerByDepth();
+  }
+
+  onOtherCostumeChanged(payload: OtherCostumeChangedPayload): void {
+    if (typeof payload?.costume !== 'string') return;
+    this.otherPlayers.get(payload.userId)?.setCostume(payload.costume);
   }
 
   onOtherPetChanged(payload: OtherPetChangedPayload): void {

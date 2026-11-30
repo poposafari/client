@@ -1,6 +1,7 @@
 import { IGamePhase } from '@poposafari/core';
 import { GameEvent, GameScene } from '@poposafari/scenes';
 import type {
+  OtherCostumeChangedPayload,
   OtherPetChangedPayload,
   RoomUserState,
   UsersMovedPayload,
@@ -48,6 +49,10 @@ export class OverworldPhase implements IGamePhase {
   private unsubscribePartyCry: (() => void) | null = null;
   private onProfileChanged = (): void => {
     this.applyNewbieMode();
+  };
+
+  private onEquipChanged = (): void => {
+    this.overworldUi?.getPlayer()?.refreshEquip();
   };
 
   constructor(private scene: GameScene) {}
@@ -283,7 +288,8 @@ export class OverworldPhase implements IGamePhase {
         this.scene.pushPhase(new SafariPhase(this.scene));
       } else if (phaseKey === 'mart' && _object instanceof MartNpcObject) {
         const martId = _object.getMartId();
-        if (martId) this.scene.pushPhase(new MartPhase(this.scene, martId, _object.getMartNpcKey()));
+        if (martId)
+          this.scene.pushPhase(new MartPhase(this.scene, martId, _object.getMartNpcKey()));
       } else if (phaseKey === 'fossil') {
         this.scene.pushPhase(new FossilPhase(this.scene));
       } else if (phaseKey === 'musician') {
@@ -360,6 +366,9 @@ export class OverworldPhase implements IGamePhase {
       const onOtherPetChanged = (payload: OtherPetChangedPayload) => {
         this.overworldUi?.onOtherPetChanged(payload);
       };
+      const onOtherCostumeChanged = (payload: OtherCostumeChangedPayload) => {
+        this.overworldUi?.onOtherCostumeChanged(payload);
+      };
       const onWildSpawn = (payload: WildSpawnPayload) => {
         this.overworldUi?.handleWildSpawn(payload);
       };
@@ -370,6 +379,7 @@ export class OverworldPhase implements IGamePhase {
       socket.on('user_left', onUserLeft);
       socket.on('users_moved', onUsersMoved);
       socket.on('other-pet-change', onOtherPetChanged);
+      socket.on('other-costume-change', onOtherCostumeChanged);
       socket.on('wild:spawn', onWildSpawn);
       socket.on('wild:despawn', onWildDespawn);
       this.socketOffFns.push(
@@ -377,6 +387,7 @@ export class OverworldPhase implements IGamePhase {
         () => socket.off('user_left', onUserLeft),
         () => socket.off('users_moved', onUsersMoved),
         () => socket.off('other-pet-change', onOtherPetChanged),
+        () => socket.off('other-costume-change', onOtherCostumeChanged),
         () => socket.off('wild:spawn', onWildSpawn),
         () => socket.off('wild:despawn', onWildDespawn),
       );
@@ -413,6 +424,7 @@ export class OverworldPhase implements IGamePhase {
 
     this.applyNewbieMode();
     this.scene.events.on(GameEvent.PROFILE_CHANGED, this.onProfileChanged);
+    this.scene.events.on(GameEvent.EQUIP_CHANGED, this.onEquipChanged);
 
     if (this.scene.consumePendingScreenFadeIn()) {
       await screenFadeIn(this.scene);
@@ -608,6 +620,7 @@ export class OverworldPhase implements IGamePhase {
 
   exit(): void {
     this.scene.events.off(GameEvent.PROFILE_CHANGED, this.onProfileChanged);
+    this.scene.events.off(GameEvent.EQUIP_CHANGED, this.onEquipChanged);
     this.unsubscribePartyCry?.();
     this.unsubscribePartyCry = null;
     this.socketOffFns.forEach((fn) => fn());

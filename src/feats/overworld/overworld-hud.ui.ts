@@ -266,6 +266,7 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
     this.scene.events.on(GameEvent.GAME_TIME_CHANGED, this.onGameTimeChanged, this);
     this.scene.events.on(GameEvent.WEATHER_CHANGED, this.onWeatherChanged, this);
     this.scene.events.on(GameEvent.PROFILE_CHANGED, this.onProfileChanged, this);
+    this.scene.events.on(GameEvent.EQUIP_CHANGED, this.onEquipChanged, this);
     this.scene.events.on(GameEvent.TRAINER_GAIN_REVEAL, this.onTrainerGainReveal, this);
 
     // 파티 슬롯은 UserManager.setParty()를 단일 진실 공급원으로 삼아 갱신한다.
@@ -282,6 +283,7 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
       this.scene.events.off(GameEvent.GAME_TIME_CHANGED, this.onGameTimeChanged, this);
       this.scene.events.off(GameEvent.WEATHER_CHANGED, this.onWeatherChanged, this);
       this.scene.events.off(GameEvent.PROFILE_CHANGED, this.onProfileChanged, this);
+      this.scene.events.off(GameEvent.EQUIP_CHANGED, this.onEquipChanged, this);
       this.scene.events.off(GameEvent.TRAINER_GAIN_REVEAL, this.onTrainerGainReveal, this);
       this.scene.getAudio().stopEffectLoop(this.trainerExpLoop);
       this.trainerExpLoop = null;
@@ -636,6 +638,14 @@ export class OverworldHudUI extends Phaser.GameObjects.Container {
       imageSize: 45,
     });
     this.infoList.setPosition(-950, -160);
+  }
+
+  private onEquipChanged(): void {
+    const user = this.scene.getUser();
+    const body = bodyOfGender(user?.getProfile()?.gender);
+    this.profileAvatar?.setEquip(
+      normalizeEquip(this.scene.getMasterData(), user?.getEquip(), body).equip,
+    );
   }
 
   private createProfile() {

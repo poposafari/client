@@ -173,6 +173,14 @@ export class PlayerObject extends MovableObject {
     return this.avatarContainer!;
   }
 
+  refreshEquip(): void {
+    const user = this.getScene().getUser();
+    const body = bodyOfGender(user?.getProfile()?.gender);
+    this.avatar?.setEquip(
+      normalizeEquip(this.getScene().getMasterData(), user?.getEquip(), body).equip,
+    );
+  }
+
   override destroy(): void {
     this.avatar?.destroy();
     this.avatar = null;

@@ -92,6 +92,10 @@ export class AvatarLayers {
 
   private destroyed = false;
 
+  private posX: number;
+
+  private posY: number;
+
   private readonly onLeaderFrame = (): void => this.copyLeaderFrame();
 
   constructor(
@@ -100,9 +104,10 @@ export class AvatarLayers {
   ) {
     this.frameIndex = config.frame ?? 0;
     this.direction = this.directionOf(this.frameIndex);
+    this.posX = config.x;
+    this.posY = config.y;
 
-    const master = scene.getMasterData();
-    const hairCovered = isHairCoveredByHat(config.equip, (id) => master.getCostumeMaster(id));
+    const hairCovered = this.isHairCovered(config.equip);
 
     SLOT_ORDER.forEach((slot) => {
       const data = config.equip[slot];
@@ -111,14 +116,7 @@ export class AvatarLayers {
       this.layers.set(slot, {
         key: slot,
         sprite: adopt ?? this.createSprite(),
-        request: data
-          ? {
-              view: config.view,
-              costumeId: data.costumeId,
-              body: config.body,
-              hatVariant: slot === 'hair' && hairCovered,
-            }
-          : null,
+        request: data ? this.requestOf(slot, data.costumeId, hairCovered) : null,
         colorA: data?.colorA ?? null,
         colorB: data?.colorB ?? null,
         loaded: false,
@@ -173,7 +171,51 @@ export class AvatarLayers {
     this.reorder();
   }
 
+  setEquip(equip: EquipData): void {
+    if (this.destroyed) return;
+    const hairCovered = this.isHairCovered(equip);
+    SLOT_ORDER.forEach((slot) => {
+      const data = equip[slot];
+      const existing = this.layers.get(slot);
+      if (!data) {
+        if (!existing || slot === 'skin') return;
+        existing.request = null;
+        existing.loaded = false;
+        existing.sprite.setVisible(false);
+        return;
+      }
+      const request = this.requestOf(slot, data.costumeId, hairCovered);
+      const layer: Layer = existing ?? {
+        key: slot,
+        sprite: this.createSprite(),
+        request: null,
+        colorA: null,
+        colorB: null,
+        loaded: false,
+        owned: true,
+      };
+      this.layers.set(slot, layer);
+      layer.colorA = data.colorA;
+      layer.colorB = data.colorB;
+      const sameTexture =
+        layer.loaded &&
+        !!layer.request &&
+        costumeTextureKey(layer.request) === costumeTextureKey(request);
+      layer.request = request;
+      if (sameTexture) {
+        applyCostumePalette(layer.sprite, this.scene.getMasterData(), layer.colorA, layer.colorB);
+        return;
+      }
+      layer.loaded = false;
+      if (layer.sprite !== this.leader) layer.sprite.setVisible(false);
+      this.load(layer);
+    });
+    this.reorder();
+  }
+
   setPosition(x: number, y: number): void {
+    this.posX = x;
+    this.posY = y;
     this.layers.forEach((layer) => layer.sprite.setPosition(x, y));
   }
 
@@ -191,15 +233,33 @@ export class AvatarLayers {
     this.layers.clear();
   }
 
+  private isHairCovered(equip: EquipData): boolean {
+    const master = this.scene.getMasterData();
+    return isHairCoveredByHat(equip, (id) => master.getCostumeMaster(id));
+  }
+
+  private requestOf(
+    slot: CostumeSlot,
+    costumeId: string,
+    hairCovered: boolean,
+  ): CostumeTextureRequest {
+    return {
+      view: this.config.view,
+      costumeId,
+      body: this.config.body,
+      hatVariant: slot === 'hair' && hairCovered,
+    };
+  }
+
   private createSprite(): Phaser.GameObjects.Sprite {
-    const sprite = this.scene.add.sprite(this.config.x, this.config.y, PLACEHOLDER_TEXTURE);
+    const sprite = this.scene.add.sprite(this.posX, this.posY, PLACEHOLDER_TEXTURE);
     this.prepareSprite(sprite);
     return sprite;
   }
 
   private prepareSprite(sprite: Phaser.GameObjects.Sprite): void {
     sprite
-      .setPosition(this.config.x, this.config.y)
+      .setPosition(this.posX, this.posY)
       .setOrigin(0.5, this.config.originY)
       .setScale(this.config.scale)
       .setVisible(false);

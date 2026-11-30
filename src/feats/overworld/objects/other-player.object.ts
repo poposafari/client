@@ -1,4 +1,4 @@
-import type { UserGender } from '@poposafari/types';
+import type { CostumeBody, UserGender } from '@poposafari/types';
 import { GameScene } from '@poposafari/scenes';
 import {
   AvatarLayers,
@@ -58,6 +58,7 @@ export class OtherPlayerObject extends BaseObject {
   private petOwnerSignature: string | null = null;
   private addToContainer: ((obj: Phaser.GameObjects.GameObject) => void) | null = null;
   private lastPetSpeed = 2;
+  private readonly body: CostumeBody;
 
   private static readonly DEFAULT_MOVE_DURATION_MS = 120;
   private static readonly JUMP_ARC_HEIGHT = 60;
@@ -92,10 +93,15 @@ export class OtherPlayerObject extends BaseObject {
       skinSprite: this.getSprite(),
     });
     this.avatarContainer.setDepth(this.tileY);
+    this.body = body;
   }
 
   getAvatarContainer(): Phaser.GameObjects.Container {
     return this.avatarContainer!;
+  }
+
+  setCostume(costume: string): void {
+    this.avatar?.setEquip(parseCostumeJson(this.getScene().getMasterData(), costume, this.body));
   }
 
   setFacingDirection(direction: MoveDir): void {

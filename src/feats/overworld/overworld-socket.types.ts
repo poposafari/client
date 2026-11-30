@@ -38,6 +38,12 @@ export interface OtherPetChangedPayload {
   isShiny: boolean;
 }
 
+/** 같은 맵의 다른 유저 코스튬 변화 수신 (costume은 서버 state의 JSON 문자열) */
+export interface OtherCostumeChangedPayload {
+  userId: string;
+  costume: string;
+}
+
 export interface InitOkPayload {
   userId: string;
   nickname: string;
