@@ -14,7 +14,7 @@ import {
   FIELD_TURN_MS,
   PREVIEW_TITLE_GAP,
   PREVIEW_TITLE_SIZE,
-} from './wardrobe.ui';
+} from '@poposafari/feats/costume/costume-editor';
 
 const YES_NO_ITEMS = () => [
   { key: 'yes', label: i18next.t('etc:yes') },

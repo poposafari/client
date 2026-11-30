@@ -19,6 +19,7 @@ export const object: TranslationObject = {
   catch_pro_npc: '포켓몬 잡기의 프로 모집!',
   musician: '음악가',
   patissier: '파티시에',
+  stylist: '미용사',
   musician_question: '랄랄라~\n포포타운 배경음악을 바꾸고 싶니?',
   musician_confirm: '「{{name}}」(으)로 할까?',
   musician_done: '좋은 선택이야! 랄랄라~',

@@ -17,6 +17,7 @@ export const object: TranslationObject = {
   catch_pro_npc: 'ポケモンつかまえの プロぼしゅう！',
   musician: 'おんがくか',
   patissier: 'パティシエ',
+  stylist: 'びようし',
   musician_question: 'ランララ～\nポポタウンの BGMを かえたい?',
   musician_confirm: '「{{name}}」に する?',
   musician_done: 'いい せんたくだ! ランララ～',

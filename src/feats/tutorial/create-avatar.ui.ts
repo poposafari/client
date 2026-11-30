@@ -2,12 +2,11 @@ import i18next from '@poposafari/i18n';
 import { BaseUi, IInputHandler, IRefreshableLanguage } from '@poposafari/core';
 import { GameScene } from '@poposafari/scenes';
 import {
-  CostumeBody,
   CreateUserReq,
   DEPTH,
-  EquipSlotData,
   SignupEquip,
   SFX,
+  GameAction,
   SYMBOL_FEMALE,
   SYMBOL_MALE,
   TEXTSHADOW,
@@ -24,33 +23,22 @@ import {
   runShakeEffect,
   validateNickname,
 } from '@poposafari/utils';
-import { SelectBoxContainer } from '@poposafari/containers/box-select.container';
 import { ButtonContainer } from '@poposafari/containers/button.container';
 import InputText from 'phaser3-rex-plugins/plugins/inputtext';
-import { CostumePreview } from '@poposafari/containers/costume-preview.container';
 import {
   SIGNUP_SLOTS,
   SignupSlot,
   bodyOfGender,
   randomSignupEquip,
-  signupColorIds,
   signupCostumeIds,
-  signupSlotWith,
 } from '@poposafari/feats/costume/avatar-equip';
+import {
+  BACK_PREVIEW_X,
+  CostumeEditor,
+  FIELD_PREVIEW_X,
+} from '@poposafari/feats/costume/costume-editor';
 
-type ColorKey = 'colorA' | 'colorB';
-
-type SlotRow = {
-  shape: SelectBoxContainer;
-  colorA: SelectBoxContainer;
-  colorB: SelectBoxContainer;
-};
-
-const ROW_PITCH = 170;
-const BOX_HEIGHT = 160;
-const SHAPE_BOX_WIDTH = 380;
-const COLOR_BOX_WIDTH = 300;
-const BOX_GAP = 10;
+const RIGHT_X = (BACK_PREVIEW_X + FIELD_PREVIEW_X) / 2;
 
 export class CreateAvatarUi extends BaseUi implements IInputHandler, IRefreshableLanguage {
   scene: GameScene;
@@ -62,16 +50,13 @@ export class CreateAvatarUi extends BaseUi implements IInputHandler, IRefreshabl
   private topTitle!: GText;
 
   private mainContainer!: GContainer;
-  private mainLeftContainer!: GContainer;
   private mainWindow!: GWindow;
 
-  private rows = new Map<SignupSlot, SlotRow>();
+  private editor: CostumeEditor | null = null;
 
   private currentGender: 'male' | 'female' = 'male';
-  private equip: SignupEquip | null = null;
 
   private mainRightContainer!: GContainer;
-  private preview!: CostumePreview;
   private femaleBtn!: ButtonContainer;
   private maleBtn!: ButtonContainer;
   private createBtn!: ButtonContainer;
@@ -85,7 +70,10 @@ export class CreateAvatarUi extends BaseUi implements IInputHandler, IRefreshabl
     this.createLayout();
   }
 
-  onInput(key: string): void {}
+  onInput(_key: string, action: GameAction | null): void {
+    if (action === GameAction.UP) this.editor?.moveTab(-1);
+    else if (action === GameAction.DOWN) this.editor?.moveTab(1);
+  }
 
   createLayout(): void {
     const { width, height } = this.scene.cameras.main;
@@ -159,43 +147,10 @@ export class CreateAvatarUi extends BaseUi implements IInputHandler, IRefreshabl
       16,
     );
 
-    this.createMainLeftLayout();
     this.createMainRightLayout();
 
     this.mainContainer.setY(+75);
-    this.mainContainer.add([this.mainWindow, this.mainLeftContainer, this.mainRightContainer]);
-  }
-
-  private createMainLeftLayout() {
-    this.mainLeftContainer = addContainer(this.scene, DEPTH.DEFAULT);
-
-    const createBox = (x: number, y: number, width: number, onChange: (id: string) => void) => {
-      const box = new SelectBoxContainer(this.scene);
-      box.create(width, BOX_HEIGHT, '');
-      box.setPosition(x, y);
-      box.onChange = onChange;
-      this.mainLeftContainer.add(box);
-      return box;
-    };
-
-    const colorAX = SHAPE_BOX_WIDTH / 2 + BOX_GAP + COLOR_BOX_WIDTH / 2;
-    const colorBX = colorAX + COLOR_BOX_WIDTH + BOX_GAP;
-
-    SIGNUP_SLOTS.forEach((slot, i) => {
-      const y = i * ROW_PITCH;
-      this.rows.set(slot, {
-        shape: createBox(0, y, SHAPE_BOX_WIDTH, (id) => this.changeShape(slot, id)),
-        colorA: createBox(colorAX, y, COLOR_BOX_WIDTH, (id) =>
-          this.changeColor(slot, 'colorA', id),
-        ),
-        colorB: createBox(colorBX, y, COLOR_BOX_WIDTH, (id) =>
-          this.changeColor(slot, 'colorB', id),
-        ),
-      });
-    });
-
-    const rowsHeight = (SIGNUP_SLOTS.length - 1) * ROW_PITCH;
-    this.mainLeftContainer.setPosition(-930 + SHAPE_BOX_WIDTH / 2, -rowsHeight / 2);
+    this.mainContainer.add([this.mainWindow, this.mainRightContainer]);
   }
 
   private createMainRightLayout() {
@@ -203,9 +158,6 @@ export class CreateAvatarUi extends BaseUi implements IInputHandler, IRefreshabl
     this.femaleBtn = new ButtonContainer(this.scene);
     this.maleBtn = new ButtonContainer(this.scene);
     this.createBtn = new ButtonContainer(this.scene);
-
-    this.preview = new CostumePreview(this.scene);
-    this.preview.setY(-235);
 
     this.femaleBtn.create(TEXTURE.WINDOW_0, 3, SYMBOL_FEMALE, 80, true, () => {
       this.updateGender('female');
@@ -221,14 +173,14 @@ export class CreateAvatarUi extends BaseUi implements IInputHandler, IRefreshabl
       this.validateAndSubmit();
     });
 
-    this.maleBtn.setPosition(-80, +5);
-    this.femaleBtn.setPosition(+80, +5);
+    this.maleBtn.setPosition(-80, +110);
+    this.femaleBtn.setPosition(+80, +110);
     this.createBtn.setY(+360);
 
     this.errorMsg = addText(
       this.scene,
       -210,
-      +200,
+      +260,
       '',
       40,
       '100',
@@ -241,7 +193,7 @@ export class CreateAvatarUi extends BaseUi implements IInputHandler, IRefreshabl
       this.scene,
       this.scene.getOption().getWindow(),
       0,
-      +140,
+      +210,
       450,
       80,
       2.4,
@@ -253,7 +205,7 @@ export class CreateAvatarUi extends BaseUi implements IInputHandler, IRefreshabl
     this.mainRightNicknameInput = addTextInput(
       this.scene,
       -185,
-      +140,
+      +210,
       30,
       '100',
       350,
@@ -267,7 +219,7 @@ export class CreateAvatarUi extends BaseUi implements IInputHandler, IRefreshabl
       },
     );
 
-    this.mainRightContainer.setX(+540);
+    this.mainRightContainer.setX(RIGHT_X);
     this.mainRightContainer.add([
       this.maleBtn,
       this.femaleBtn,
@@ -275,7 +227,6 @@ export class CreateAvatarUi extends BaseUi implements IInputHandler, IRefreshabl
       this.errorMsg,
       this.mainRightNicknameInputWindow,
       this.mainRightNicknameInput,
-      this.preview,
     ]);
   }
 
@@ -285,81 +236,25 @@ export class CreateAvatarUi extends BaseUi implements IInputHandler, IRefreshabl
     });
   }
 
-  private get avatarBody(): CostumeBody {
-    return bodyOfGender(this.currentGender);
-  }
-
   private updateGender(newGender: 'male' | 'female') {
-    if (this.currentGender === newGender && this.equip) return;
+    if (this.currentGender === newGender && this.editor) return;
 
     this.currentGender = newGender;
-    this.equip = randomSignupEquip(this.scene.getMasterData(), this.avatarBody);
-    this.refreshRows();
-    this.refreshPreview();
-  }
-
-  private changeShape(slot: SignupSlot, costumeId: string) {
-    if (!this.equip) return;
-    const data = signupSlotWith(this.scene.getMasterData(), slot, costumeId, this.equip[slot]);
-    if (!data) return;
-    this.equip[slot] = data;
-    this.refreshRow(slot);
-    this.refreshPreview();
-  }
-
-  private changeColor(slot: SignupSlot, key: ColorKey, colorId: string) {
-    if (!this.equip) return;
-    this.equip[slot][key] = colorId;
-    this.refreshPreview();
-  }
-
-  private refreshRows() {
-    SIGNUP_SLOTS.forEach((slot) => this.refreshRow(slot));
-  }
-
-  private refreshRow(slot: SignupSlot) {
-    const row = this.rows.get(slot);
-    if (!row) return;
-    const data = this.equip?.[slot] ?? null;
-    const master = this.scene.getMasterData();
-
-    const shapeIds = signupCostumeIds(master, slot, this.avatarBody);
-    row.shape.setTitle(i18next.t(`costume:${slot}`));
-    row.shape.setOptionsWithIds(shapeIds, this.translateIds(shapeIds), false, data?.costumeId);
-
-    this.refreshColorBox(slot, row.colorA, data, 'colorA');
-    this.refreshColorBox(slot, row.colorB, data, 'colorB');
-  }
-
-  private refreshColorBox(
-    slot: SignupSlot,
-    box: SelectBoxContainer,
-    data: EquipSlotData | null,
-    key: ColorKey,
-  ) {
-    const selected = data?.[key] ?? null;
-    box.setVisible(!!selected);
-    if (!selected || !data) return;
-
-    const ramps = this.scene.getMasterData().getCostumeMaster(data.costumeId)?.ramps ?? 0;
-    let title = i18next.t('costume:color');
-    if (ramps === 2) {
-      title = i18next.t(`costume:${data.costumeId}_${key}`, {
-        defaultValue: i18next.t(`costume:${key}`),
-      });
+    const body = bodyOfGender(newGender);
+    const equip = randomSignupEquip(this.scene.getMasterData(), body);
+    if (!equip) return;
+    if (this.editor) {
+      this.editor.setAvatar(body, equip);
+      return;
     }
-    if (slot === 'skin') title = i18next.t('costume:skinColor');
-    const colorIds = signupColorIds(this.scene.getMasterData(), slot);
-    box.setTitle(title);
-    box.setOptionsWithIds(colorIds, this.translateIds(colorIds), false, selected);
-  }
-
-  private translateIds(ids: string[]): string[] {
-    return ids.map((id) => i18next.t(`costume:${id}`));
-  }
-
-  private refreshPreview() {
-    if (this.equip) this.preview.setAvatar(this.avatarBody, this.equip);
+    this.editor = new CostumeEditor(this.scene, {
+      slots: SIGNUP_SLOTS,
+      body,
+      equip,
+      shapeIds: (slot, avatarBody) =>
+        signupCostumeIds(this.scene.getMasterData(), slot as SignupSlot, avatarBody),
+    });
+    this.mainContainer.addAt(this.editor.container, 1);
   }
 
   async showGuideMsg() {
@@ -384,7 +279,7 @@ export class CreateAvatarUi extends BaseUi implements IInputHandler, IRefreshabl
       return;
     }
 
-    if (!this.equip) {
+    if (!this.editor) {
       this.errorEffect(i18next.t('error:INVALID_COSTUME'));
       return;
     }
@@ -392,7 +287,7 @@ export class CreateAvatarUi extends BaseUi implements IInputHandler, IRefreshabl
     this.inputResolver({
       nickname: nickname,
       gender: this.currentGender,
-      costume: structuredClone(this.equip),
+      costume: this.editor.getEquip() as SignupEquip,
     });
     this.inputResolver = null;
   }
@@ -401,11 +296,17 @@ export class CreateAvatarUi extends BaseUi implements IInputHandler, IRefreshabl
     this.topTitle.setText(i18next.t('etc:createAvatar'));
     this.errorMsg.setText(i18next.t('error:EMPTY_NICKNAME'));
     this.mainRightNicknameInput.placeholder = i18next.t('etc:enterYourNickname');
-    this.refreshRows();
+    this.editor?.refreshLanguage();
   }
 
   show(): void {
     this.bg.setTexture(getSessionBackgroundKey());
     super.show();
+  }
+
+  destroy(fromScene?: boolean): void {
+    this.editor?.destroy();
+    this.editor = null;
+    super.destroy(fromScene);
   }
 }

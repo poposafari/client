@@ -64,7 +64,8 @@ export type SpecialNpc =
   | 'catchPro'
   | 'alcremieForm'
   | 'costumeShop'
-  | 'wardrobe';
+  | 'wardrobe'
+  | 'salon';
 
 export type NpcType = 'human' | 'pokemon';
 

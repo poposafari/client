@@ -265,4 +265,11 @@ export type EquipSlotData = {
 
 export type EquipData = Partial<Record<CostumeSlot, EquipSlotData>>;
 
+export type EquipStation = 'boutique' | 'salon';
+
+export const STATION_SLOTS: Record<EquipStation, readonly CostumeSlot[]> = {
+  boutique: ['top', 'bottom', 'bag', 'hat'],
+  salon: ['skin', 'hair'],
+};
+
 export type SignupEquip = Record<'skin' | 'hair' | 'top' | 'bottom' | 'bag', EquipSlotData>;

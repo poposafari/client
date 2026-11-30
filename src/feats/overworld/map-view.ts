@@ -15,6 +15,7 @@ import {
   AlcremieFormNpcObject,
   CostumeShopNpcObject,
   WardrobeNpcObject,
+  SalonNpcObject,
   CatchProNpcObject,
   FossilNpcObject,
   MartNpcObject,
@@ -133,6 +134,8 @@ export class MapView {
           this.npcs.push(new CostumeShopNpcObject(this.scene, n));
         } else if (n.special === 'wardrobe') {
           this.npcs.push(new WardrobeNpcObject(this.scene, n));
+        } else if (n.special === 'salon') {
+          this.npcs.push(new SalonNpcObject(this.scene, n));
         } else if (n.type === 'pokemon') {
           this.npcs.push(new PokemonNpcObject(this.scene, n, this));
         } else if (n.type === 'human') {

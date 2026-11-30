@@ -103,6 +103,15 @@ export const p001Config: MapConfig = {
       reaction: [],
     },
     {
+      key: 'npc14',
+      name: 'stylist',
+      special: 'salon',
+      x: 40,
+      y: 22,
+      direction: DIRECTION.DOWN,
+      reaction: [],
+    },
+    {
       key: 'npc_1_0',
       name: 'musician',
       special: 'musician',

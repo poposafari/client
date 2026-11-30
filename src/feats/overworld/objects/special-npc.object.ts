@@ -326,6 +326,24 @@ export class WardrobeNpcObject extends NpcObject {
   }
 }
 
+export class SalonNpcObject extends NpcObject {
+  scene: GameScene;
+
+  constructor(scene: GameScene, config: NpcConfig) {
+    super(scene, config);
+    this.scene = scene;
+  }
+
+  override getPhaseRequest(): string | null {
+    return 'salon';
+  }
+
+  override reaction(direction: DIRECTION): ReactionStep[] {
+    this.lookAt(direction);
+    return [];
+  }
+}
+
 export class MusicianNpcObject extends NpcObject {
   scene: GameScene;
 

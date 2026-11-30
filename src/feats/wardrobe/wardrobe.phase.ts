@@ -2,16 +2,25 @@ import { IGamePhase } from '@poposafari/core';
 import { GameEvent, GameScene } from '@poposafari/scenes';
 import i18next from '@poposafari/i18n';
 import { resolveErrorMessage } from '@poposafari/utils';
+import type { EquipStation } from '@poposafari/types';
 import { bodyOfGender, normalizeEquip, sameEquip } from '@poposafari/feats/costume/avatar-equip';
 import { loadOwnedCostumes } from './owned-costumes';
 import { WardrobeUi } from './wardrobe.ui';
+
+const STATION_TEXT: Record<EquipStation, { greeting: string; saved: string }> = {
+  boutique: { greeting: 'wardrobe:greeting', saved: 'wardrobe:saved' },
+  salon: { greeting: 'wardrobe:salonGreeting', saved: 'wardrobe:salonSaved' },
+};
 
 export class WardrobePhase implements IGamePhase {
   private ui: WardrobeUi | null = null;
 
   private active = true;
 
-  constructor(private scene: GameScene) {}
+  constructor(
+    private scene: GameScene,
+    private readonly station: EquipStation,
+  ) {}
 
   async enter(): Promise<void> {
     await this.run();
@@ -31,7 +40,7 @@ export class WardrobePhase implements IGamePhase {
     const user = this.scene.getUser();
     if (!user) return;
     const talk = this.scene.getMessage('talk');
-    await talk.showMessage(i18next.t('wardrobe:greeting'));
+    await talk.showMessage(i18next.t(STATION_TEXT[this.station].greeting));
     if (!this.active) return;
 
     const owned = await loadOwnedCostumes(this.scene);
@@ -39,7 +48,7 @@ export class WardrobePhase implements IGamePhase {
 
     const body = bodyOfGender(user.getProfile().gender);
     const current = normalizeEquip(this.scene.getMasterData(), user.getEquip(), body).equip;
-    const ui = new WardrobeUi(this.scene, body, current, owned);
+    const ui = new WardrobeUi(this.scene, this.station, body, current, owned);
     this.ui = ui;
     ui.show();
 
@@ -53,7 +62,7 @@ export class WardrobePhase implements IGamePhase {
 
       let saved;
       try {
-        saved = await this.scene.getApi().saveEquip(chosen);
+        saved = await this.scene.getApi().saveEquip(this.station, chosen);
       } catch (e) {
         if (this.ui === ui) ui.errorEffect(resolveErrorMessage(e));
         continue;
@@ -69,7 +78,7 @@ export class WardrobePhase implements IGamePhase {
       const socket = this.scene.getSocket();
       if (socket?.connected) socket.emit('costume-change');
       this.closeUi();
-      await talk.showMessage(i18next.t('wardrobe:saved'));
+      await talk.showMessage(i18next.t(STATION_TEXT[this.station].saved));
       return;
     }
   }

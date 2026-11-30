@@ -1,6 +1,6 @@
 import axios, { AxiosError, AxiosInstance } from 'axios';
 import i18next from 'i18next';
-import { ApiError, ErrorCode, EquipData } from '@poposafari/types';
+import { ApiError, ErrorCode, EquipData, EquipStation } from '@poposafari/types';
 import {
   CatchProCompleteRes,
   CatchProRerollRes,
@@ -371,8 +371,11 @@ export class ApiManager {
     return res.data.success ? res.data.data : null;
   }
 
-  async saveEquip(equip: EquipData): Promise<SaveEquipRes | null> {
-    const res = await this.client.put<ApiResponse<SaveEquipRes>>('/users/me/equip', equip);
+  async saveEquip(station: EquipStation, equip: EquipData): Promise<SaveEquipRes | null> {
+    const res = await this.client.put<ApiResponse<SaveEquipRes>>('/users/me/equip', {
+      station,
+      equip,
+    });
     return res.data.success ? res.data.data : null;
   }
 

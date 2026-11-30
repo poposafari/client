@@ -17,6 +17,7 @@ export const object: TranslationObject = {
   catch_pro_npc: 'Pokémon Catching Pro Wanted!',
   musician: 'Musician',
   patissier: 'Patissier',
+  stylist: 'Stylist',
   musician_question: "La-la-la~\nWant to change PopoTown's background music?",
   musician_confirm: 'Set it to "{{name}}"?',
   musician_done: 'Great choice! La-la-la~',

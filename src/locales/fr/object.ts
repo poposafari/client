@@ -17,6 +17,7 @@ export const object: TranslationObject = {
   catch_pro_npc: 'Pro de la capture recherché !',
   musician: 'Musicien',
   patissier: 'Pâtissier',
+  stylist: 'Coiffeuse',
   musician_question: 'La-la-la~\nVoulez-vous changer la musique de fond de Bourg Popo ?',
   musician_confirm: 'La régler sur « {{name}} » ?',
   musician_done: 'Excellent choix ! La-la-la~',

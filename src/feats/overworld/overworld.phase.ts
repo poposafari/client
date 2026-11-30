@@ -304,7 +304,9 @@ export class OverworldPhase implements IGamePhase {
       } else if (phaseKey === 'costumeShop' && !this.scene.hasPhaseOfType(CostumeShopPhase)) {
         this.scene.pushPhase(new CostumeShopPhase(this.scene));
       } else if (phaseKey === 'wardrobe' && !this.scene.hasPhaseOfType(WardrobePhase)) {
-        this.scene.pushPhase(new WardrobePhase(this.scene));
+        this.scene.pushPhase(new WardrobePhase(this.scene, 'boutique'));
+      } else if (phaseKey === 'salon' && !this.scene.hasPhaseOfType(WardrobePhase)) {
+        this.scene.pushPhase(new WardrobePhase(this.scene, 'salon'));
       }
     };
     this.overworldUi.onWildEncounterRequested = (wild) => {
