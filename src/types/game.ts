@@ -243,6 +243,12 @@ export type CostumeMasterEntry = {
 
 export type VehicleMasterEntry = {
   layers: Record<AvatarDirection, VehicleLayerZone>;
+  frameWidth: number;
+  frameHeight: number;
+  scale: number;
+  offsetY: number;
+  animFrames: number;
+  animFps: number;
 };
 
 export type PaletteEntry = {

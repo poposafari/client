@@ -4,6 +4,7 @@ import type { EquipData } from '@poposafari/types';
 import {
   AvatarLayers,
   BIKE_VEHICLE_ID,
+  SURF_VEHICLE_ID,
   avatarSkinTextureKey,
 } from '@poposafari/feats/costume/avatar-layers';
 import { bodyOfGender, normalizeEquip } from '@poposafari/feats/costume/avatar-equip';
@@ -24,6 +25,12 @@ import { MovableObject } from './movable.object';
 
 const PLAYER_SCALE = 3;
 const SURF_Y_OFFSET = 0;
+
+function vehicleOfState(state: OverworldMovementState | undefined): string | null {
+  if (state === OverworldMovementState.RIDE) return BIKE_VEHICLE_ID;
+  if (state === OverworldMovementState.SURF) return SURF_VEHICLE_ID;
+  return null;
+}
 
 export class PlayerObject extends MovableObject {
   private rideStopFrameNumbers: number[] = [];
@@ -154,7 +161,7 @@ export class PlayerObject extends MovableObject {
 
   private syncVehicle(): void {
     const state = this.getScene().getUser()?.getOverworldMovementState();
-    this.avatar?.setVehicle(state === OverworldMovementState.RIDE ? BIKE_VEHICLE_ID : null);
+    this.avatar?.setVehicle(vehicleOfState(state));
   }
 
   override setSpriteDepth(value: number): void {

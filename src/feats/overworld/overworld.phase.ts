@@ -273,7 +273,7 @@ export class OverworldPhase implements IGamePhase {
           hiddenMove: 'move_surf',
           caster,
           onComplete: () => {
-            this.overworldUi?.enterSurfWithBase();
+            this.overworldUi?.surf();
           },
         }),
       );

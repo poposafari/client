@@ -7,12 +7,19 @@ import type {
   CostumeView,
   EquipData,
   VehicleLayerZone,
+  VehicleMasterEntry,
 } from '@poposafari/types';
-import { ensureOverworldAvatarAnims, frameDirection } from './avatar-anims';
 import {
+  ensureDirectionLoopAnim,
+  ensureOverworldAvatarAnims,
+  frameDirection,
+} from './avatar-anims';
+import {
+  COSTUME_FRAME,
   applyCostumePalette,
   costumeTextureKey,
   isHairCoveredByHat,
+  vehicleTextureRequest,
   type CostumeTextureRequest,
 } from './costume-textures';
 
@@ -32,6 +39,8 @@ const LEADER_FRAME_EVENTS = [
 const PLACEHOLDER_TEXTURE = '__DEFAULT';
 
 export const BIKE_VEHICLE_ID = 'vehicle_0001';
+
+export const SURF_VEHICLE_ID = 'vehicle_0002';
 
 type LayerKey = CostumeSlot | 'vehicle';
 
@@ -78,6 +87,8 @@ export class AvatarLayers {
   private direction: AvatarDirection;
 
   private vehicleId: string | null = null;
+
+  private vehicle: VehicleMasterEntry | null = null;
 
   private destroyed = false;
 
@@ -129,9 +140,12 @@ export class AvatarLayers {
 
   setVehicle(vehicleId: string | null): void {
     if (vehicleId === this.vehicleId) return;
-    this.vehicleId = vehicleId;
+    const entry = vehicleId ? this.scene.getMasterData().getVehicleMaster(vehicleId) : null;
+    this.vehicleId = entry ? vehicleId : null;
+    this.vehicle = entry;
     const existing = this.layers.get('vehicle');
-    if (!vehicleId) {
+    existing?.sprite.anims.stop();
+    if (!vehicleId || !entry) {
       if (existing) {
         existing.request = null;
         existing.loaded = false;
@@ -148,8 +162,12 @@ export class AvatarLayers {
       loaded: false,
       owned: true,
     };
-    layer.request = { view: this.config.view, costumeId: vehicleId, body: null, hatVariant: false };
+    layer.request = vehicleTextureRequest(this.config.view, vehicleId, entry);
     layer.loaded = false;
+    layer.sprite
+      .setVisible(false)
+      .setScale(this.config.scale * entry.scale)
+      .setOrigin(0.5, this.vehicleOriginY(entry));
     this.layers.set('vehicle', layer);
     this.load(layer);
     this.reorder();
@@ -212,7 +230,12 @@ export class AvatarLayers {
     if (this.config.view === 'overworld' && layer.sprite === this.leader) {
       ensureOverworldAvatarAnims(this.scene, key);
     }
-    layer.sprite.setTexture(key, this.frameIndex);
+    if (this.hasOwnAnim(layer)) {
+      layer.sprite.setTexture(key);
+      this.playVehicleLoop(layer);
+    } else {
+      layer.sprite.setTexture(key, this.frameIndex);
+    }
     applyCostumePalette(layer.sprite, this.scene.getMasterData(), layer.colorA, layer.colorB);
     layer.sprite.setVisible(true);
     layer.loaded = true;
@@ -230,13 +253,39 @@ export class AvatarLayers {
     this.layers.forEach((layer) => {
       if (!layer.loaded) return;
       if (!includeLeader && layer.sprite === this.leader) return;
+      if (this.hasOwnAnim(layer)) return;
       layer.sprite.setFrame(frameIndex);
     });
     const direction = this.directionOf(frameIndex);
     if (direction !== this.direction) {
       this.direction = direction;
+      const vehicleLayer = this.layers.get('vehicle');
+      if (vehicleLayer?.loaded && this.hasOwnAnim(vehicleLayer)) this.playVehicleLoop(vehicleLayer);
       this.reorder();
     }
+  }
+
+  private hasOwnAnim(layer: Layer): boolean {
+    return layer.key === 'vehicle' && !!this.vehicle && this.vehicle.animFrames > 0;
+  }
+
+  private playVehicleLoop(layer: Layer): void {
+    const { vehicle } = this;
+    if (!vehicle) return;
+    const animKey = ensureDirectionLoopAnim(
+      this.scene,
+      layer.sprite.texture.key,
+      this.direction,
+      vehicle.animFrames,
+      vehicle.animFps,
+    );
+    if (layer.sprite.anims.currentAnim?.key !== animKey) layer.sprite.play(animKey);
+  }
+
+  private vehicleOriginY(entry: VehicleMasterEntry): number {
+    const avatarHeight = COSTUME_FRAME[this.config.view].frameHeight;
+    const below = (1 - this.config.originY) * avatarHeight + entry.offsetY;
+    return 1 - below / (entry.frameHeight * entry.scale);
   }
 
   private directionOf(frameIndex: number): AvatarDirection {
@@ -246,9 +295,7 @@ export class AvatarLayers {
   private rankOf(layer: Layer): number {
     const master = this.scene.getMasterData();
     if (layer.key === 'vehicle') {
-      const zone = this.vehicleId
-        ? master.getVehicleMaster(this.vehicleId)?.layers[this.direction]
-        : undefined;
+      const zone = this.vehicle?.layers[this.direction];
       return VEHICLE_ZONE_RANK[zone ?? 'front'] * 10;
     }
     const costumeId = layer.request?.costumeId;

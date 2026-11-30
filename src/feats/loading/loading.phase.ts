@@ -3,7 +3,7 @@ import { GameScene } from '@poposafari/scenes';
 import { ANIMATION, BGM, DEPTH, MAP, PC_BG_CNT, SFX, TEXTURE, TILE } from '@poposafari/types';
 import { createAnimationFromFrameNames, createSpriteAnimation } from '@poposafari/utils';
 import { LoadingUi } from './loading.ui';
-import { defaultCostumeRequests } from '../costume/costume-textures';
+import { defaultCostumeRequests, vehicleTextureRequest } from '../costume/costume-textures';
 import { registerPaletteSwapPipeline } from '../costume/palette-swap.pipeline';
 import { WelcomePhase } from '../welcome/welcome.phase';
 import {
@@ -203,11 +203,18 @@ export class LoadingPhase implements IGamePhase {
 
   private queueDefaultCostumes(): void {
     const master = this.scene.getMasterData();
+    const vehicles = master.getVehicleMasterIds().flatMap((id) => {
+      const entry = master.getVehicleMaster(id);
+      return entry ? [vehicleTextureRequest('overworld', id, entry)] : [];
+    });
     this.scene
       .getCostumeTextures()
-      .queue(
-        defaultCostumeRequests(master.getCostumeMasterIds(), (id) => master.getCostumeMaster(id)),
-      );
+      .queue([
+        ...defaultCostumeRequests(master.getCostumeMasterIds(), (id) =>
+          master.getCostumeMaster(id),
+        ),
+        ...vehicles,
+      ]);
   }
 
   private loadPokemonAssets(): void {
@@ -754,7 +761,6 @@ export class LoadingPhase implements IGamePhase {
       'overworld_grass_1_b',
       'overworld_grass_1_b',
     );
-    this.scene.loadAtlas(TEXTURE.BASE_SURF, 'ui', 'base_surf', 'base_surf');
     this.scene.loadAtlas(TEXTURE.OVERWORLD_GRASS_2, 'ui', 'overworld_grass_2', 'overworld_grass_2');
     this.scene.loadAtlas(
       TEXTURE.OVERWORLD_GRASS_2_B,
@@ -1136,7 +1142,6 @@ export class LoadingPhase implements IGamePhase {
     this.createPokemonRecallAnimation();
     this.createEmoSprite();
     this.createPetEmoSprite();
-    this.createBaseSurfAnimations();
     this.createWeatherAnimations();
     createSpriteAnimation(this.scene, TEXTURE.OVERWORLD_SHINY, ANIMATION.OVERWORLD_SHINY);
     createSpriteAnimation(this.scene, TEXTURE.OVERWORLD_GRASS_1, ANIMATION.OVERWORLD_GRASS_1);
@@ -1195,21 +1200,6 @@ export class LoadingPhase implements IGamePhase {
       frameRate: 5,
       repeat: -1,
     });
-  }
-
-  private createBaseSurfAnimations(): void {
-    const ranges: Array<{ anim: ANIMATION; start: number; end: number }> = [
-      { anim: ANIMATION.BASE_SURF_DOWN, start: 0, end: 3 },
-      { anim: ANIMATION.BASE_SURF_LEFT, start: 4, end: 7 },
-      { anim: ANIMATION.BASE_SURF_RIGHT, start: 8, end: 11 },
-      { anim: ANIMATION.BASE_SURF_UP, start: 12, end: 15 },
-    ];
-    for (const { anim, start, end } of ranges) {
-      if (this.scene.anims.exists(anim)) continue;
-      const frames: string[] = [];
-      for (let i = start; i <= end; i++) frames.push(`base_surf-${i}`);
-      createAnimationFromFrameNames(this.scene, TEXTURE.BASE_SURF, anim, frames, 8, -1);
-    }
   }
 
   private createPetEmoSprite() {

@@ -1585,6 +1585,10 @@ export class MasterData {
     this._vehicleMaster = { ...data };
   }
 
+  getVehicleMasterIds(): string[] {
+    return Object.keys(this._vehicleMaster);
+  }
+
   getVehicleMaster(vehicleId: string): VehicleMasterEntry | null {
     return this._vehicleMaster[vehicleId] ?? null;
   }

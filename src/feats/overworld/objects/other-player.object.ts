@@ -3,10 +3,11 @@ import { GameScene } from '@poposafari/scenes';
 import {
   AvatarLayers,
   BIKE_VEHICLE_ID,
+  SURF_VEHICLE_ID,
   avatarSkinTextureKey,
 } from '@poposafari/feats/costume/avatar-layers';
 import { bodyOfGender, parseCostumeJson } from '@poposafari/feats/costume/avatar-equip';
-import { ANIMATION, TEXTCOLOR, TEXTURE } from '@poposafari/types';
+import { TEXTCOLOR } from '@poposafari/types';
 import { calcOverworldTilePos, DIRECTION, MOVEMENT_SPEED } from '../overworld.constants';
 import {
   getRideAnimationKey,
@@ -20,7 +21,11 @@ import { PetObject } from './pet.object';
 /** 플레이어 스프라이트 스케일 (PlayerObject와 동일) */
 const PLAYER_SCALE = 3;
 
-const BASE_SURF_Y_OFFSET = +20;
+function vehicleOfMoveType(moveType: string): string | null {
+  if (moveType === 'ride') return BIKE_VEHICLE_ID;
+  if (moveType === 'surf') return SURF_VEHICLE_ID;
+  return null;
+}
 
 export interface OtherPlayerObjectOptions {
   scale?: number;
@@ -53,7 +58,6 @@ export class OtherPlayerObject extends BaseObject {
   private petOwnerSignature: string | null = null;
   private addToContainer: ((obj: Phaser.GameObjects.GameObject) => void) | null = null;
   private lastPetSpeed = 2;
-  private baseSurfSprite: Phaser.GameObjects.Sprite | null = null;
 
   private static readonly DEFAULT_MOVE_DURATION_MS = 120;
   private static readonly JUMP_ARC_HEIGHT = 60;
@@ -101,7 +105,7 @@ export class OtherPlayerObject extends BaseObject {
 
   override stopSpriteAnimation(frameIndex: number): void {
     this.sprite.anims.stop();
-    this.avatar?.setVehicle(this.lastMoveType === 'ride' ? BIKE_VEHICLE_ID : null);
+    this.avatar?.setVehicle(vehicleOfMoveType(this.lastMoveType));
     this.avatar?.setFrame(frameIndex);
   }
 
@@ -159,7 +163,6 @@ export class OtherPlayerObject extends BaseObject {
     if (dir !== this.lastDirection) this.animStep = 0;
     this.lastDirection = dir;
     const moveType = options?.moveType;
-    const prevMoveType = this.lastMoveType;
     if (moveType) this.lastMoveType = moveType;
 
     const targetX = Math.floor(tileX);
@@ -176,11 +179,6 @@ export class OtherPlayerObject extends BaseObject {
 
     this.startMoveAnimation(moveType, dir);
     if (moveType && moveType !== 'jump') this.animStep++;
-    if (prevMoveType !== 'surf' && moveType === 'surf') {
-      this.spawnBaseSurfAtCurrent(dir);
-    } else if (this.baseSurfSprite && moveType && moveType !== 'surf' && moveType !== 'jump') {
-      this.removeBaseSurf();
-    }
 
     const nonFieldMove = moveType === 'ride' || moveType === 'surf' || moveType === 'jump';
     if (this.pet) {
@@ -256,6 +254,7 @@ export class OtherPlayerObject extends BaseObject {
   }
 
   private startMoveAnimation(moveType: string | undefined, direction: MoveDir): void {
+    if (moveType) this.avatar?.setVehicle(vehicleOfMoveType(moveType));
     if (!moveType || moveType === 'jump') return;
     const dir = toDIRECTION(direction);
     const skinKey = this.sprite.texture.key;
@@ -276,7 +275,6 @@ export class OtherPlayerObject extends BaseObject {
       default:
         return;
     }
-    this.avatar?.setVehicle(moveType === 'ride' ? BIKE_VEHICLE_ID : null);
     if (this.scene.anims.exists(key)) this.sprite.play(key);
   }
 
@@ -380,54 +378,8 @@ export class OtherPlayerObject extends BaseObject {
     this.clearPet(withFx);
   }
 
-  private baseSurfAnimKeyOf(direction: MoveDir): string {
-    switch (direction) {
-      case 'up':
-        return ANIMATION.BASE_SURF_UP;
-      case 'left':
-        return ANIMATION.BASE_SURF_LEFT;
-      case 'right':
-        return ANIMATION.BASE_SURF_RIGHT;
-      case 'down':
-      default:
-        return ANIMATION.BASE_SURF_DOWN;
-    }
-  }
-
-  private spawnBaseSurfAtCurrent(direction: MoveDir): void {
-    if (!this.addToContainer) return;
-    if (this.baseSurfSprite) {
-      this.baseSurfSprite.destroy();
-      this.baseSurfSprite = null;
-    }
-    const sprite = this.scene.add
-      .sprite(this.sprite.x, this.sprite.y + BASE_SURF_Y_OFFSET, TEXTURE.BASE_SURF, 'base_surf-0')
-      .setOrigin(0.5, 1)
-      .setScale(1.6)
-      .setDepth(this.sprite.depth - 0.1);
-    sprite.play(this.baseSurfAnimKeyOf(direction));
-    this.addToContainer(sprite);
-    this.baseSurfSprite = sprite;
-  }
-
-  private removeBaseSurf(): void {
-    this.baseSurfSprite?.destroy();
-    this.baseSurfSprite = null;
-  }
-
-  private syncBaseSurf(): void {
-    if (!this.baseSurfSprite) return;
-    this.baseSurfSprite.setPosition(this.sprite.x, this.sprite.y + BASE_SURF_Y_OFFSET);
-    this.baseSurfSprite.setDepth(this.sprite.depth - 0.1);
-    const animKey = this.baseSurfAnimKeyOf(this.lastDirection);
-    if (this.baseSurfSprite.anims.currentAnim?.key !== animKey) {
-      this.baseSurfSprite.play(animKey);
-    }
-  }
-
   update(delta: number): void {
     this.pet?.update(delta);
-    if (this.baseSurfSprite) this.syncBaseSurf();
   }
 
   private syncPetSpeed(moveType?: string): void {
@@ -441,7 +393,6 @@ export class OtherPlayerObject extends BaseObject {
 
   override destroy(): void {
     this.stopMoveTween();
-    this.removeBaseSurf();
     this.pet?.destroy();
     this.pet = null;
     this.petOwnerSignature = null;

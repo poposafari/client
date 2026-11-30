@@ -6,6 +6,27 @@
       "down": "front",
       "left": "front",
       "right": "front"
-    }
+    },
+    "frameWidth": 32,
+    "frameHeight": 32,
+    "scale": 1.0,
+    "offsetY": 0.0,
+    "animFrames": 0,
+    "animFps": 0
+  },
+  "vehicle_0002": {
+    "comment": "파도타기",
+    "layers": {
+      "up": "back",
+      "down": "back",
+      "left": "back",
+      "right": "back"
+    },
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "scale": 0.533333,
+    "offsetY": 6.666667,
+    "animFrames": 4,
+    "animFps": 8
   }
 }

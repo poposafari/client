@@ -5,6 +5,7 @@ import type {
   CostumeView,
   EquipData,
   EquipSlotData,
+  VehicleMasterEntry,
 } from '@poposafari/types';
 import { assetUrlSafe } from '@poposafari/utils/asset-url';
 import { PALETTE_SWAP_PIPELINE_KEY, encodePaletteTint } from './palette-swap.pipeline';
@@ -23,6 +24,7 @@ export type CostumeTextureRequest = {
   costumeId: string;
   body: CostumeBody | null;
   hatVariant: boolean;
+  frame?: { frameWidth: number; frameHeight: number };
 };
 
 export function costumeFileName(
@@ -80,6 +82,20 @@ export function equipCostumeRequests(
       return COSTUME_VIEWS.map((view) => ({ view, costumeId: data.costumeId, body, hatVariant }));
     },
   );
+}
+
+export function vehicleTextureRequest(
+  view: CostumeView,
+  vehicleId: string,
+  entry: VehicleMasterEntry,
+): CostumeTextureRequest {
+  return {
+    view,
+    costumeId: vehicleId,
+    body: null,
+    hatVariant: false,
+    frame: { frameWidth: entry.frameWidth, frameHeight: entry.frameHeight },
+  };
 }
 
 export function applyCostumePalette(
@@ -150,7 +166,7 @@ export class CostumeTextures {
       };
       load.once(completeEvent, listeners.complete);
       load.on(Phaser.Loader.Events.FILE_LOAD_ERROR, listeners.error);
-      load.spritesheet(key, url, COSTUME_FRAME[req.view]);
+      load.spritesheet(key, url, req.frame ?? COSTUME_FRAME[req.view]);
     });
 
     this.pending.set(key, promise);

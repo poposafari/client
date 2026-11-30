@@ -108,9 +108,6 @@ const HOLD_THRESHOLD_MS = 120;
 const GRASS_STEP_HEARING_RANGE = 4;
 const STEP_SOUND_MIN_INTERVAL = 250;
 
-/** base_surf 스프라이트 Y 오프셋 (음수=화면 위로, 양수=화면 아래로) */
-const BASE_SURF_Y_OFFSET = +20;
-
 const SURF_BOB_AMPLITUDE = 2;
 const SURF_BOB_PERIOD_MS = 1100;
 
@@ -183,7 +180,6 @@ export class OverworldUi extends BaseUi {
   private talkActionPending = false;
 
   private nextJumpEndGoesToSurf = false;
-  private baseSurfSprite: Phaser.GameObjects.Sprite | null = null;
   /** 파도타기 진입 jump 도중에 user.activeSurfPokemonId 로 옮길 후보 id. */
   private pendingSurfPokemonId: number | null = null;
 
@@ -1107,63 +1103,12 @@ export class OverworldUi extends BaseUi {
     if (!this.player.jump(direction)) {
       this.nextJumpEndGoesToSurf = false;
       this.pendingSurfPokemonId = null;
-      this.removeBaseSurf();
       return false;
     }
     const speed = SPEED_BY_MOVEMENT_STATE[OverworldMovementState.JUMP] ?? 3;
     this.player.setBaseSpeed(speed);
     this.scene.getAudio().playEffect(SFX.JUMP);
     return true;
-  }
-
-  enterSurfWithBase(): boolean {
-    if (!this.player) return false;
-    const dir = this.player.getLastDirection();
-    const { dx, dy } = directionToDelta(dir);
-    const { x: px, y: py } = this.player.getTilePos();
-    this.spawnBaseSurfAt(px + dx * 2, py + dy * 2, dir);
-    return this.surf();
-  }
-
-  private spawnBaseSurfAt(tileX: number, tileY: number, direction: DIRECTION): void {
-    if (!this.worldContainer) return;
-    if (this.baseSurfSprite) {
-      this.baseSurfSprite.destroy();
-      this.baseSurfSprite = null;
-    }
-    const [px, py] = calcOverworldTilePos(tileX, tileY);
-    const sprite = this.scene.add
-      .sprite(px, py + BASE_SURF_Y_OFFSET, TEXTURE.BASE_SURF, 'base_surf-0')
-      .setOrigin(0.5, 1)
-      .setScale(1.6);
-    sprite.play(this.baseSurfAnimKey(direction));
-    this.worldContainer.add(sprite);
-    this.baseSurfSprite = sprite;
-  }
-
-  private baseSurfAnimKey(dir: DIRECTION): string {
-    switch (dir) {
-      case DIRECTION.UP:
-        return ANIMATION.BASE_SURF_UP;
-      case DIRECTION.LEFT:
-        return ANIMATION.BASE_SURF_LEFT;
-      case DIRECTION.RIGHT:
-        return ANIMATION.BASE_SURF_RIGHT;
-      case DIRECTION.DOWN:
-      default:
-        return ANIMATION.BASE_SURF_DOWN;
-    }
-  }
-
-  private syncBaseSurfWithPlayer(bobOffset = 0): void {
-    if (!this.baseSurfSprite || !this.player) return;
-    const groundPos = this.player.getSpritePos();
-    this.baseSurfSprite.setPosition(groundPos.x, groundPos.y + BASE_SURF_Y_OFFSET + bobOffset);
-    this.baseSurfSprite.setDepth(this.player.getSprite().depth - 0.1);
-    const animKey = this.baseSurfAnimKey(this.player.getLastDirection());
-    if (this.baseSurfSprite.anims.currentAnim?.key !== animKey) {
-      this.baseSurfSprite.play(animKey);
-    }
   }
 
   private tickSurfBobPhase(delta: number): number {
@@ -1175,12 +1120,6 @@ export class OverworldUi extends BaseUi {
     this.surfBobPhaseMs = (this.surfBobPhaseMs + delta) % SURF_BOB_PERIOD_MS;
     const t = (this.surfBobPhaseMs / SURF_BOB_PERIOD_MS) * Math.PI * 2;
     return Math.sin(t) * SURF_BOB_AMPLITUDE;
-  }
-
-  private removeBaseSurf(): void {
-    if (!this.baseSurfSprite) return;
-    this.baseSurfSprite.destroy();
-    this.baseSurfSprite = null;
   }
 
   private tryExitSurfByJump(dir: DIRECTION): boolean {
@@ -1385,15 +1324,6 @@ export class OverworldUi extends BaseUi {
 
     if (currentState === OverworldMovementState.RIDE && prev !== OverworldMovementState.RIDE) {
       this.scene.getAudio().playEffect(SFX.BICYCLE);
-    }
-
-    // 파도타기 종료(SURF/JUMP-from-surf → WALK/RUNNING/RIDE 등)에서 base_surf 제거.
-    if (
-      this.baseSurfSprite &&
-      currentState !== OverworldMovementState.SURF &&
-      currentState !== OverworldMovementState.JUMP
-    ) {
-      this.removeBaseSurf();
     }
 
     if (
@@ -1668,11 +1598,8 @@ export class OverworldUi extends BaseUi {
         if (surfPokemon) {
           user?.setActiveSurfPokemonId(surfPokemon.id);
         }
-        const dir = this.player.getLastDirection();
-        this.spawnBaseSurfAt(tileX, tileY, dir);
         this.player.refreshPosition();
-        this.player.setDirectionOnly(dir);
-        this.syncBaseSurfWithPlayer();
+        this.player.setDirectionOnly(this.player.getLastDirection());
       }
 
       if (this.mapConfig?.type === 'safari') {
@@ -1782,8 +1709,6 @@ export class OverworldUi extends BaseUi {
 
     this.unsubscribeParty?.();
     this.unsubscribeParty = null;
-
-    this.removeBaseSurf();
 
     this.pet?.destroy();
     this.pet = null;
@@ -2313,13 +2238,6 @@ export class OverworldUi extends BaseUi {
     this.tickMovingNpcs(delta);
 
     this.tickWildPokemons(delta);
-
-    if (
-      this.baseSurfSprite &&
-      this.scene.getUser()?.getOverworldMovementState() === OverworldMovementState.SURF
-    ) {
-      this.syncBaseSurfWithPlayer(surfBobOffset);
-    }
 
     this.sortWorldContainerByDepth();
 

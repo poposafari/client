@@ -175,7 +175,6 @@ export const enum TEXTURE {
   BALL_BURST_RING = 'ball_burst_ring',
   BALL_BURST_RAY = 'ball_burst_ray',
 
-  BASE_SURF = 'base_surf',
   OVERWORLD_FOOTPRINT_0 = 'overworld_footprint_0',
   OVERWORLD_FOOTPRINT_1 = 'overworld_footprint_1',
   OVERWORLD_FOOTPRINT_2 = 'overworld_footprint_2',
@@ -214,10 +213,6 @@ export const enum ANIMATION {
   MAP_CURSOR_SEL = 'map_cursor_sel_anim',
   MAP_PLAYER = 'map_player_anim',
   SEL = 'sel_anim',
-  BASE_SURF_DOWN = 'base_surf_down',
-  BASE_SURF_LEFT = 'base_surf_left',
-  BASE_SURF_RIGHT = 'base_surf_right',
-  BASE_SURF_UP = 'base_surf_up',
 }
 
 export const enum TILE {

@@ -51,3 +51,26 @@ export function ensureOverworldAvatarAnims(scene: Phaser.Scene, textureKey: stri
     });
   });
 }
+
+export function ensureDirectionLoopAnim(
+  scene: Phaser.Scene,
+  textureKey: string,
+  direction: AvatarDirection,
+  framesPerDirection: number,
+  fps: number,
+): string {
+  const key = `${textureKey}_loop_${direction}`;
+  if (!scene.anims.exists(key)) {
+    const start = DIRECTION_BLOCKS.indexOf(direction) * framesPerDirection;
+    scene.anims.create({
+      key,
+      frames: scene.anims.generateFrameNumbers(textureKey, {
+        start,
+        end: start + framesPerDirection - 1,
+      }),
+      frameRate: fps,
+      repeat: -1,
+    });
+  }
+  return key;
+}
