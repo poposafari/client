@@ -3,6 +3,7 @@ export type TranslationWardrobe = {
 };
 
 export const wardrobe: TranslationWardrobe = {
+  shape: 'Estilo',
   title: 'Armario',
   save: 'Cambiarse',
   cancel: 'Cancelar',

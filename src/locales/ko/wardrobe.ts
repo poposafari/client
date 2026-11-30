@@ -3,6 +3,7 @@ export type TranslationWardrobe = {
 };
 
 export const wardrobe: TranslationWardrobe = {
+  shape: '모양',
   title: '옷장',
   save: '갈아입기',
   cancel: '그만두기',

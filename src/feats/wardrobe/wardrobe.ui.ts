@@ -27,19 +27,24 @@ import {
 
 type ColorKey = 'colorA' | 'colorB';
 
-type SlotRow = {
-  shape: SelectBoxContainer;
-  colorA: SelectBoxContainer;
-  colorB: SelectBoxContainer;
+type SlotTab = {
+  window: GWindow;
+  label: GText;
+  cursor: GWindow;
 };
 
 export const NO_HAT = 'none';
 
-const ROW_PITCH = 145;
-const BOX_HEIGHT = 140;
-const SHAPE_BOX_WIDTH = 380;
-const COLOR_BOX_WIDTH = 300;
-const BOX_GAP = 10;
+const TAB_WIDTH = 260;
+const TAB_HEIGHT = 115;
+const TAB_PITCH = 130;
+const TAB_LEFT = -930;
+const TAB_SELECTED_TINT = 0xfff27a;
+const EDITOR_X = -270;
+const EDITOR_TOP = -230;
+const EDITOR_PITCH = 180;
+const BOX_WIDTH = 580;
+const BOX_HEIGHT = 150;
 const PREVIEW_WINDOW = 400;
 const PREVIEW_Y = -150;
 const BACK_PREVIEW_X = 330;
@@ -56,7 +61,15 @@ export class WardrobeUi extends BaseUi implements IInputHandler, IRefreshableLan
 
   private equip: EquipData;
 
-  private readonly rows = new Map<CostumeSlot, SlotRow>();
+  private readonly tabs = new Map<CostumeSlot, SlotTab>();
+
+  private currentSlot: CostumeSlot = COSTUME_SLOTS[0];
+
+  private shapeBox!: SelectBoxContainer;
+
+  private colorABox!: SelectBoxContainer;
+
+  private colorBBox!: SelectBoxContainer;
 
   private topTitle!: GText;
 
@@ -139,7 +152,12 @@ export class WardrobeUi extends BaseUi implements IInputHandler, IRefreshableLan
       16,
     );
     this.mainContainer.setY(+75);
-    this.mainContainer.add([mainWindow, this.createRows(), this.createRight()]);
+    this.mainContainer.add([
+      mainWindow,
+      this.createTabs(),
+      this.createEditor(),
+      this.createRight(),
+    ]);
 
     this.blocker = this.scene.add
       .rectangle(0, 0, width, height, 0x000000, 0)
@@ -149,39 +167,79 @@ export class WardrobeUi extends BaseUi implements IInputHandler, IRefreshableLan
 
     this.add([topContainer, this.mainContainer, this.blocker]);
 
-    this.refreshRows();
+    this.refreshTabs();
+    this.refreshEditor();
     this.refreshPreviews();
   }
 
-  private createRows(): GContainer {
+  private createTabs(): GContainer {
     const container = addContainer(this.scene, DEPTH.DEFAULT);
-    const createBox = (x: number, y: number, boxWidth: number, onChange: (id: string) => void) => {
+    const window = this.scene.getOption().getWindow();
+    COSTUME_SLOTS.forEach((slot, i) => {
+      const y = i * TAB_PITCH;
+      const tabWindow = addWindow(
+        this.scene,
+        window,
+        0,
+        y,
+        TAB_WIDTH,
+        TAB_HEIGHT,
+        3,
+        16,
+        16,
+        16,
+        16,
+      );
+      const cursor = addWindow(
+        this.scene,
+        TEXTURE.WINDOW_CURSOR,
+        0,
+        y,
+        TAB_WIDTH + 10,
+        TAB_HEIGHT + 10,
+        3,
+        16,
+        16,
+        16,
+        16,
+      );
+      const label = addText(
+        this.scene,
+        0,
+        y,
+        i18next.t(`costume:${slot}`),
+        55,
+        '100',
+        'center',
+        TEXTSTYLE.WHITE,
+        TEXTSHADOW.GRAY,
+      );
+      tabWindow
+        .setScrollFactor(0)
+        .setInteractive({ cursor: 'pointer' })
+        .on('pointerup', () => this.selectTab(slot));
+      container.add([tabWindow, label, cursor]);
+      this.tabs.set(slot, { window: tabWindow, label, cursor });
+    });
+
+    const tabsHeight = (COSTUME_SLOTS.length - 1) * TAB_PITCH;
+    container.setPosition(TAB_LEFT + TAB_WIDTH / 2, -tabsHeight / 2);
+    return container;
+  }
+
+  private createEditor(): GContainer {
+    const container = addContainer(this.scene, DEPTH.DEFAULT, EDITOR_X, EDITOR_TOP);
+    const createBox = (i: number, onChange: (id: string) => void) => {
       const box = new SelectBoxContainer(this.scene);
-      box.create(boxWidth, BOX_HEIGHT, '');
-      box.setPosition(x, y);
+      box.create(BOX_WIDTH, BOX_HEIGHT, '');
+      box.setPosition(0, i * EDITOR_PITCH);
       box.onChange = onChange;
       container.add(box);
       return box;
     };
-
-    const colorAX = SHAPE_BOX_WIDTH / 2 + BOX_GAP + COLOR_BOX_WIDTH / 2;
-    const colorBX = colorAX + COLOR_BOX_WIDTH + BOX_GAP;
-
-    COSTUME_SLOTS.forEach((slot, i) => {
-      const y = i * ROW_PITCH;
-      this.rows.set(slot, {
-        shape: createBox(0, y, SHAPE_BOX_WIDTH, (id) => this.changeShape(slot, id)),
-        colorA: createBox(colorAX, y, COLOR_BOX_WIDTH, (id) =>
-          this.changeColor(slot, 'colorA', id),
-        ),
-        colorB: createBox(colorBX, y, COLOR_BOX_WIDTH, (id) =>
-          this.changeColor(slot, 'colorB', id),
-        ),
-      });
-    });
-
-    const rowsHeight = (COSTUME_SLOTS.length - 1) * ROW_PITCH;
-    container.setPosition(-930 + SHAPE_BOX_WIDTH / 2, -rowsHeight / 2);
+    this.shapeBox = createBox(0, (id) => this.changeShape(this.currentSlot, id));
+    this.colorABox = createBox(1, (id) => this.changeColor(this.currentSlot, 'colorA', id));
+    this.colorBBox = createBox(2, (id) => this.changeColor(this.currentSlot, 'colorB', id));
     return container;
   }
 
@@ -264,7 +322,16 @@ export class WardrobeUi extends BaseUi implements IInputHandler, IRefreshableLan
   }
 
   onInput(_key: string, action: GameAction | null): void {
-    if (action === GameAction.CANCEL) this.finish(null);
+    if (action === GameAction.CANCEL) {
+      this.finish(null);
+      return;
+    }
+    if (action !== GameAction.UP && action !== GameAction.DOWN) return;
+    if (!this.resolver) return;
+    const index = COSTUME_SLOTS.indexOf(this.currentSlot);
+    const next = index + (action === GameAction.UP ? -1 : 1);
+    if (next < 0 || next >= COSTUME_SLOTS.length) return;
+    this.selectTab(COSTUME_SLOTS[next]);
   }
 
   waitForInput(): Promise<EquipData | null> {
@@ -282,7 +349,8 @@ export class WardrobeUi extends BaseUi implements IInputHandler, IRefreshableLan
 
   onRefreshLanguage(): void {
     this.topTitle.setText(i18next.t('wardrobe:title'));
-    this.refreshRows();
+    this.tabs.forEach((tab, slot) => tab.label.setText(i18next.t(`costume:${slot}`)));
+    this.refreshEditor();
   }
 
   private finish(equip: EquipData | null): void {
@@ -312,7 +380,7 @@ export class WardrobeUi extends BaseUi implements IInputHandler, IRefreshableLan
       if (!data) return;
       this.equip[slot] = data;
     }
-    this.refreshRow(slot);
+    this.refreshEditor();
     this.refreshPreviews();
   }
 
@@ -328,22 +396,34 @@ export class WardrobeUi extends BaseUi implements IInputHandler, IRefreshableLan
     this.refreshPreviews();
   }
 
-  private refreshRows(): void {
-    COSTUME_SLOTS.forEach((slot) => this.refreshRow(slot));
+  private selectTab(slot: CostumeSlot): void {
+    if (slot === this.currentSlot) return;
+    this.scene.getAudio().playEffect(SFX.CURSOR_0);
+    this.currentSlot = slot;
+    this.refreshTabs();
+    this.refreshEditor();
   }
 
-  private refreshRow(slot: CostumeSlot): void {
-    const row = this.rows.get(slot);
-    if (!row) return;
+  private refreshTabs(): void {
+    this.tabs.forEach((tab, slot) => {
+      const selected = slot === this.currentSlot;
+      tab.cursor.setVisible(selected);
+      if (selected) tab.label.setTint(TAB_SELECTED_TINT);
+      else tab.label.clearTint();
+    });
+  }
+
+  private refreshEditor(): void {
+    const slot = this.currentSlot;
     const data = this.equip[slot] ?? null;
     const ids = this.shapeIds(slot);
     const labels = ids.map((id) =>
       id === NO_HAT ? i18next.t('wardrobe:none') : i18next.t(`costume:${id}`),
     );
-    row.shape.setTitle(i18next.t(`costume:${slot}`));
-    row.shape.setOptionsWithIds(ids, labels, false, data?.costumeId ?? NO_HAT);
-    this.refreshColorBox(slot, row.colorA, data, 'colorA');
-    this.refreshColorBox(slot, row.colorB, data, 'colorB');
+    this.shapeBox.setTitle(i18next.t('wardrobe:shape'));
+    this.shapeBox.setOptionsWithIds(ids, labels, false, data?.costumeId ?? NO_HAT);
+    this.refreshColorBox(slot, this.colorABox, data, 'colorA');
+    this.refreshColorBox(slot, this.colorBBox, data, 'colorB');
   }
 
   private refreshColorBox(
@@ -357,10 +437,8 @@ export class WardrobeUi extends BaseUi implements IInputHandler, IRefreshableLan
     if (!selected || !data) return;
 
     const ramps = this.scene.getMasterData().getCostumeMaster(data.costumeId)?.ramps ?? 0;
-    let titleKey = ramps === 2 ? `costume:${key}` : 'costume:color';
-    if (slot === 'skin') titleKey = 'costume:skinColor';
     const colorIds = signupColorIds(this.scene.getMasterData(), slot);
-    box.setTitle(i18next.t(titleKey));
+    box.setTitle(i18next.t(ramps === 2 ? `costume:${key}` : 'costume:color'));
     box.setOptionsWithIds(
       colorIds,
       colorIds.map((id) => i18next.t(`costume:${id}`)),
