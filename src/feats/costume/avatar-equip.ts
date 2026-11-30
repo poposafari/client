@@ -24,6 +24,12 @@ export type SignupSlot = keyof SignupEquip;
 
 export const SIGNUP_SLOTS: readonly SignupSlot[] = ['skin', 'hair', 'top', 'bottom', 'bag'];
 
+export function genderOfSocket(value: string | undefined): UserGender | undefined {
+  if (value === '1') return 'male';
+  if (value === '2') return 'female';
+  return undefined;
+}
+
 export function bodyOfGender(gender: UserGender | undefined): CostumeBody {
   return gender === 'female' ? 'f' : 'm';
 }

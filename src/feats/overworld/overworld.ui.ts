@@ -1,5 +1,6 @@
 import { BaseUi } from '@poposafari/core';
 import type { MapConfig, ReactionStep } from '@poposafari/core/map.registry';
+import { genderOfSocket } from '@poposafari/feats/costume/avatar-equip';
 import { GameEvent, GameScene, type SafariWildInfo } from '@poposafari/scenes';
 import {
   ANIMATION,
@@ -1631,7 +1632,7 @@ export class OverworldUi extends BaseUi {
           const tileY = parseInt(u.y, 10) || 0;
           const other = new OtherPlayerObject(this.scene, tileX, tileY, {
             costume: u.costume,
-            gender: u.gender as 'male' | 'female' | undefined,
+            gender: genderOfSocket(u.gender),
             name: u.nickname || '',
           });
           other.getName().setText(u.nickname || '');
@@ -1802,7 +1803,7 @@ export class OverworldUi extends BaseUi {
     const tileY = parseInt(u.y, 10) || 0;
     const other = new OtherPlayerObject(this.scene, tileX, tileY, {
       costume: u.costume,
-      gender: u.gender as 'male' | 'female' | undefined,
+      gender: genderOfSocket(u.gender),
       name: u.nickname || '',
     });
     other.getName().setText(u.nickname || '');
