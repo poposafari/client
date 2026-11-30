@@ -1,4 +1,4 @@
-import { BagItem, EquipData, Location, UserPokemon, UserProfile } from './game';
+import { BagItem, EquipData, Location, SignupEquip, UserPokemon, UserProfile } from './game';
 
 export type LoginLocalUiInput = { username: string; password: string } | 'register';
 export type RegisterLocalUiInput = { username: string; password: string } | 'login';
@@ -223,17 +223,12 @@ export interface TownMapEntry {
 
 export interface CostumeEntry {
   costumeId: string;
-  isEquipped: boolean;
 }
 
 export interface CreateUserReq {
   nickname: string;
   gender: 'male' | 'female';
-  costume: {
-    skin: string;
-    hair: string;
-    outfit: string;
-  };
+  costume: SignupEquip;
 }
 
 // ── 사파리 먹이/도구 (POST /api/safari/wilds/:uid/feed|use) ──

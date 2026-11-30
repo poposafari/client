@@ -14,6 +14,8 @@ export class SelectBoxContainer extends Phaser.GameObjects.Container {
   private options: string[] = [];
   private optionIds: string[] = [];
   private currentIdx: number = 0;
+  private contentMaxWidth: number = 0;
+  private titleMaxWidth: number = 0;
 
   public onChange?: (selectedId: string) => void;
 
@@ -40,6 +42,10 @@ export class SelectBoxContainer extends Phaser.GameObjects.Container {
       16,
     );
 
+    const arrowX = width / 2 - 40;
+    this.contentMaxWidth = arrowX * 2 - 70;
+    this.titleMaxWidth = width - 50;
+
     this.title = addText(
       this.scene,
       0,
@@ -52,10 +58,12 @@ export class SelectBoxContainer extends Phaser.GameObjects.Container {
       TEXTSHADOW.GRAY,
     );
 
-    this.arrowLeft = addImage(this.scene, TEXTURE.CURSOR_WHITE, undefined, -180, 30)
+    this.arrowLeft = addImage(this.scene, TEXTURE.CURSOR_WHITE, undefined, -arrowX, 30)
       .setScale(2.4)
       .setFlipX(true);
-    this.arrowRight = addImage(this.scene, TEXTURE.CURSOR_WHITE, undefined, 180, 30).setScale(2.4);
+    this.arrowRight = addImage(this.scene, TEXTURE.CURSOR_WHITE, undefined, arrowX, 30).setScale(
+      2.4,
+    );
 
     this.contentText = addText(
       this.scene,
@@ -84,14 +92,19 @@ export class SelectBoxContainer extends Phaser.GameObjects.Container {
     }
   }
 
-  public setOptionsWithIds(ids: string[], texts: string[], triggerChange: boolean = false) {
+  public setOptionsWithIds(
+    ids: string[],
+    texts: string[],
+    triggerChange: boolean = false,
+    selectedId?: string | null,
+  ) {
     this.optionIds = ids;
     this.options = texts;
-    this.currentIdx = 0;
+    this.currentIdx = Math.max(0, selectedId ? ids.indexOf(selectedId) : 0);
     this.updateDisplay();
 
     if (triggerChange && this.options.length > 0 && this.onChange) {
-      this.onChange(this.optionIds[0]);
+      this.onChange(this.optionIds[this.currentIdx]);
     }
   }
 
@@ -125,7 +138,10 @@ export class SelectBoxContainer extends Phaser.GameObjects.Container {
       this.arrowRight.setTint(0x999999).disableInteractive();
     } else {
       const currentId = this.options[this.currentIdx];
-      this.contentText.setText(currentId);
+      this.contentText.setScale(1).setText(currentId);
+      if (this.contentText.width > this.contentMaxWidth) {
+        this.contentText.setScale(this.contentMaxWidth / this.contentText.width);
+      }
 
       const tint = this.options.length > 1 ? 0xffffff : 0x999999;
       this.arrowLeft.setTint(tint).setInteractive();
@@ -136,6 +152,18 @@ export class SelectBoxContainer extends Phaser.GameObjects.Container {
         this.arrowRight.disableInteractive();
       }
     }
+  }
+
+  public setTitle(strTitle: string) {
+    this.title.setScale(1).setText(strTitle);
+    if (this.title.width > this.titleMaxWidth) {
+      this.title.setScale(this.titleMaxWidth / this.title.width);
+    }
+  }
+
+  public setTexts(texts: string[]) {
+    this.options = texts;
+    this.updateDisplay();
   }
 
   public getSelectedId(): string | null {

@@ -223,17 +223,6 @@ export type PokemonData = {
   baseExp: number;
 };
 
-export type CostumeGenderData = {
-  outfits: string[];
-  hairs: string[][]; // [hairId, color1, color2, ...]
-};
-
-export type CostumeData = {
-  skin: string[];
-  male: CostumeGenderData;
-  female: CostumeGenderData;
-};
-
 export type CostumeSlot = 'skin' | 'hair' | 'top' | 'bottom' | 'bag' | 'hat';
 export type CostumeBody = 'm' | 'f';
 export type CostumeView = 'back' | 'overworld';
@@ -268,3 +257,5 @@ export type EquipSlotData = {
 };
 
 export type EquipData = Partial<Record<CostumeSlot, EquipSlotData>>;
+
+export type SignupEquip = Record<'skin' | 'hair' | 'top' | 'bottom' | 'bag', EquipSlotData>;

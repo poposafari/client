@@ -1,6 +1,4 @@
 import {
-  CostumeData,
-  CostumeGenderData,
   CostumeMasterEntry,
   ItemData,
   PaletteEntry,
@@ -1526,7 +1524,6 @@ export type MapMasterEntry = {
 export class MasterData {
   private _itemData: Record<string, ItemData> = {};
   private _pokemonData: Record<string, PokemonData> = {};
-  private _costumeData!: CostumeData;
   private _costumeMaster: Record<string, CostumeMasterEntry> = {};
   private _paletteData: Record<string, PaletteEntry> = {};
   private _paletteIds: string[] = [];
@@ -1604,6 +1601,10 @@ export class MasterData {
     return this._paletteIds.map((id) => this._paletteData[id]);
   }
 
+  getPaletteIdsOfGroup(group: PaletteEntry['group']): string[] {
+    return this._paletteIds.filter((id) => this._paletteData[id].group === group);
+  }
+
   getPaletteIndex(paletteId: string | null): number | null {
     if (!paletteId) return null;
     return this._paletteIndex.get(paletteId) ?? null;
@@ -1672,35 +1673,5 @@ export class MasterData {
 
   getPokemonDataKeys(): string[] {
     return Object.keys(this._pokemonData);
-  }
-
-  getCostumeData(key: 'skin'): string[];
-  getCostumeData(gender: 'male' | 'female', category: 'outfits'): string[];
-  getCostumeData(gender: 'male' | 'female', category: 'hairs'): string[];
-  getCostumeData(gender: 'male' | 'female', category: 'hair_colors', hairId: string): string[];
-  getCostumeData(
-    key: 'skin' | 'male' | 'female',
-    category?: 'outfits' | 'hairs' | 'hair_colors',
-    hairId?: string,
-  ): string[] {
-    if (key === 'skin') {
-      return this._costumeData.skin;
-    }
-
-    const genderData = this._costumeData[key] as CostumeGenderData;
-    if (category === 'outfits') {
-      return genderData.outfits;
-    }
-
-    if (category === 'hairs') {
-      return genderData.hairs.map((hairArray) => hairArray[0]);
-    }
-
-    if (category === 'hair_colors' && hairId) {
-      const hairArray = genderData.hairs.find((arr) => arr[0] === hairId);
-      return hairArray ? hairArray.slice(1) : [];
-    }
-
-    return [];
   }
 }

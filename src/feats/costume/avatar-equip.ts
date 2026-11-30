@@ -5,6 +5,7 @@ import type {
   CostumeSlot,
   EquipData,
   EquipSlotData,
+  SignupEquip,
   UserGender,
 } from '@poposafari/types';
 
@@ -18,6 +19,10 @@ export const COSTUME_SLOTS: readonly CostumeSlot[] = [
 ];
 
 const REQUIRED_SLOTS: readonly CostumeSlot[] = ['skin', 'hair', 'top', 'bottom'];
+
+export type SignupSlot = keyof SignupEquip;
+
+export const SIGNUP_SLOTS: readonly SignupSlot[] = ['skin', 'hair', 'top', 'bottom', 'bag'];
 
 export function bodyOfGender(gender: UserGender | undefined): CostumeBody {
   return gender === 'female' ? 'f' : 'm';
@@ -106,4 +111,55 @@ export function parseCostumeJson(
     console.warn('[AvatarEquip] costume fell back to defaults', { json, invalidSlots });
   }
   return equip;
+}
+
+export function signupCostumeIds(
+  master: MasterData,
+  slot: SignupSlot,
+  body: CostumeBody,
+): string[] {
+  return master
+    .getCostumeMasterIds()
+    .sort()
+    .filter((id) => {
+      const entry = master.getCostumeMaster(id);
+      return !!entry && entry.slot === slot && entry.isDefault && isWearable(entry, body);
+    });
+}
+
+export function signupColorIds(master: MasterData, slot: SignupSlot): string[] {
+  return master.getPaletteIdsOfGroup(slot === 'skin' ? 'skin' : 'dye');
+}
+
+function pickRandom<T>(list: readonly T[]): T | null {
+  return list.length > 0 ? list[Math.floor(Math.random() * list.length)] : null;
+}
+
+export function signupSlotWith(
+  master: MasterData,
+  slot: SignupSlot,
+  costumeId: string,
+  previous: EquipSlotData | null,
+): EquipSlotData | null {
+  const entry = master.getCostumeMaster(costumeId);
+  if (!entry) return null;
+  const colors = signupColorIds(master, slot);
+  const keep = (color: string | null | undefined): string | null =>
+    color && colors.includes(color) ? color : pickRandom(colors);
+  return {
+    costumeId,
+    colorA: entry.ramps >= 1 ? keep(previous?.colorA) : null,
+    colorB: entry.ramps === 2 ? keep(previous?.colorB) : null,
+  };
+}
+
+export function randomSignupEquip(master: MasterData, body: CostumeBody): SignupEquip | null {
+  const equip: Partial<SignupEquip> = {};
+  const complete = SIGNUP_SLOTS.every((slot) => {
+    const costumeId = pickRandom(signupCostumeIds(master, slot, body));
+    const data = costumeId ? signupSlotWith(master, slot, costumeId, null) : null;
+    if (data) equip[slot] = data;
+    return !!data;
+  });
+  return complete ? (equip as SignupEquip) : null;
 }

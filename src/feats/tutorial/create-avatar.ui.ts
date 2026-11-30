@@ -2,8 +2,11 @@ import i18next from '@poposafari/i18n';
 import { BaseUi, IInputHandler, IRefreshableLanguage } from '@poposafari/core';
 import { GameScene } from '@poposafari/scenes';
 import {
+  CostumeBody,
   CreateUserReq,
   DEPTH,
+  EquipSlotData,
+  SignupEquip,
   SFX,
   SYMBOL_FEMALE,
   SYMBOL_MALE,
@@ -19,13 +22,35 @@ import {
   addWindow,
   getSessionBackgroundKey,
   runShakeEffect,
-  toGenderCode,
   validateNickname,
 } from '@poposafari/utils';
 import { SelectBoxContainer } from '@poposafari/containers/box-select.container';
 import { ButtonContainer } from '@poposafari/containers/button.container';
 import InputText from 'phaser3-rex-plugins/plugins/inputtext';
 import { CostumePreview } from '@poposafari/containers/costume-preview.container';
+import {
+  SIGNUP_SLOTS,
+  SignupSlot,
+  bodyOfGender,
+  randomSignupEquip,
+  signupColorIds,
+  signupCostumeIds,
+  signupSlotWith,
+} from '@poposafari/feats/costume/avatar-equip';
+
+type ColorKey = 'colorA' | 'colorB';
+
+type SlotRow = {
+  shape: SelectBoxContainer;
+  colorA: SelectBoxContainer;
+  colorB: SelectBoxContainer;
+};
+
+const ROW_PITCH = 170;
+const BOX_HEIGHT = 160;
+const SHAPE_BOX_WIDTH = 380;
+const COLOR_BOX_WIDTH = 300;
+const BOX_GAP = 10;
 
 export class CreateAvatarUi extends BaseUi implements IInputHandler, IRefreshableLanguage {
   scene: GameScene;
@@ -40,12 +65,10 @@ export class CreateAvatarUi extends BaseUi implements IInputHandler, IRefreshabl
   private mainLeftContainer!: GContainer;
   private mainWindow!: GWindow;
 
-  private boxSkin!: SelectBoxContainer;
-  private boxHair!: SelectBoxContainer;
-  private boxHairColor!: SelectBoxContainer;
-  private boxOutfit!: SelectBoxContainer;
+  private rows = new Map<SignupSlot, SlotRow>();
 
   private currentGender: 'male' | 'female' = 'male';
+  private equip: SignupEquip | null = null;
 
   private mainRightContainer!: GContainer;
   private preview!: CostumePreview;
@@ -146,40 +169,33 @@ export class CreateAvatarUi extends BaseUi implements IInputHandler, IRefreshabl
   private createMainLeftLayout() {
     this.mainLeftContainer = addContainer(this.scene, DEPTH.DEFAULT);
 
-    const contentWidth = 500;
-    const contentHeight = 195;
-    const spacing = 10;
-
-    const createBox = (x: number, y: number, titleKey: string) => {
+    const createBox = (x: number, y: number, width: number, onChange: (id: string) => void) => {
       const box = new SelectBoxContainer(this.scene);
-      box.create(contentWidth, contentHeight, i18next.t(titleKey));
+      box.create(width, BOX_HEIGHT, '');
       box.setPosition(x, y);
+      box.onChange = onChange;
+      this.mainLeftContainer.add(box);
       return box;
     };
 
-    this.boxSkin = createBox(0, 0, 'costume:skin');
-    this.boxSkin.onChange = (skinId) => {
-      this.preview.updateAllSkin(skinId);
-    };
+    const colorAX = SHAPE_BOX_WIDTH / 2 + BOX_GAP + COLOR_BOX_WIDTH / 2;
+    const colorBX = colorAX + COLOR_BOX_WIDTH + BOX_GAP;
 
-    this.boxHair = createBox(0, contentHeight + spacing, 'costume:hair');
-    this.boxHair.onChange = (hairId) => {
-      this.updateHairColorList(hairId);
-      this.preview.updateAllHair(hairId);
-    };
+    SIGNUP_SLOTS.forEach((slot, i) => {
+      const y = i * ROW_PITCH;
+      this.rows.set(slot, {
+        shape: createBox(0, y, SHAPE_BOX_WIDTH, (id) => this.changeShape(slot, id)),
+        colorA: createBox(colorAX, y, COLOR_BOX_WIDTH, (id) =>
+          this.changeColor(slot, 'colorA', id),
+        ),
+        colorB: createBox(colorBX, y, COLOR_BOX_WIDTH, (id) =>
+          this.changeColor(slot, 'colorB', id),
+        ),
+      });
+    });
 
-    this.boxHairColor = createBox(0, (contentHeight + spacing) * 2, 'costume:hair_color');
-    this.boxHairColor.onChange = (colorId) => {
-      this.preview.updateAllHairColor(colorId);
-    };
-
-    this.boxOutfit = createBox(0, (contentHeight + spacing) * 3, 'costume:outfit');
-    this.boxOutfit.onChange = (outfitId) => {
-      this.preview.updateAllOutfit(outfitId);
-    };
-
-    this.mainLeftContainer.add([this.boxSkin, this.boxHair, this.boxHairColor, this.boxOutfit]);
-    this.mainLeftContainer.setPosition(-655, -310);
+    const rowsHeight = (SIGNUP_SLOTS.length - 1) * ROW_PITCH;
+    this.mainLeftContainer.setPosition(-930 + SHAPE_BOX_WIDTH / 2, -rowsHeight / 2);
   }
 
   private createMainRightLayout() {
@@ -189,20 +205,17 @@ export class CreateAvatarUi extends BaseUi implements IInputHandler, IRefreshabl
     this.createBtn = new ButtonContainer(this.scene);
 
     this.preview = new CostumePreview(this.scene);
-    this.preview.create(5, 6);
-    this.preview.setY(-180);
+    this.preview.setY(-235);
 
     this.femaleBtn.create(TEXTURE.WINDOW_0, 3, SYMBOL_FEMALE, 80, true, () => {
       this.updateGender('female');
       this.femaleBtn.updateCursor(true);
       this.maleBtn.updateCursor(false);
-      this.preview.updateGender('female');
     });
     this.maleBtn.create(TEXTURE.WINDOW_0, 3, SYMBOL_MALE, 80, true, () => {
       this.updateGender('male');
       this.maleBtn.updateCursor(true);
       this.femaleBtn.updateCursor(false);
-      this.preview.updateGender('male');
     });
     this.createBtn.create(TEXTURE.WINDOW_0, 2, i18next.t('etc:create'), 50, false, () => {
       this.validateAndSubmit();
@@ -211,7 +224,6 @@ export class CreateAvatarUi extends BaseUi implements IInputHandler, IRefreshabl
     this.maleBtn.setPosition(-80, +5);
     this.femaleBtn.setPosition(+80, +5);
     this.createBtn.setY(+360);
-    this.preview.updateGender('male');
 
     this.errorMsg = addText(
       this.scene,
@@ -273,36 +285,76 @@ export class CreateAvatarUi extends BaseUi implements IInputHandler, IRefreshabl
     });
   }
 
-  private updateGender(newGender: 'male' | 'female') {
-    if (this.currentGender === newGender && this.boxSkin.getSelectedId()) return;
-
-    this.currentGender = newGender;
-    const master = this.scene.getMasterData();
-
-    // skin
-    const skinIds = master.getCostumeData('skin');
-    const skinTexts = skinIds.map((id) => i18next.t(`costume:${id}`));
-    this.boxSkin.setOptionsWithIds(skinIds, skinTexts, true);
-
-    // outfits
-    const outfitIds = master.getCostumeData(newGender, 'outfits');
-    const outfitTexts = outfitIds.map((id) =>
-      i18next.t(`costume:${toGenderCode(newGender)}_${id}`),
-    );
-    this.boxOutfit.setOptionsWithIds(outfitIds, outfitTexts, true);
-
-    // hairs
-    const hairIds = master.getCostumeData(newGender, 'hairs');
-    const hairTexts = hairIds.map((id) => i18next.t(`costume:${toGenderCode(newGender)}_${id}`));
-    this.boxHair.setOptionsWithIds(hairIds, hairTexts, true);
+  private get avatarBody(): CostumeBody {
+    return bodyOfGender(this.currentGender);
   }
 
-  private updateHairColorList(hairId: string) {
-    const master = this.scene.getMasterData();
-    const colorIds = master.getCostumeData(this.currentGender, 'hair_colors', hairId);
-    const colorTexts = colorIds.map((id) => i18next.t(`costume:${id}`));
+  private updateGender(newGender: 'male' | 'female') {
+    if (this.currentGender === newGender && this.equip) return;
 
-    this.boxHairColor.setOptionsWithIds(colorIds, colorTexts, true);
+    this.currentGender = newGender;
+    this.equip = randomSignupEquip(this.scene.getMasterData(), this.avatarBody);
+    this.refreshRows();
+    this.refreshPreview();
+  }
+
+  private changeShape(slot: SignupSlot, costumeId: string) {
+    if (!this.equip) return;
+    const data = signupSlotWith(this.scene.getMasterData(), slot, costumeId, this.equip[slot]);
+    if (!data) return;
+    this.equip[slot] = data;
+    this.refreshRow(slot);
+    this.refreshPreview();
+  }
+
+  private changeColor(slot: SignupSlot, key: ColorKey, colorId: string) {
+    if (!this.equip) return;
+    this.equip[slot][key] = colorId;
+    this.refreshPreview();
+  }
+
+  private refreshRows() {
+    SIGNUP_SLOTS.forEach((slot) => this.refreshRow(slot));
+  }
+
+  private refreshRow(slot: SignupSlot) {
+    const row = this.rows.get(slot);
+    if (!row) return;
+    const data = this.equip?.[slot] ?? null;
+    const master = this.scene.getMasterData();
+
+    const shapeIds = signupCostumeIds(master, slot, this.avatarBody);
+    row.shape.setTitle(i18next.t(`costume:${slot}`));
+    row.shape.setOptionsWithIds(shapeIds, this.translateIds(shapeIds), false, data?.costumeId);
+
+    this.refreshColorBox(slot, row.colorA, data, 'colorA');
+    this.refreshColorBox(slot, row.colorB, data, 'colorB');
+  }
+
+  private refreshColorBox(
+    slot: SignupSlot,
+    box: SelectBoxContainer,
+    data: EquipSlotData | null,
+    key: ColorKey,
+  ) {
+    const selected = data?.[key] ?? null;
+    box.setVisible(!!selected);
+    if (!selected || !data) return;
+
+    const ramps = this.scene.getMasterData().getCostumeMaster(data.costumeId)?.ramps ?? 0;
+    let titleKey = ramps === 2 ? `costume:${key}` : 'costume:color';
+    if (slot === 'skin') titleKey = 'costume:skinColor';
+    const colorIds = signupColorIds(this.scene.getMasterData(), slot);
+    box.setTitle(i18next.t(titleKey));
+    box.setOptionsWithIds(colorIds, this.translateIds(colorIds), false, selected);
+  }
+
+  private translateIds(ids: string[]): string[] {
+    return ids.map((id) => i18next.t(`costume:${id}`));
+  }
+
+  private refreshPreview() {
+    if (this.equip) this.preview.setAvatar(this.avatarBody, this.equip);
   }
 
   async showGuideMsg() {
@@ -320,10 +372,6 @@ export class CreateAvatarUi extends BaseUi implements IInputHandler, IRefreshabl
     if (!this.inputResolver) return;
 
     const nickname = this.mainRightNicknameInput.text;
-    const skinId = this.boxSkin.getSelectedId();
-    const hairId = this.boxHair.getSelectedId();
-    const hairColorId = this.boxHairColor.getSelectedId();
-    const outfitId = this.boxOutfit.getSelectedId();
 
     const nicknameError = validateNickname(nickname);
     if (nicknameError) {
@@ -331,7 +379,7 @@ export class CreateAvatarUi extends BaseUi implements IInputHandler, IRefreshabl
       return;
     }
 
-    if (!skinId || !hairId || !hairColorId || !outfitId) {
+    if (!this.equip) {
       this.errorEffect(i18next.t('error:INVALID_COSTUME'));
       return;
     }
@@ -339,11 +387,7 @@ export class CreateAvatarUi extends BaseUi implements IInputHandler, IRefreshabl
     this.inputResolver({
       nickname: nickname,
       gender: this.currentGender,
-      costume: {
-        skin: skinId,
-        hair: `${hairId}_${hairColorId}`,
-        outfit: outfitId,
-      },
+      costume: structuredClone(this.equip),
     });
     this.inputResolver = null;
   }
@@ -352,6 +396,7 @@ export class CreateAvatarUi extends BaseUi implements IInputHandler, IRefreshabl
     this.topTitle.setText(i18next.t('etc:createAvatar'));
     this.errorMsg.setText(i18next.t('error:EMPTY_NICKNAME'));
     this.mainRightNicknameInput.placeholder = i18next.t('etc:enterYourNickname');
+    this.refreshRows();
   }
 
   show(): void {
