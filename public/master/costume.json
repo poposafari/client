@@ -1,18 +1,132 @@
 {
-  "skin": ["skin_0", "skin_1", "skin_2", "skin_3"],
-  "male": {
-    "outfits": ["outfit_0"],
-    "hairs": [
-      ["hair_0", "c0", "c1", "c2", "c3", "c4", "c5"],
-      ["hair_1", "c0", "c1", "c2", "c3", "c4", "c5"],
-      ["hair_2", "c0", "c1", "c2", "c3", "c4", "c5"]
-    ]
+  "skin_0001": {
+    "comment": "기본 피부",
+    "slot": "skin",
+    "body": "both",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": true,
+    "defaultA": "color_0001",
+    "defaultB": null
   },
-  "female": {
-    "outfits": ["outfit_0"],
-    "hairs": [
-      ["hair_0", "c0", "c1", "c2", "c3", "c4", "c5"],
-      ["hair_1", "c0", "c1", "c2", "c3", "c4", "c5"]
-    ]
+  "hair_0001": {
+    "comment": "남자 머리 1",
+    "slot": "hair",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": true,
+    "defaultA": "color_0005",
+    "defaultB": null
+  },
+  "hair_0002": {
+    "comment": "남자 머리 2",
+    "slot": "hair",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": true,
+    "defaultA": "color_0005",
+    "defaultB": null
+  },
+  "hair_0003": {
+    "comment": "남자 머리 3",
+    "slot": "hair",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": true,
+    "defaultA": "color_0005",
+    "defaultB": null
+  },
+  "hair_0004": {
+    "comment": "여자 머리 1",
+    "slot": "hair",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": true,
+    "defaultA": "color_0005",
+    "defaultB": null
+  },
+  "hair_0005": {
+    "comment": "여자 머리 2",
+    "slot": "hair",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": true,
+    "defaultA": "color_0005",
+    "defaultB": null
+  },
+  "top_0001": {
+    "comment": "빨간 점퍼",
+    "slot": "top",
+    "body": "m",
+    "ramps": 2,
+    "coversHair": false,
+    "isDefault": true,
+    "defaultA": "color_0011",
+    "defaultB": "color_0012"
+  },
+  "top_0002": {
+    "comment": "연두 상의",
+    "slot": "top",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": true,
+    "defaultA": "color_0023",
+    "defaultB": null
+  },
+  "bottom_0001": {
+    "comment": "남색 바지",
+    "slot": "bottom",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": true,
+    "defaultA": "color_0013",
+    "defaultB": null
+  },
+  "bottom_0002": {
+    "comment": "청회색 하의",
+    "slot": "bottom",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": true,
+    "defaultA": "color_0024",
+    "defaultB": null
+  },
+  "bag_0001": {
+    "comment": "사각 백팩",
+    "slot": "bag",
+    "body": "m",
+    "ramps": 2,
+    "coversHair": false,
+    "isDefault": true,
+    "defaultA": "color_0012",
+    "defaultB": "color_0014"
+  },
+  "bag_0002": {
+    "comment": "둥근 가방",
+    "slot": "bag",
+    "body": "f",
+    "ramps": 2,
+    "coversHair": false,
+    "isDefault": true,
+    "defaultA": "color_0012",
+    "defaultB": "color_0014"
+  },
+  "hat_0001": {
+    "comment": "캡 모자",
+    "slot": "hat",
+    "body": "both",
+    "ramps": 2,
+    "coversHair": true,
+    "isDefault": false,
+    "defaultA": "color_0012",
+    "defaultB": "color_0011"
   }
 }
