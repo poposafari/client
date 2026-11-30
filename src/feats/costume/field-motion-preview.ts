@@ -32,7 +32,8 @@ const BUTTON_GAP = 8;
 const BUTTON_MARGIN = 16;
 const ICON_SIZE = 34;
 const CURSOR_SIZE = 50;
-const LABEL_MARGIN = 22;
+const LABEL_MARGIN = 32;
+const AVATAR_OFFSET_Y = -10;
 const LABEL_SIZE = 36;
 const SELECTED_ALPHA = 1;
 const IDLE_ALPHA = 0.55;
@@ -105,7 +106,7 @@ export class FieldMotionPreview {
     this.motion = config.motion ?? 'idle';
     this.turnIndex = config.turnIndex ?? 0;
     this.container = addContainer(scene, DEPTH.DEFAULT);
-    this.holder = addContainer(scene, DEPTH.DEFAULT, config.x, config.y);
+    this.holder = addContainer(scene, DEPTH.DEFAULT, config.x, this.avatarY());
     this.label = addText(
       scene,
       config.x,
@@ -190,6 +191,10 @@ export class FieldMotionPreview {
     });
   }
 
+  private avatarY(): number {
+    return this.config.y + AVATAR_OFFSET_Y;
+  }
+
   private direction(): AvatarDirection {
     return TURN_DIRECTIONS[this.turnIndex];
   }
@@ -231,13 +236,14 @@ export class FieldMotionPreview {
   private applyBob(): void {
     this.bobTween?.remove();
     this.bobTween = null;
-    this.holder.y = this.config.y;
+    const baseY = this.avatarY();
+    this.holder.y = baseY;
     if (this.motion !== 'surf') return;
     const amplitude = (SURF_BOB_AMPLITUDE / PLAYER_SCALE) * this.config.scale;
-    this.holder.y = this.config.y - amplitude;
+    this.holder.y = baseY - amplitude;
     this.bobTween = this.scene.tweens.add({
       targets: this.holder,
-      y: this.config.y + amplitude,
+      y: baseY + amplitude,
       duration: SURF_BOB_PERIOD_MS / 2,
       ease: 'Sine.easeInOut',
       yoyo: true,
