@@ -200,7 +200,7 @@ export class OtherPlayerObject extends BaseObject {
       (this.pet as PetObject | null)?.followStep(targetX, targetY, toDIRECTION(dir));
     }
 
-    const targets: Phaser.GameObjects.GameObject[] = [
+    const moveTargets = (): Phaser.GameObjects.Sprite[] => [
       this.shadow,
       ...(this.avatar?.getSprites() ?? [this.sprite]),
     ];
@@ -218,7 +218,7 @@ export class OtherPlayerObject extends BaseObject {
           const linearY = startY + (py - startY) * progress;
           const arcY = -OtherPlayerObject.JUMP_ARC_HEIGHT * Math.sin(Math.PI * progress);
           const y = linearY + arcY;
-          for (const t of targets) (t as Phaser.GameObjects.Sprite).setPosition(linearX, y);
+          moveTargets().forEach((t) => t.setPosition(linearX, y));
           this.name.setPosition(linearX, y - this.nameOffsetY);
         },
         onComplete: () => {
@@ -234,12 +234,17 @@ export class OtherPlayerObject extends BaseObject {
       return;
     }
 
-    this.moveTween = this.scene.tweens.add({
-      targets,
-      x: px,
-      y: py,
+    const { x: fromX, y: fromY } = this.sprite;
+    this.moveTween = this.scene.tweens.addCounter({
+      from: 0,
+      to: 1,
       duration,
-      ease: Phaser.Math.Easing.Linear,
+      ease: 'Linear',
+      onUpdate: (tween) => {
+        const x = fromX + (px - fromX) * tween.progress;
+        const y = fromY + (py - fromY) * tween.progress;
+        moveTargets().forEach((t) => t.setPosition(x, y));
+      },
       onComplete: () => {
         this.setTilePos(targetX, targetY);
         this.setSpriteDepth(targetY);
