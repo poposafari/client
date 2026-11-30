@@ -1,7 +1,8 @@
+import i18next from '@poposafari/i18n';
 import { GameScene } from '@poposafari/scenes';
-import { DEPTH, SFX, TEXTURE } from '@poposafari/types';
+import { DEPTH, SFX, TEXTSHADOW, TEXTSTYLE, TEXTURE } from '@poposafari/types';
 import type { AvatarDirection, CostumeBody, EquipData } from '@poposafari/types';
-import { addContainer, addImage, addWindow } from '@poposafari/utils';
+import { addContainer, addImage, addText, addWindow } from '@poposafari/utils';
 import {
   MOVEMENT_SPEED,
   PLAYER_SCALE,
@@ -26,10 +27,13 @@ const MOTION_VEHICLE: Partial<Record<FieldMotion, string>> = {
   surf: SURF_VEHICLE_ID,
 };
 
-const BUTTON_SIZE = 56;
-const BUTTON_GAP = 6;
-const BUTTON_MARGIN = 14;
-const ICON_SIZE = 42;
+const BUTTON_SIZE = 48;
+const BUTTON_GAP = 8;
+const BUTTON_MARGIN = 16;
+const ICON_SIZE = 34;
+const CURSOR_SIZE = 50;
+const LABEL_MARGIN = 22;
+const LABEL_SIZE = 36;
 const SELECTED_ALPHA = 1;
 const IDLE_ALPHA = 0.55;
 
@@ -68,6 +72,8 @@ export class FieldMotionPreview {
 
   private readonly holder: GContainer;
 
+  private readonly label: GText;
+
   private readonly buttons = new Map<FieldMotion, MotionButton>();
 
   private layers: AvatarLayers | null = null;
@@ -100,7 +106,18 @@ export class FieldMotionPreview {
     this.turnIndex = config.turnIndex ?? 0;
     this.container = addContainer(scene, DEPTH.DEFAULT);
     this.holder = addContainer(scene, DEPTH.DEFAULT, config.x, config.y);
-    this.container.add(this.holder);
+    this.label = addText(
+      scene,
+      config.x,
+      config.y + config.windowSize / 2 - LABEL_MARGIN,
+      '',
+      LABEL_SIZE,
+      '100',
+      'center',
+      TEXTSTYLE.WHITE,
+      TEXTSHADOW.GRAY,
+    );
+    this.container.add([this.holder, this.label]);
     this.createButtons();
     this.buildLayers();
     this.turnTimer = scene.time.addEvent({
@@ -120,6 +137,10 @@ export class FieldMotionPreview {
 
   getTurnIndex(): number {
     return this.turnIndex;
+  }
+
+  refreshLanguage(): void {
+    this.label.setText(i18next.t(`wardrobe:motion_${this.motion}`));
   }
 
   setAvatar(body: CostumeBody, equip: EquipData): void {
@@ -175,6 +196,7 @@ export class FieldMotionPreview {
 
   private applyMotion(): void {
     this.refreshButtons();
+    this.refreshLanguage();
     this.layers?.setVehicle(MOTION_VEHICLE[this.motion] ?? null);
     this.stepTimer?.remove();
     this.stepTimer = null;
@@ -235,8 +257,8 @@ export class FieldMotionPreview {
         TEXTURE.WINDOW_CURSOR,
         bx,
         top,
-        BUTTON_SIZE + 6,
-        BUTTON_SIZE + 6,
+        CURSOR_SIZE,
+        CURSOR_SIZE,
         2,
         8,
         8,

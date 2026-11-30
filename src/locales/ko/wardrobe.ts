@@ -5,6 +5,11 @@ export type TranslationWardrobe = {
 export const wardrobe: TranslationWardrobe = {
   previewBattle: '배틀 모습',
   previewField: '필드 모습',
+  motion_idle: '가만히 있기',
+  motion_walk: '걷기',
+  motion_running: '뛰기',
+  motion_surf: '파도타기',
+  motion_ride: '자전거',
   shape: '모양',
   title: '옷장',
   save: '갈아입기',

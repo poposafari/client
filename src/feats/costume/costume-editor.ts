@@ -49,7 +49,7 @@ export const PREVIEW_Y = -150;
 export const BACK_PREVIEW_X = 290;
 export const FIELD_PREVIEW_X = 700;
 const BACK_PREVIEW_SCALE = 4.5;
-const FIELD_PREVIEW_SCALE = 9;
+const FIELD_PREVIEW_SCALE = 8;
 export const PREVIEW_TITLE_GAP = 40;
 export const PREVIEW_TITLE_SIZE = 55;
 
@@ -122,6 +122,7 @@ export class CostumeEditor {
     this.tabs.forEach((tab, slot) => tab.label.setText(i18next.t(`costume:${slot}`)));
     this.backTitle.setText(i18next.t('wardrobe:previewBattle'));
     this.fieldTitle.setText(i18next.t('wardrobe:previewField'));
+    this.fieldPreview.refreshLanguage();
     this.refreshBoxes();
   }
 

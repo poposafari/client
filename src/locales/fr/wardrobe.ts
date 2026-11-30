@@ -5,6 +5,11 @@ export type TranslationWardrobe = {
 export const wardrobe: TranslationWardrobe = {
   previewBattle: 'En combat',
   previewField: 'Sur le terrain',
+  motion_idle: 'Immobile',
+  motion_walk: 'Marche',
+  motion_running: 'Course',
+  motion_surf: 'Surf',
+  motion_ride: 'Vélo',
   shape: 'Style',
   title: 'Garde-robe',
   save: 'Se changer',

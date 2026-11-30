@@ -25,7 +25,7 @@ const PREVIEW_OFFSET_Y = -160;
 const PREVIEW_GAP = 10;
 const LIST_GAP = 20;
 const BACK_PREVIEW_SCALE = 4.2;
-const FIELD_PREVIEW_SCALE = 8.5;
+const FIELD_PREVIEW_SCALE = 8;
 
 function formatPrice(price: number): string {
   return `${MONEY_SYMBOL} ${price.toLocaleString()}`;
