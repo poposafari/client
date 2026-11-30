@@ -47,7 +47,7 @@ const ICONS: Record<Exclude<FieldMotion, 'surf'>, IconSpec> = {
 };
 
 type MotionButton = {
-  window: GWindow;
+  hit: Phaser.GameObjects.Zone;
   cursor: GWindow;
   icon: Phaser.GameObjects.Image | null;
 };
@@ -225,24 +225,11 @@ export class FieldMotionPreview {
 
   private createButtons(): void {
     const { x, y, windowSize } = this.config;
-    const window = this.scene.getOption().getWindow();
     const top = y - windowSize / 2 + BUTTON_MARGIN + BUTTON_SIZE / 2;
     const right = x + windowSize / 2 - BUTTON_MARGIN - BUTTON_SIZE / 2;
     FIELD_MOTIONS.forEach((motion, i) => {
       const bx = right - (FIELD_MOTIONS.length - 1 - i) * (BUTTON_SIZE + BUTTON_GAP);
-      const buttonWindow = addWindow(
-        this.scene,
-        window,
-        bx,
-        top,
-        BUTTON_SIZE,
-        BUTTON_SIZE,
-        2,
-        8,
-        8,
-        8,
-        8,
-      );
+      const hit = this.scene.add.zone(bx, top, BUTTON_SIZE, BUTTON_SIZE);
       const cursor = addWindow(
         this.scene,
         TEXTURE.WINDOW_CURSOR,
@@ -256,13 +243,13 @@ export class FieldMotionPreview {
         8,
         8,
       );
-      buttonWindow
+      hit
         .setScrollFactor(0)
         .setInteractive({ cursor: 'pointer' })
         .on('pointerup', () => this.onButton(motion));
       const icon = motion === 'surf' ? null : this.createIcon(ICONS[motion], bx, top);
-      this.container.add(icon ? [buttonWindow, icon, cursor] : [buttonWindow, cursor]);
-      this.buttons.set(motion, { window: buttonWindow, cursor, icon });
+      this.container.add(icon ? [hit, icon, cursor] : [hit, cursor]);
+      this.buttons.set(motion, { hit, cursor, icon });
       if (motion === 'surf') this.createSurfIcon(bx, top, cursor);
     });
   }
