@@ -1,6 +1,7 @@
 import {
   BoxMetaItem,
   CostumeEntry,
+  CostumeShopItem,
   GetMeRes,
   ItemBagItem,
   ItemCategory,
@@ -57,6 +58,7 @@ export class UserManager {
   private pokedex: PokedexEntry[] | null = null;
   private townMap: TownMapEntry[] | null = null;
   private costumeList: CostumeEntry[] | null = null;
+  private costumeShopItems: CostumeShopItem[] | null = null;
 
   private martItems = new Map<MartId, string[]>();
 
@@ -96,6 +98,7 @@ export class UserManager {
     this.pokedex = null;
     this.townMap = null;
     this.costumeList = null;
+    this.costumeShopItems = null;
     this.martItems.clear();
 
     this.pcBoxIndex = 0;
@@ -180,6 +183,10 @@ export class UserManager {
 
   getEquip(): GetMeRes['equip'] {
     return this.equip;
+  }
+
+  setEquip(equip: GetMeRes['equip']): void {
+    this.equip = equip;
   }
 
   getParty(): GetMeRes['party'] {
@@ -392,6 +399,19 @@ export class UserManager {
 
   getCostumeList(): CostumeEntry[] | null {
     return this.costumeList;
+  }
+
+  addOwnedCostume(costumeId: string): void {
+    if (!this.costumeList || this.costumeList.some((c) => c.costumeId === costumeId)) return;
+    this.costumeList = [...this.costumeList, { costumeId }];
+  }
+
+  getCostumeShopItems(): CostumeShopItem[] | null {
+    return this.costumeShopItems;
+  }
+
+  setCostumeShopItems(items: CostumeShopItem[]): void {
+    this.costumeShopItems = items;
   }
 
   setCostumeList(data: CostumeEntry[]): void {

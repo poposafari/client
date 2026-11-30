@@ -225,6 +225,20 @@ export interface CostumeEntry {
   costumeId: string;
 }
 
+export interface CostumeShopItem {
+  costumeId: string;
+  price: number;
+}
+
+export interface BuyCostumeRes {
+  costumeId: string;
+  money: number;
+}
+
+export interface SaveEquipRes {
+  equip: EquipData;
+}
+
 export interface CreateUserReq {
   nickname: string;
   gender: 'male' | 'female';

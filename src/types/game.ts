@@ -236,6 +236,7 @@ export type CostumeMasterEntry = {
   ramps: 0 | 1 | 2;
   coversHair: boolean;
   isDefault: boolean;
+  price: number | null;
   defaultA: string | null;
   defaultB: string | null;
   layers: Record<AvatarDirection, CostumeLayerZone>;

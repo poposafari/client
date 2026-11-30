@@ -1,13 +1,16 @@
 import axios, { AxiosError, AxiosInstance } from 'axios';
 import i18next from 'i18next';
-import { ApiError, ErrorCode } from '@poposafari/types';
+import { ApiError, ErrorCode, EquipData } from '@poposafari/types';
 import {
   CatchProCompleteRes,
   CatchProRerollRes,
   CatchProTalkRes,
   ChangePokemonFormRes,
   ClaimPokedexRewardsRes,
+  BuyCostumeRes,
   CostumeEntry,
+  CostumeShopItem,
+  SaveEquipRes,
   CreateUserReq,
   GameConnectRes,
   GetMeRes,
@@ -352,6 +355,24 @@ export class ApiManager {
 
   async getCostumeList(): Promise<CostumeEntry[] | null> {
     const res = await this.client.get<ApiResponse<CostumeEntry[]>>('/users/me/costumes');
+    return res.data.success ? res.data.data : null;
+  }
+
+  async getCostumeShopItems(): Promise<CostumeShopItem[] | null> {
+    const res =
+      await this.client.get<ApiResponse<{ items: CostumeShopItem[] }>>('/costume-shop/items');
+    return res.data.success ? res.data.data.items : null;
+  }
+
+  async buyCostume(costumeId: string): Promise<BuyCostumeRes | null> {
+    const res = await this.client.post<ApiResponse<BuyCostumeRes>>(
+      `/users/me/costumes/${costumeId}/buy`,
+    );
+    return res.data.success ? res.data.data : null;
+  }
+
+  async saveEquip(equip: EquipData): Promise<SaveEquipRes | null> {
+    const res = await this.client.put<ApiResponse<SaveEquipRes>>('/users/me/equip', equip);
     return res.data.success ? res.data.data : null;
   }
 
