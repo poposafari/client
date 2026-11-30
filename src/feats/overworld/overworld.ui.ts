@@ -22,6 +22,8 @@ import {
   directionToDelta,
   MAP_LAYER_SCALE_ZOOMED,
   MOVEMENT_SPEED,
+  SURF_BOB_AMPLITUDE,
+  SURF_BOB_PERIOD_MS,
   OVERWORLD_ZOOM,
 } from './overworld.constants';
 import { MapView } from './map-view';
@@ -109,9 +111,6 @@ const HOLD_THRESHOLD_MS = 120;
 
 const GRASS_STEP_HEARING_RANGE = 4;
 const STEP_SOUND_MIN_INTERVAL = 250;
-
-const SURF_BOB_AMPLITUDE = 2;
-const SURF_BOB_PERIOD_MS = 1100;
 
 /** 움직임 상태별 타일당 이동 속도 (MovableObject baseSpeed). 단일 소스는 MOVEMENT_SPEED. */
 const SPEED_BY_MOVEMENT_STATE = MOVEMENT_SPEED;

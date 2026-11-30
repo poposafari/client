@@ -13,6 +13,7 @@ import {
   directionToDelta,
   DIRECTION,
   MOVEMENT_SPEED,
+  PLAYER_SCALE,
 } from '../overworld.constants';
 import {
   getRideAnimationKey,
@@ -23,7 +24,6 @@ import {
 import type { IOverworldBlockingRef, IOverworldMapAdapter } from './movable.object';
 import { MovableObject } from './movable.object';
 
-const PLAYER_SCALE = 3;
 const SURF_Y_OFFSET = 0;
 
 function vehicleOfState(state: OverworldMovementState | undefined): string | null {

@@ -3,7 +3,6 @@ import { GameScene } from '@poposafari/scenes';
 import {
   CostumeBody,
   CostumeSlot,
-  CostumeView,
   DEPTH,
   EquipData,
   EquipSlotData,
@@ -15,6 +14,7 @@ import {
 import { addContainer, addText, addWindow } from '@poposafari/utils';
 import { SelectBoxContainer } from '@poposafari/containers/box-select.container';
 import { AvatarLayers } from './avatar-layers';
+import { FieldMotionPreview } from './field-motion-preview';
 import { signupColorIds, signupSlotWith } from './avatar-equip';
 
 type ColorKey = 'colorA' | 'colorB';
@@ -50,8 +50,6 @@ export const BACK_PREVIEW_X = 290;
 export const FIELD_PREVIEW_X = 700;
 const BACK_PREVIEW_SCALE = 4.5;
 const FIELD_PREVIEW_SCALE = 9;
-export const FIELD_TURN_FRAMES = [0, 4, 12, 8];
-export const FIELD_TURN_MS = 900;
 export const PREVIEW_TITLE_GAP = 40;
 export const PREVIEW_TITLE_SIZE = 55;
 
@@ -78,19 +76,13 @@ export class CostumeEditor {
 
   private backHolder!: GContainer;
 
-  private fieldHolder!: GContainer;
-
   private backTitle!: GText;
 
   private fieldTitle!: GText;
 
   private backPreview: AvatarLayers | null = null;
 
-  private fieldPreview: AvatarLayers | null = null;
-
-  private fieldTurn: Phaser.Time.TimerEvent | null = null;
-
-  private fieldTurnIndex = 0;
+  private fieldPreview!: FieldMotionPreview;
 
   constructor(
     private readonly scene: GameScene,
@@ -103,15 +95,7 @@ export class CostumeEditor {
     [this.currentSlot] = config.slots;
     this.container = addContainer(scene, DEPTH.DEFAULT);
     this.container.add([this.createTabs(), this.createBoxes(), this.createPreviews()]);
-    this.buildPreviews();
-    this.fieldTurn = scene.time.addEvent({
-      delay: FIELD_TURN_MS,
-      loop: true,
-      callback: () => {
-        this.fieldTurnIndex = (this.fieldTurnIndex + 1) % FIELD_TURN_FRAMES.length;
-        this.fieldPreview?.setFrame(FIELD_TURN_FRAMES[this.fieldTurnIndex]);
-      },
-    });
+    this.buildBackPreview();
     this.refreshTabs();
     this.refreshBoxes();
   }
@@ -123,7 +107,8 @@ export class CostumeEditor {
   setAvatar(body: CostumeBody, equip: EquipData): void {
     this.body = body;
     this.equip = structuredClone(equip);
-    this.buildPreviews();
+    this.buildBackPreview();
+    this.fieldPreview.setAvatar(body, this.equip);
     this.refreshBoxes();
   }
 
@@ -141,12 +126,9 @@ export class CostumeEditor {
   }
 
   destroy(): void {
-    this.fieldTurn?.remove();
-    this.fieldTurn = null;
     this.backPreview?.destroy();
     this.backPreview = null;
-    this.fieldPreview?.destroy();
-    this.fieldPreview = null;
+    this.fieldPreview.destroy();
     this.container.destroy();
   }
 
@@ -251,52 +233,43 @@ export class CostumeEditor {
     this.backTitle = title(BACK_PREVIEW_X, 'wardrobe:previewBattle');
     this.fieldTitle = title(FIELD_PREVIEW_X, 'wardrobe:previewField');
     this.backHolder = addContainer(this.scene, DEPTH.DEFAULT, BACK_PREVIEW_X, PREVIEW_Y);
-    this.fieldHolder = addContainer(this.scene, DEPTH.DEFAULT, FIELD_PREVIEW_X, PREVIEW_Y);
+    this.fieldPreview = new FieldMotionPreview(this.scene, {
+      x: FIELD_PREVIEW_X,
+      y: PREVIEW_Y,
+      windowSize: PREVIEW_WINDOW,
+      scale: FIELD_PREVIEW_SCALE,
+      body: this.body,
+      equip: this.equip,
+    });
     container.add([
       frame(BACK_PREVIEW_X),
       frame(FIELD_PREVIEW_X),
       this.backTitle,
       this.fieldTitle,
       this.backHolder,
-      this.fieldHolder,
+      this.fieldPreview.container,
     ]);
     return container;
   }
 
-  private buildPreviews(): void {
+  private buildBackPreview(): void {
     this.backPreview?.destroy();
-    this.fieldPreview?.destroy();
-    this.backPreview = this.createPreview('back', this.backHolder, BACK_PREVIEW_SCALE, 0);
-    this.fieldPreview = this.createPreview(
-      'overworld',
-      this.fieldHolder,
-      FIELD_PREVIEW_SCALE,
-      FIELD_TURN_FRAMES[this.fieldTurnIndex],
-    );
-  }
-
-  private createPreview(
-    view: CostumeView,
-    holder: GContainer,
-    scale: number,
-    frame: number,
-  ): AvatarLayers {
-    return new AvatarLayers(this.scene, {
-      view,
+    this.backPreview = new AvatarLayers(this.scene, {
+      view: 'back',
       body: this.body,
       equip: this.equip,
-      container: holder,
+      container: this.backHolder,
       x: 0,
       y: 0,
-      scale,
+      scale: BACK_PREVIEW_SCALE,
       originY: 0.5,
-      frame,
+      frame: 0,
     });
   }
 
   private refreshPreviews(): void {
     this.backPreview?.setEquip(this.equip);
-    this.fieldPreview?.setEquip(this.equip);
+    this.fieldPreview.setEquip(this.equip);
   }
 
   private selectTab(slot: CostumeSlot): void {

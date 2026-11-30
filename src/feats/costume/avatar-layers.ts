@@ -136,6 +136,22 @@ export class AvatarLayers {
     this.applyFrame(frameIndex, true);
   }
 
+  getLeaderTextureKey(): string {
+    return this.leader.texture.key;
+  }
+
+  playAnim(animKey: string): boolean {
+    if (this.destroyed || !this.scene.anims.exists(animKey)) return false;
+    this.leader.play(animKey);
+    return true;
+  }
+
+  stopAnim(frameIndex: number): void {
+    if (this.destroyed) return;
+    this.leader.anims.stop();
+    this.setFrame(frameIndex);
+  }
+
   setVehicle(vehicleId: string | null): void {
     if (vehicleId === this.vehicleId) return;
     const entry = vehicleId ? this.scene.getMasterData().getVehicleMaster(vehicleId) : null;

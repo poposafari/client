@@ -3,7 +3,9 @@ import { createSpriteAnimation } from '@poposafari/utils';
 
 const DIRECTION_BLOCKS: readonly AvatarDirection[] = ['down', 'left', 'right', 'up'];
 
-type Motion = 'walk' | 'running' | 'ride' | 'surf';
+export type AvatarMotion = 'walk' | 'running' | 'ride' | 'surf';
+
+type Motion = AvatarMotion;
 
 const MOTION_BASE: Record<Motion, number> = { walk: 0, running: 16, ride: 32, surf: 48 };
 
@@ -32,6 +34,19 @@ const MOTION_STEPS: Record<Motion, [number, number][]> = {
 
 export function frameDirection(frameIndex: number): AvatarDirection {
   return DIRECTION_BLOCKS[Math.floor(frameIndex / 4) % 4];
+}
+
+export function avatarAnimKey(
+  textureKey: string,
+  motion: AvatarMotion,
+  direction: AvatarDirection,
+  step: number,
+): string {
+  return `${textureKey}_${motion}_${direction}_${step % MOTION_STEPS[motion].length}`;
+}
+
+export function avatarStandFrame(direction: AvatarDirection): number {
+  return DIRECTION_BLOCKS.indexOf(direction) * 4;
 }
 
 export function ensureOverworldAvatarAnims(scene: Phaser.Scene, textureKey: string): void {

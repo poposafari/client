@@ -18,6 +18,12 @@ export const MOVEMENT_SPEED: Record<string, number> = {
   jump: 3,
 };
 
+export const PLAYER_SCALE = 3;
+
+export const SURF_BOB_AMPLITUDE = 2;
+
+export const SURF_BOB_PERIOD_MS = 1100;
+
 /** 오버월드 시각 줌 (Container scale, setZoom 대신 사용). */
 export const OVERWORLD_ZOOM = 1.6;
 /** 맵 레이어 시각 스케일: TilemapLayer는 Container scale을 따르지 않으므로 맵만 이 스케일로 그린다. */

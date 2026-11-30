@@ -686,6 +686,8 @@ export class LoadingPhase implements IGamePhase {
 
     this.scene.loadImage(TEXTURE.ICON_CHECK, 'ui/icons', 'icon_check');
     this.scene.loadImage(TEXTURE.ICON_RUNNING, 'ui/icons', 'icon_running');
+    this.scene.loadImage(TEXTURE.ICON_MOTION_IDLE, 'ui/icons', 'icon_motion_idle');
+    this.scene.loadImage(TEXTURE.ICON_MOTION_WALK, 'ui/icons', 'icon_motion_walk');
     this.scene.loadImage(TEXTURE.ICON_CANCEL, 'ui/icons', 'icon_cancel');
     this.scene.loadImage(TEXTURE.ICON_POKEDEX, 'ui/icons', 'icon_pokedex');
     this.scene.loadImage(TEXTURE.ICON_PC, 'ui/icons', 'icon_pc');

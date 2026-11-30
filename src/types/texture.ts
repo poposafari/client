@@ -86,6 +86,8 @@ export const enum TEXTURE {
 
   ICON_CHECK = 'icon_check',
   ICON_RUNNING = 'icon_running',
+  ICON_MOTION_IDLE = 'icon_motion_idle',
+  ICON_MOTION_WALK = 'icon_motion_walk',
   ICON_MENU = 'icon_menu',
   ICON_TALK = 'icon_talk',
   ICON_LOCATION = 'icon_location',

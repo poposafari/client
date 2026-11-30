@@ -2,19 +2,18 @@ import { IGamePhase } from '@poposafari/core';
 import { GameScene } from '@poposafari/scenes';
 import i18next from '@poposafari/i18n';
 import { DEPTH, IMenuItem, MONEY_SYMBOL, SFX, TEXTSHADOW, TEXTSTYLE } from '@poposafari/types';
-import type { CostumeShopItem, CostumeView, EquipData } from '@poposafari/types';
+import type { CostumeShopItem, EquipData } from '@poposafari/types';
 import { addContainer, addText, addWindow, showApiErrorAsTalk } from '@poposafari/utils';
 import { AvatarLayers } from '@poposafari/feats/costume/avatar-layers';
 import { bodyOfGender, normalizeEquip } from '@poposafari/feats/costume/avatar-equip';
+import { PREVIEW_TITLE_GAP, PREVIEW_TITLE_SIZE } from '@poposafari/feats/costume/costume-editor';
+import {
+  type FieldMotion,
+  FieldMotionPreview,
+} from '@poposafari/feats/costume/field-motion-preview';
 import { MenuUi } from '../menu/menu-ui';
 import { MenuListUi } from '../menu/menu-list.ui';
 import { loadOwnedCostumes } from './owned-costumes';
-import {
-  FIELD_TURN_FRAMES,
-  FIELD_TURN_MS,
-  PREVIEW_TITLE_GAP,
-  PREVIEW_TITLE_SIZE,
-} from '@poposafari/feats/costume/costume-editor';
 
 const YES_NO_ITEMS = () => [
   { key: 'yes', label: i18next.t('etc:yes') },
@@ -39,11 +38,13 @@ export class CostumeShopPhase implements IGamePhase {
 
   private preview: Phaser.GameObjects.Container | null = null;
 
-  private previewLayers: AvatarLayers[] = [];
+  private backLayers: AvatarLayers | null = null;
+
+  private fieldPreview: FieldMotionPreview | null = null;
+
+  private fieldMotion: FieldMotion = 'idle';
 
   private previewCostumeId: string | null = null;
-
-  private fieldTurn: Phaser.Time.TimerEvent | null = null;
 
   private fieldTurnIndex = 0;
 
@@ -221,7 +222,7 @@ export class CostumeShopPhase implements IGamePhase {
     );
     this.preview = container;
     this.previewCostumeId = costumeId;
-    const addPreview = (view: CostumeView, x: number, scale: number, titleKey: string) => {
+    const addFrame = (x: number, titleKey: string) => {
       container.add(
         addText(
           this.scene,
@@ -250,33 +251,34 @@ export class CostumeShopPhase implements IGamePhase {
           16,
         ),
       );
-      const holder = addContainer(this.scene, DEPTH.MESSAGE, x, 0);
-      container.add(holder);
-      const layers = new AvatarLayers(this.scene, {
-        view,
-        body,
-        equip,
-        container: holder,
-        x: 0,
-        y: 0,
-        scale,
-        originY: 0.5,
-        frame: view === 'overworld' ? FIELD_TURN_FRAMES[this.fieldTurnIndex] : 0,
-      });
-      this.previewLayers.push(layers);
-      return layers;
     };
     const half = (PREVIEW_SIZE + PREVIEW_GAP) / 2;
-    addPreview('back', -half, BACK_PREVIEW_SCALE, 'wardrobe:previewBattle');
-    const field = addPreview('overworld', half, FIELD_PREVIEW_SCALE, 'wardrobe:previewField');
-    this.fieldTurn = this.scene.time.addEvent({
-      delay: FIELD_TURN_MS,
-      loop: true,
-      callback: () => {
-        this.fieldTurnIndex = (this.fieldTurnIndex + 1) % FIELD_TURN_FRAMES.length;
-        field.setFrame(FIELD_TURN_FRAMES[this.fieldTurnIndex]);
-      },
+    addFrame(-half, 'wardrobe:previewBattle');
+    addFrame(half, 'wardrobe:previewField');
+    const backHolder = addContainer(this.scene, DEPTH.MESSAGE, -half, 0);
+    container.add(backHolder);
+    this.backLayers = new AvatarLayers(this.scene, {
+      view: 'back',
+      body,
+      equip,
+      container: backHolder,
+      x: 0,
+      y: 0,
+      scale: BACK_PREVIEW_SCALE,
+      originY: 0.5,
+      frame: 0,
     });
+    this.fieldPreview = new FieldMotionPreview(this.scene, {
+      x: half,
+      y: 0,
+      windowSize: PREVIEW_SIZE,
+      scale: FIELD_PREVIEW_SCALE,
+      body,
+      equip,
+      motion: this.fieldMotion,
+      turnIndex: this.fieldTurnIndex,
+    });
+    container.add(this.fieldPreview.container);
   }
 
   private previewCenterX(): number {
@@ -285,10 +287,14 @@ export class CostumeShopPhase implements IGamePhase {
   }
 
   private destroyPreview(): void {
-    this.fieldTurn?.remove();
-    this.fieldTurn = null;
-    this.previewLayers.forEach((layers) => layers.destroy());
-    this.previewLayers = [];
+    if (this.fieldPreview) {
+      this.fieldMotion = this.fieldPreview.getMotion();
+      this.fieldTurnIndex = this.fieldPreview.getTurnIndex();
+      this.fieldPreview.destroy();
+      this.fieldPreview = null;
+    }
+    this.backLayers?.destroy();
+    this.backLayers = null;
     this.preview?.destroy();
     this.preview = null;
     this.previewCostumeId = null;
