@@ -70,6 +70,8 @@ export const error: TranslationError = {
   CATCH_PRO_UNAVAILABLE: '지금은 의뢰를 바꿀 수 없다.',
   CATCH_PRO_WRONG_POKEMON: '의뢰한 포켓몬이 아니다.',
   CATCH_PRO_DAILY_LIMIT: '오늘은 의뢰를 더 끝낼 수 없다.',
+  COSTUME_NOT_FOR_SALE: '지금은 팔지 않는 옷입니다.',
+  COSTUME_ALREADY_OWNED: '이미 갖고 있는 옷입니다.',
   POKEMON_BOX_FULL: '포켓몬 박스가 가득 찼다!\n박스를 정리해 주세요.',
 
   // ===== Client validation =====

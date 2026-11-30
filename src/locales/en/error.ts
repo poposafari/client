@@ -69,6 +69,8 @@ export const error: TranslationError = {
   CATCH_PRO_UNAVAILABLE: 'The request cannot be swapped right now.',
   CATCH_PRO_WRONG_POKEMON: 'That is not the requested Pokémon.',
   CATCH_PRO_DAILY_LIMIT: 'You cannot finish any more requests today.',
+  COSTUME_NOT_FOR_SALE: 'That item is not for sale.',
+  COSTUME_ALREADY_OWNED: 'You already own that item.',
   POKEMON_BOX_FULL: 'Your Pokémon Box is full!\nPlease organize your boxes.',
 
   // ===== Client validation =====

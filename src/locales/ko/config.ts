@@ -1,5 +1,6 @@
 import { ability } from './ability';
 import { alcremieForm } from './alcremie-form';
+import { wardrobe } from './wardrobe';
 import { bag } from './bag';
 import { battle } from './battle';
 import { costume } from './costume';
@@ -25,6 +26,7 @@ import { trainer } from './trainer';
 export const koConfig = {
   ability: ability,
   alcremieForm: alcremieForm,
+  wardrobe: wardrobe,
   bag: bag,
   battle: battle,
   costume: costume,

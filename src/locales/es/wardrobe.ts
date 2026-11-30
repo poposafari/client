@@ -1,0 +1,21 @@
+export type TranslationWardrobe = {
+  [key: string]: string;
+};
+
+export const wardrobe: TranslationWardrobe = {
+  title: 'Armario',
+  save: 'Cambiarse',
+  cancel: 'Cancelar',
+  none: 'Ninguno',
+  greeting: 'Este es el armario.\n¡Cámbiate con la ropa que tengas!',
+  saved: '¡Te has puesto tu nuevo conjunto!',
+  shopGreeting: '¡Bienvenido a la boutique!\n¿Qué te gustaría ver?',
+  shopAnythingElse: '¿Quieres ver algo más?',
+  shopEmpty: 'Ahora mismo no tenemos nada a la venta.',
+  shopOwned: 'Tuyo',
+  shopConfirm: '¿Comprar {{name}} por {{price}}?',
+  shopAlreadyOwned: 'Ya tienes esa prenda.',
+  shopNotEnoughMoney: 'No tienes dinero suficiente.',
+  shopThanks: '¡Gracias!\nEl dependiente del armario de al lado te ayudará a cambiarte.',
+  shopFarewell: '¡Vuelve pronto!',
+};

@@ -133,7 +133,36 @@ export function signupCostumeIds(
     });
 }
 
-export function signupColorIds(master: MasterData, slot: SignupSlot): string[] {
+export function wardrobeCostumeIds(
+  master: MasterData,
+  slot: CostumeSlot,
+  body: CostumeBody,
+  owned: ReadonlySet<string>,
+): string[] {
+  return master
+    .getCostumeMasterIds()
+    .sort()
+    .filter((id) => {
+      const entry = master.getCostumeMaster(id);
+      return (
+        !!entry &&
+        entry.slot === slot &&
+        (entry.isDefault || owned.has(id)) &&
+        isWearable(entry, body)
+      );
+    });
+}
+
+export function sameEquip(a: EquipData, b: EquipData): boolean {
+  return COSTUME_SLOTS.every((slot) => {
+    const x = a[slot];
+    const y = b[slot];
+    if (!x || !y) return !x && !y;
+    return x.costumeId === y.costumeId && x.colorA === y.colorA && x.colorB === y.colorB;
+  });
+}
+
+export function signupColorIds(master: MasterData, slot: CostumeSlot): string[] {
   return master.getPaletteIdsOfGroup(slot === 'skin' ? 'skin' : 'dye');
 }
 
@@ -143,7 +172,7 @@ function pickRandom<T>(list: readonly T[]): T | null {
 
 export function signupSlotWith(
   master: MasterData,
-  slot: SignupSlot,
+  slot: CostumeSlot,
   costumeId: string,
   previous: EquipSlotData | null,
 ): EquipSlotData | null {

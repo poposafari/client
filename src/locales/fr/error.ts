@@ -69,6 +69,8 @@ export const error: TranslationError = {
   CATCH_PRO_UNAVAILABLE: 'Impossible de changer la demande pour le moment.',
   CATCH_PRO_WRONG_POKEMON: "Ce n'est pas le Pokémon demandé.",
   CATCH_PRO_DAILY_LIMIT: "Vous ne pouvez plus terminer de demande aujourd'hui.",
+  COSTUME_NOT_FOR_SALE: "Cet article n'est pas en vente.",
+  COSTUME_ALREADY_OWNED: 'Vous avez déjà cet article.',
   POKEMON_BOX_FULL: 'Votre Boîte Pokémon est pleine !\nVeuillez réorganiser vos boîtes.',
 
   // ===== Client validation =====

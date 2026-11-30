@@ -69,6 +69,8 @@ export const error: TranslationError = {
   CATCH_PRO_UNAVAILABLE: 'Ahora mismo no se puede cambiar el encargo.',
   CATCH_PRO_WRONG_POKEMON: 'Ese no es el Pokémon del encargo.',
   CATCH_PRO_DAILY_LIMIT: 'Hoy no puedes completar más encargos.',
+  COSTUME_NOT_FOR_SALE: 'Esa prenda no está a la venta.',
+  COSTUME_ALREADY_OWNED: 'Ya tienes esa prenda.',
   POKEMON_BOX_FULL: '¡Tu caja de Pokémon está llena!\nOrganiza tus cajas.',
 
   // ===== Client validation =====

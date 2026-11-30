@@ -71,6 +71,8 @@ export const error: TranslationError = {
   CATCH_PRO_UNAVAILABLE: 'いまは　いらいを　とりかえられません。',
   CATCH_PRO_WRONG_POKEMON: 'いらいされた　ポケモンでは　ありません。',
   CATCH_PRO_DAILY_LIMIT: 'きょうは　これいじょう　いらいを　おえられません。',
+  COSTUME_NOT_FOR_SALE: 'その ふくは うっていません。',
+  COSTUME_ALREADY_OWNED: 'その ふくは もう もっています。',
   POKEMON_BOX_FULL: 'ポケモンボックスが いっぱいだ！\nボックスを せいりしてください。',
 
   // ===== Client validation =====
