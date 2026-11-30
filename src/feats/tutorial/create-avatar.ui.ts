@@ -342,10 +342,15 @@ export class CreateAvatarUi extends BaseUi implements IInputHandler, IRefreshabl
     if (!selected || !data) return;
 
     const ramps = this.scene.getMasterData().getCostumeMaster(data.costumeId)?.ramps ?? 0;
-    let titleKey = ramps === 2 ? `costume:${key}` : 'costume:color';
-    if (slot === 'skin') titleKey = 'costume:skinColor';
+    let title = i18next.t('costume:color');
+    if (ramps === 2) {
+      title = i18next.t(`costume:${data.costumeId}_${key}`, {
+        defaultValue: i18next.t(`costume:${key}`),
+      });
+    }
+    if (slot === 'skin') title = i18next.t('costume:skinColor');
     const colorIds = signupColorIds(this.scene.getMasterData(), slot);
-    box.setTitle(i18next.t(titleKey));
+    box.setTitle(title);
     box.setOptionsWithIds(colorIds, this.translateIds(colorIds), false, selected);
   }
 

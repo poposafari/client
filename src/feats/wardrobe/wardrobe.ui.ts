@@ -438,7 +438,13 @@ export class WardrobeUi extends BaseUi implements IInputHandler, IRefreshableLan
 
     const ramps = this.scene.getMasterData().getCostumeMaster(data.costumeId)?.ramps ?? 0;
     const colorIds = signupColorIds(this.scene.getMasterData(), slot);
-    box.setTitle(i18next.t(ramps === 2 ? `costume:${key}` : 'costume:color'));
+    box.setTitle(
+      ramps === 2
+        ? i18next.t(`costume:${data.costumeId}_${key}`, {
+            defaultValue: i18next.t(`costume:${key}`),
+          })
+        : i18next.t('costume:color'),
+    );
     box.setOptionsWithIds(
       colorIds,
       colorIds.map((id) => i18next.t(`costume:${id}`)),
