@@ -18,8 +18,8 @@ const YES_NO_ITEMS = () => [
 
 const PREVIEW_SIZE = 380;
 const PREVIEW_OFFSET_Y = -160;
-const BACK_PREVIEW_X = -320;
-const FIELD_PREVIEW_X = 80;
+const PREVIEW_GAP = 10;
+const LIST_GAP = 20;
 const BACK_PREVIEW_SCALE = 4.2;
 const FIELD_PREVIEW_SCALE = 8.5;
 
@@ -207,11 +207,11 @@ export class CostumeShopPhase implements IGamePhase {
       ...normalizeEquip(this.scene.getMasterData(), user.getEquip(), body).equip,
       [entry.slot]: { costumeId, colorA: entry.defaultA, colorB: entry.defaultB },
     };
-    const { width, height } = this.scene.scale;
+    const { height } = this.scene.scale;
     const container = addContainer(
       this.scene,
       DEPTH.MESSAGE,
-      width / 2,
+      this.previewCenterX(),
       height / 2 + PREVIEW_OFFSET_Y,
     );
     this.preview = container;
@@ -248,8 +248,9 @@ export class CostumeShopPhase implements IGamePhase {
       this.previewLayers.push(layers);
       return layers;
     };
-    addPreview('back', BACK_PREVIEW_X, BACK_PREVIEW_SCALE);
-    const field = addPreview('overworld', FIELD_PREVIEW_X, FIELD_PREVIEW_SCALE);
+    const half = (PREVIEW_SIZE + PREVIEW_GAP) / 2;
+    addPreview('back', -half, BACK_PREVIEW_SCALE);
+    const field = addPreview('overworld', half, FIELD_PREVIEW_SCALE);
     this.fieldTurn = this.scene.time.addEvent({
       delay: FIELD_TURN_MS,
       loop: true,
@@ -258,6 +259,11 @@ export class CostumeShopPhase implements IGamePhase {
         field.setFrame(FIELD_TURN_FRAMES[this.fieldTurnIndex]);
       },
     });
+  }
+
+  private previewCenterX(): number {
+    const listLeft = this.listUi?.getBounds().left ?? this.scene.scale.width;
+    return listLeft - LIST_GAP - PREVIEW_SIZE - PREVIEW_GAP / 2;
   }
 
   private destroyPreview(): void {
