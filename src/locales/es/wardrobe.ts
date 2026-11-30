@@ -3,6 +3,8 @@ export type TranslationWardrobe = {
 };
 
 export const wardrobe: TranslationWardrobe = {
+  previewBattle: 'En combate',
+  previewField: 'En el campo',
   shape: 'Estilo',
   title: 'Armario',
   save: 'Cambiarse',

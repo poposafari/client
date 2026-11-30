@@ -1,15 +1,20 @@
 import { IGamePhase } from '@poposafari/core';
 import { GameScene } from '@poposafari/scenes';
 import i18next from '@poposafari/i18n';
-import { DEPTH, IMenuItem, MONEY_SYMBOL, SFX } from '@poposafari/types';
+import { DEPTH, IMenuItem, MONEY_SYMBOL, SFX, TEXTSHADOW, TEXTSTYLE } from '@poposafari/types';
 import type { CostumeShopItem, CostumeView, EquipData } from '@poposafari/types';
-import { addContainer, addWindow, showApiErrorAsTalk } from '@poposafari/utils';
+import { addContainer, addText, addWindow, showApiErrorAsTalk } from '@poposafari/utils';
 import { AvatarLayers } from '@poposafari/feats/costume/avatar-layers';
 import { bodyOfGender, normalizeEquip } from '@poposafari/feats/costume/avatar-equip';
 import { MenuUi } from '../menu/menu-ui';
 import { MenuListUi } from '../menu/menu-list.ui';
 import { loadOwnedCostumes } from './owned-costumes';
-import { FIELD_TURN_FRAMES, FIELD_TURN_MS } from './wardrobe.ui';
+import {
+  FIELD_TURN_FRAMES,
+  FIELD_TURN_MS,
+  PREVIEW_TITLE_GAP,
+  PREVIEW_TITLE_SIZE,
+} from './wardrobe.ui';
 
 const YES_NO_ITEMS = () => [
   { key: 'yes', label: i18next.t('etc:yes') },
@@ -216,7 +221,20 @@ export class CostumeShopPhase implements IGamePhase {
     );
     this.preview = container;
     this.previewCostumeId = costumeId;
-    const addPreview = (view: CostumeView, x: number, scale: number) => {
+    const addPreview = (view: CostumeView, x: number, scale: number, titleKey: string) => {
+      container.add(
+        addText(
+          this.scene,
+          x,
+          -PREVIEW_SIZE / 2 - PREVIEW_TITLE_GAP,
+          i18next.t(titleKey),
+          PREVIEW_TITLE_SIZE,
+          '100',
+          'center',
+          TEXTSTYLE.YELLOW,
+          TEXTSHADOW.GRAY,
+        ),
+      );
       container.add(
         addWindow(
           this.scene,
@@ -249,8 +267,8 @@ export class CostumeShopPhase implements IGamePhase {
       return layers;
     };
     const half = (PREVIEW_SIZE + PREVIEW_GAP) / 2;
-    addPreview('back', -half, BACK_PREVIEW_SCALE);
-    const field = addPreview('overworld', half, FIELD_PREVIEW_SCALE);
+    addPreview('back', -half, BACK_PREVIEW_SCALE, 'wardrobe:previewBattle');
+    const field = addPreview('overworld', half, FIELD_PREVIEW_SCALE, 'wardrobe:previewField');
     this.fieldTurn = this.scene.time.addEvent({
       delay: FIELD_TURN_MS,
       loop: true,

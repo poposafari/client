@@ -53,6 +53,8 @@ const BACK_PREVIEW_SCALE = 4.5;
 const FIELD_PREVIEW_SCALE = 9;
 export const FIELD_TURN_FRAMES = [0, 4, 12, 8];
 export const FIELD_TURN_MS = 900;
+export const PREVIEW_TITLE_GAP = 40;
+export const PREVIEW_TITLE_SIZE = 55;
 
 export class WardrobeUi extends BaseUi implements IInputHandler, IRefreshableLanguage {
   scene: GameScene;
@@ -90,6 +92,10 @@ export class WardrobeUi extends BaseUi implements IInputHandler, IRefreshableLan
   private fieldTurn: Phaser.Time.TimerEvent | null = null;
 
   private fieldTurnIndex = 0;
+
+  private backTitle!: GText;
+
+  private fieldTitle!: GText;
 
   constructor(
     scene: GameScene,
@@ -261,7 +267,28 @@ export class WardrobeUi extends BaseUi implements IInputHandler, IRefreshableLan
       );
     const backHolder = addContainer(this.scene, DEPTH.DEFAULT, BACK_PREVIEW_X, PREVIEW_Y);
     const fieldHolder = addContainer(this.scene, DEPTH.DEFAULT, FIELD_PREVIEW_X, PREVIEW_Y);
-    container.add([frame(BACK_PREVIEW_X), frame(FIELD_PREVIEW_X), backHolder, fieldHolder]);
+    const title = (x: number, key: string) =>
+      addText(
+        this.scene,
+        x,
+        PREVIEW_Y - PREVIEW_WINDOW / 2 - PREVIEW_TITLE_GAP,
+        i18next.t(key),
+        PREVIEW_TITLE_SIZE,
+        '100',
+        'center',
+        TEXTSTYLE.YELLOW,
+        TEXTSHADOW.GRAY,
+      );
+    this.backTitle = title(BACK_PREVIEW_X, 'wardrobe:previewBattle');
+    this.fieldTitle = title(FIELD_PREVIEW_X, 'wardrobe:previewField');
+    container.add([
+      frame(BACK_PREVIEW_X),
+      frame(FIELD_PREVIEW_X),
+      this.backTitle,
+      this.fieldTitle,
+      backHolder,
+      fieldHolder,
+    ]);
 
     this.backPreview = this.createPreview('back', backHolder, BACK_PREVIEW_SCALE, 0);
     this.fieldPreview = this.createPreview('overworld', fieldHolder, FIELD_PREVIEW_SCALE, 0);
@@ -349,6 +376,8 @@ export class WardrobeUi extends BaseUi implements IInputHandler, IRefreshableLan
 
   onRefreshLanguage(): void {
     this.topTitle.setText(i18next.t('wardrobe:title'));
+    this.backTitle.setText(i18next.t('wardrobe:previewBattle'));
+    this.fieldTitle.setText(i18next.t('wardrobe:previewField'));
     this.tabs.forEach((tab, slot) => tab.label.setText(i18next.t(`costume:${slot}`)));
     this.refreshEditor();
   }
