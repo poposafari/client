@@ -1,4 +1,4 @@
-import { BagItem, CurrentUserCostume, Location, UserPokemon, UserProfile } from './game';
+import { BagItem, CurrentUserCostume, EquipData, Location, UserPokemon, UserProfile } from './game';
 
 export type LoginLocalUiInput = { username: string; password: string } | 'register';
 export type RegisterLocalUiInput = { username: string; password: string } | 'login';
@@ -48,6 +48,7 @@ export interface GetMeRes {
     trainer: TrainerProgress;
   };
   equippedCostumes: { costumeId: string }[];
+  equip: EquipData;
   party: {
     id: number;
     pokedexId: string;

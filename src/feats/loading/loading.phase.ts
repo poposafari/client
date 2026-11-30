@@ -1,13 +1,10 @@
 import { IGamePhase } from '@poposafari/core';
 import { GameScene } from '@poposafari/scenes';
-import type { CostumeData } from '@poposafari/types';
 import { ANIMATION, BGM, DEPTH, MAP, PC_BG_CNT, SFX, TEXTURE, TILE } from '@poposafari/types';
-import {
-  createAnimationFromFrameNames,
-  createSpriteAnimation,
-  getSpriteAnimationFrames,
-} from '@poposafari/utils';
+import { createAnimationFromFrameNames, createSpriteAnimation } from '@poposafari/utils';
 import { LoadingUi } from './loading.ui';
+import { defaultCostumeRequests } from '../costume/costume-textures';
+import { registerPaletteSwapPipeline } from '../costume/palette-swap.pipeline';
 import { WelcomePhase } from '../welcome/welcome.phase';
 import {
   p001Config,
@@ -96,12 +93,6 @@ const MAX_DOOR = 19;
 const MAX_NPC_1 = 1;
 const SPECIAL_NPC_1_INDICES = new Set<number>([0]);
 
-/** id like "skin_0" | "outfit_0" | "hair_0" -> numeric suffix "0" */
-function idToSuffix(id: string): string {
-  const match = id.match(/\d+/);
-  return match ? match[0] : id;
-}
-
 export class LoadingPhase implements IGamePhase {
   private ui!: LoadingUi;
 
@@ -144,6 +135,7 @@ export class LoadingPhase implements IGamePhase {
     const item = this.scene.cache.json.get('item');
     const pokemon = this.scene.cache.json.get('pokemon');
     const costume = this.scene.cache.json.get('costume');
+    const palette = this.scene.cache.json.get('palette');
     const mapArea = this.scene.cache.json.get('map-area');
 
     const map: Record<string, unknown> = {};
@@ -152,7 +144,9 @@ export class LoadingPhase implements IGamePhase {
       if (entry) map[id] = entry;
     }
 
-    this.scene.getMasterData().loadJsonDataFromCache(costume, item, pokemon, mapArea, map);
+    const master = this.scene.getMasterData();
+    master.loadJsonDataFromCache(costume, palette, item, pokemon, mapArea, map);
+    registerPaletteSwapPipeline(this.scene, master.getPaletteEntriesInOrder());
   }
 
   /** 1차: JSON만 로드(0→50%). 2차: Master 반영 후 포켓몬+나머지(50→100%). */
@@ -173,6 +167,7 @@ export class LoadingPhase implements IGamePhase {
         if (phase === 1) {
           phase = 2;
           this.loadMasterData();
+          this.queueDefaultCostumes();
           this.loadPokemonAssets();
           this.loadItemAssets();
           this.loadImageAndSprite();
@@ -197,10 +192,20 @@ export class LoadingPhase implements IGamePhase {
     this.scene.loadJson('item', 'master', 'item');
     this.scene.loadJson('pokemon', 'master', 'pokemon');
     this.scene.loadJson('costume', 'master', 'costume');
+    this.scene.loadJson('palette', 'master', 'palette');
     this.scene.loadJson('map-area', 'master', 'map-area');
     for (const id of MAP_MASTER_IDS) {
       this.scene.loadJson(`map.${id}`, 'master/map', id);
     }
+  }
+
+  private queueDefaultCostumes(): void {
+    const master = this.scene.getMasterData();
+    this.scene
+      .getCostumeTextures()
+      .queue(
+        defaultCostumeRequests(master.getCostumeMasterIds(), (id) => master.getCostumeMaster(id)),
+      );
   }
 
   private loadPokemonAssets(): void {
@@ -567,97 +572,6 @@ export class LoadingPhase implements IGamePhase {
     createAnimationFromFrameNames(this.scene, RAIN_TEXTURE_KEY, RAIN_ANIM_KEY, frames, 16, 0);
   }
 
-  private loadPlayerCostumeAssets(): void {
-    const costume = this.scene.getMasterData().getCostume();
-    const backBase = 'ui/players/back';
-    const overworldBase = 'ui/players/overworld';
-
-    // --- back ---
-    for (const skinId of costume.skin) {
-      const s = idToSuffix(skinId);
-      this.scene.loadAtlas(
-        `player_back_m_skin_${s}`,
-        `${backBase}/skin`,
-        `m_skin_${s}`,
-        ANIMATION.PLAYER_BACK_SKIN,
-        backBase,
-      );
-      this.scene.loadAtlas(
-        `player_back_f_skin_${s}`,
-        `${backBase}/skin`,
-        `f_skin_${s}`,
-        ANIMATION.PLAYER_BACK_SKIN,
-        backBase,
-      );
-    }
-    for (const g of ['m', 'f'] as const) {
-      const genderKey = g === 'm' ? 'male' : 'female';
-      const data = costume[genderKey];
-      for (const outfitId of data.outfits) {
-        const s = idToSuffix(outfitId);
-        this.scene.loadAtlas(
-          `player_back_${g}_outfit_${s}`,
-          `${backBase}/outfit`,
-          `${g}_outfit_${s}`,
-          ANIMATION.PLAYER_BACK_SKIN,
-          backBase,
-        );
-      }
-      for (const row of data.hairs) {
-        const [hairId, ...colors] = row;
-        const hairSuffix = idToSuffix(hairId);
-        for (const color of colors) {
-          this.scene.loadAtlas(
-            `player_back_${g}_hair_${hairSuffix}_${color}`,
-            `${backBase}/hair`,
-            `${g}_hair_${hairSuffix}_${color}`,
-            ANIMATION.PLAYER_BACK_SKIN,
-            backBase,
-          );
-        }
-      }
-    }
-
-    // --- overworld (skin: no m/f in filename; outfit/hair: m/f) ---
-    for (const skinId of costume.skin) {
-      const s = idToSuffix(skinId);
-      this.scene.loadAtlas(
-        `player_overworld_skin_${s}`,
-        `${overworldBase}/skin`,
-        skinId,
-        ANIMATION.PLAYER_OVERWORLD_SKIN,
-        overworldBase,
-      );
-    }
-    for (const g of ['m', 'f'] as const) {
-      const genderKey = g === 'm' ? 'male' : 'female';
-      const data = costume[genderKey];
-      for (const outfitId of data.outfits) {
-        const s = idToSuffix(outfitId);
-        this.scene.loadAtlas(
-          `player_overworld_${g}_outfit_${s}`,
-          `${overworldBase}/outfit`,
-          `${g}_outfit_${s}`,
-          ANIMATION.PLAYER_OVERWORLD_SKIN,
-          overworldBase,
-        );
-      }
-      for (const row of data.hairs) {
-        const [hairId, ...colors] = row;
-        const hairSuffix = idToSuffix(hairId);
-        for (const color of colors) {
-          this.scene.loadAtlas(
-            `player_overworld_${g}_hair_${hairSuffix}_${color}`,
-            `${overworldBase}/hair`,
-            `${g}_hair_${hairSuffix}_${color}`,
-            ANIMATION.PLAYER_OVERWORLD_SKIN,
-            overworldBase,
-          );
-        }
-      }
-    }
-  }
-
   private loadImageAndSprite() {
     this.scene.loadImage(TEXTURE.BG_1, 'ui/bgs', 'bg_1');
     this.scene.loadImage(TEXTURE.BG_2, 'ui/bgs', 'bg_2');
@@ -884,8 +798,6 @@ export class LoadingPhase implements IGamePhase {
     this.loadBattleAssets();
 
     this.loadLocationAssets();
-
-    this.loadPlayerCostumeAssets();
 
     //npc
     for (let i = 0; i <= MAX_NPC; i++) {
@@ -1212,8 +1124,6 @@ export class LoadingPhase implements IGamePhase {
   }
 
   private createSprite() {
-    this.createPlayerOverworldSprite();
-    this.createPlayerBackSprite();
     this.createNpcSprite();
     this.createNpcWalkAnimations();
     this.createNpc1Sprite();
@@ -1330,525 +1240,6 @@ export class LoadingPhase implements IGamePhase {
   private createDoorSprite() {
     for (let i = 0; i <= MAX_DOOR; i++) {
       createSpriteAnimation(this.scene, `door${i}`, ANIMATION.DOOR);
-    }
-  }
-
-  private getOverworldTextureKeys(): string[] {
-    const c = this.scene.getMasterData().getCostume();
-    const keys: string[] = [];
-    for (const skinId of c.skin) keys.push(`player_overworld_skin_${idToSuffix(skinId)}`);
-    for (const g of ['m', 'f'] as const) {
-      const data = c[g === 'm' ? 'male' : 'female'];
-      for (const outfitId of data.outfits)
-        keys.push(`player_overworld_${g}_outfit_${idToSuffix(outfitId)}`);
-      for (const row of data.hairs) {
-        const [hairId, ...colors] = row;
-        const s = idToSuffix(hairId);
-        for (const color of colors) keys.push(`player_overworld_${g}_hair_${s}_${color}`);
-      }
-    }
-    return keys;
-  }
-
-  private getBackTextureKeys(): string[] {
-    const c = this.scene.getMasterData().getCostume();
-    const keys: string[] = [];
-    for (const skinId of c.skin) {
-      keys.push(
-        `player_back_m_skin_${idToSuffix(skinId)}`,
-        `player_back_f_skin_${idToSuffix(skinId)}`,
-      );
-    }
-    for (const g of ['m', 'f'] as const) {
-      const data = c[g === 'm' ? 'male' : 'female'];
-      for (const outfitId of data.outfits)
-        keys.push(`player_back_${g}_outfit_${idToSuffix(outfitId)}`);
-      for (const row of data.hairs) {
-        const [hairId, ...colors] = row;
-        const s = idToSuffix(hairId);
-        for (const color of colors) keys.push(`player_back_${g}_hair_${s}_${color}`);
-      }
-    }
-    return keys;
-  }
-
-  private createPlayerOverworldSprite() {
-    const overworldTextures = this.getOverworldTextureKeys();
-
-    for (const texture of overworldTextures) {
-      createSpriteAnimation(this.scene, texture, ANIMATION.PLAYER_OVERWORLD_SKIN);
-
-      const frames = getSpriteAnimationFrames(this.scene, texture, ANIMATION.PLAYER_OVERWORLD_SKIN);
-
-      //walk frames
-      const walkDown = [
-        [frames[1], frames[0]],
-        [frames[3], frames[2]],
-      ];
-      const walkLeft = [
-        [frames[5], frames[4]],
-        [frames[7], frames[6]],
-      ];
-      const walkRight = [
-        [frames[9], frames[8]],
-        [frames[11], frames[10]],
-      ];
-      const walkUp = [
-        [frames[13], frames[12]],
-        [frames[15], frames[14]],
-      ];
-
-      //running frames
-      const runningDown = [
-        [frames[17], frames[16]],
-        [frames[19], frames[18]],
-        [frames[18], frames[18]],
-      ];
-      const runningLeft = [
-        [frames[21], frames[20]],
-        [frames[23], frames[22]],
-        [frames[22], frames[22]],
-      ];
-      const runningRight = [
-        [frames[25], frames[24]],
-        [frames[27], frames[26]],
-        [frames[26], frames[26]],
-      ];
-      const runningUp = [
-        [frames[29], frames[28]],
-        [frames[31], frames[30]],
-        [frames[30], frames[30]],
-      ];
-
-      //ride frames
-      const rideDown = [
-        [frames[34], frames[34]],
-        [frames[33], frames[32]],
-        [frames[34], frames[34]],
-        [frames[35], frames[34]],
-        [frames[34], frames[34]],
-      ];
-      const rideLeft = [
-        [frames[38], frames[38]],
-        [frames[37], frames[36]],
-        [frames[38], frames[38]],
-        [frames[39], frames[38]],
-        [frames[38], frames[38]],
-      ];
-      const rideRight = [
-        [frames[42], frames[42]],
-        [frames[41], frames[40]],
-        [frames[42], frames[42]],
-        [frames[43], frames[42]],
-        [frames[42], frames[42]],
-      ];
-      const rideUp = [
-        [frames[46], frames[46]],
-        [frames[45], frames[44]],
-        [frames[46], frames[46]],
-        [frames[47], frames[46]],
-        [frames[46], frames[46]],
-      ];
-
-      //surf frames
-      const surfDown = [
-        [frames[49], frames[48]],
-        [frames[51], frames[50]],
-      ];
-      const surfLeft = [
-        [frames[53], frames[52]],
-        [frames[55], frames[54]],
-      ];
-      const surfRight = [
-        [frames[57], frames[56]],
-        [frames[59], frames[58]],
-      ];
-      const surfUp = [
-        [frames[61], frames[60]],
-        [frames[63], frames[62]],
-      ];
-
-      //fishing frames
-      const fishingDown = [
-        [frames[65], frames[64]],
-        [frames[67], frames[66]],
-      ];
-      const fishingLeft = [
-        [frames[69], frames[68]],
-        [frames[71], frames[70]],
-      ];
-      const fishingRight = [
-        [frames[73], frames[72]],
-        [frames[75], frames[74]],
-      ];
-      const fishingUp = [
-        [frames[77], frames[76]],
-        [frames[79], frames[78]],
-      ];
-
-      // ==================================================================================
-      // Walk Animations
-      // ==================================================================================
-      createSpriteAnimation(
-        this.scene,
-        texture + '_walk' + '_down_0',
-        ANIMATION.PLAYER_OVERWORLD_WALK_DOWN + '_0',
-        walkDown[0],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_walk' + '_down_1',
-        ANIMATION.PLAYER_OVERWORLD_WALK_DOWN + '_1',
-        walkDown[1],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_walk' + '_left_0',
-        ANIMATION.PLAYER_OVERWORLD_WALK_LEFT + '_0',
-        walkLeft[0],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_walk' + '_left_1',
-        ANIMATION.PLAYER_OVERWORLD_WALK_LEFT + '_1',
-        walkLeft[1],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_walk' + '_right_0',
-        ANIMATION.PLAYER_OVERWORLD_WALK_RIGHT + '_0',
-        walkRight[0],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_walk' + '_right_1',
-        ANIMATION.PLAYER_OVERWORLD_WALK_RIGHT + '_1',
-        walkRight[1],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_walk' + '_up_0',
-        ANIMATION.PLAYER_OVERWORLD_WALK_UP + '_0',
-        walkUp[0],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_walk' + '_up_1',
-        ANIMATION.PLAYER_OVERWORLD_WALK_UP + '_1',
-        walkUp[1],
-      );
-
-      // ==================================================================================
-      // Running Animations
-      // ==================================================================================
-      createSpriteAnimation(
-        this.scene,
-        texture + '_running' + '_down_0',
-        ANIMATION.PLAYER_OVERWORLD_RUNNING_DOWN + '_0',
-        runningDown[0],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_running' + '_down_1',
-        ANIMATION.PLAYER_OVERWORLD_RUNNING_DOWN + '_1',
-        runningDown[1],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_running' + '_down_2',
-        ANIMATION.PLAYER_OVERWORLD_RUNNING_DOWN + '_2',
-        runningDown[2],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_running' + '_left_0',
-        ANIMATION.PLAYER_OVERWORLD_RUNNING_LEFT + '_0',
-        runningLeft[0],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_running' + '_left_1',
-        ANIMATION.PLAYER_OVERWORLD_RUNNING_LEFT + '_1',
-        runningLeft[1],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_running' + '_left_2',
-        ANIMATION.PLAYER_OVERWORLD_RUNNING_LEFT + '_2',
-        runningLeft[2],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_running' + '_right_0',
-        ANIMATION.PLAYER_OVERWORLD_RUNNING_RIGHT + '_0',
-        runningRight[0],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_running' + '_right_1',
-        ANIMATION.PLAYER_OVERWORLD_RUNNING_RIGHT + '_1',
-        runningRight[1],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_running' + '_right_2',
-        ANIMATION.PLAYER_OVERWORLD_RUNNING_RIGHT + '_2',
-        runningRight[2],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_running' + '_up_0',
-        ANIMATION.PLAYER_OVERWORLD_RUNNING_UP + '_0',
-        runningUp[0],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_running' + '_up_1',
-        ANIMATION.PLAYER_OVERWORLD_RUNNING_UP + '_1',
-        runningUp[1],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_running' + '_up_2',
-        ANIMATION.PLAYER_OVERWORLD_RUNNING_UP + '_2',
-        runningUp[2],
-      );
-
-      // ==================================================================================
-      // Ride Animations
-      // ==================================================================================
-      createSpriteAnimation(
-        this.scene,
-        texture + '_ride' + '_down_0',
-        ANIMATION.PLAYER_OVERWORLD_RIDE_DOWN + '_0',
-        rideDown[0],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_ride' + '_down_1',
-        ANIMATION.PLAYER_OVERWORLD_RIDE_DOWN + '_1',
-        rideDown[1],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_ride' + '_down_2',
-        ANIMATION.PLAYER_OVERWORLD_RIDE_DOWN + '_2',
-        rideDown[2],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_ride' + '_down_3',
-        ANIMATION.PLAYER_OVERWORLD_RIDE_DOWN + '_3',
-        rideDown[3],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_ride' + '_down_4',
-        ANIMATION.PLAYER_OVERWORLD_RIDE_DOWN + '_4',
-        rideDown[4],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_ride' + '_left_0',
-        ANIMATION.PLAYER_OVERWORLD_RIDE_LEFT + '_0',
-        rideLeft[0],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_ride' + '_left_1',
-        ANIMATION.PLAYER_OVERWORLD_RIDE_LEFT + '_1',
-        rideLeft[1],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_ride' + '_left_2',
-        ANIMATION.PLAYER_OVERWORLD_RIDE_LEFT + '_2',
-        rideLeft[2],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_ride' + '_left_3',
-        ANIMATION.PLAYER_OVERWORLD_RIDE_LEFT + '_3',
-        rideLeft[3],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_ride' + '_left_4',
-        ANIMATION.PLAYER_OVERWORLD_RIDE_LEFT + '_4',
-        rideLeft[4],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_ride' + '_right_0',
-        ANIMATION.PLAYER_OVERWORLD_RIDE_RIGHT + '_0',
-        rideRight[0],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_ride' + '_right_1',
-        ANIMATION.PLAYER_OVERWORLD_RIDE_RIGHT + '_1',
-        rideRight[1],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_ride' + '_right_2',
-        ANIMATION.PLAYER_OVERWORLD_RIDE_RIGHT + '_2',
-        rideRight[2],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_ride' + '_right_3',
-        ANIMATION.PLAYER_OVERWORLD_RIDE_RIGHT + '_3',
-        rideRight[3],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_ride' + '_right_4',
-        ANIMATION.PLAYER_OVERWORLD_RIDE_RIGHT + '_4',
-        rideRight[4],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_ride' + '_up_0',
-        ANIMATION.PLAYER_OVERWORLD_RIDE_UP + '_0',
-        rideUp[0],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_ride' + '_up_1',
-        ANIMATION.PLAYER_OVERWORLD_RIDE_UP + '_1',
-        rideUp[1],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_ride' + '_up_2',
-        ANIMATION.PLAYER_OVERWORLD_RIDE_UP + '_2',
-        rideUp[2],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_ride' + '_up_3',
-        ANIMATION.PLAYER_OVERWORLD_RIDE_UP + '_3',
-        rideUp[3],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_ride' + '_up_4',
-        ANIMATION.PLAYER_OVERWORLD_RIDE_UP + '_4',
-        rideUp[4],
-      );
-
-      // ==================================================================================
-      // Surf Animations
-      // ==================================================================================
-      createSpriteAnimation(
-        this.scene,
-        texture + '_surf' + '_down_0',
-        ANIMATION.PLAYER_OVERWORLD_SURF_DOWN + '_0',
-        surfDown[0],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_surf' + '_down_1',
-        ANIMATION.PLAYER_OVERWORLD_SURF_DOWN + '_1',
-        surfDown[1],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_surf' + '_left_0',
-        ANIMATION.PLAYER_OVERWORLD_SURF_LEFT + '_0',
-        surfLeft[0],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_surf' + '_left_1',
-        ANIMATION.PLAYER_OVERWORLD_SURF_LEFT + '_1',
-        surfLeft[1],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_surf' + '_right_0',
-        ANIMATION.PLAYER_OVERWORLD_SURF_RIGHT + '_0',
-        surfRight[0],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_surf' + '_right_1',
-        ANIMATION.PLAYER_OVERWORLD_SURF_RIGHT + '_1',
-        surfRight[1],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_surf' + '_up_0',
-        ANIMATION.PLAYER_OVERWORLD_SURF_UP + '_0',
-        surfUp[0],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_surf' + '_up_1',
-        ANIMATION.PLAYER_OVERWORLD_SURF_UP + '_1',
-        surfUp[1],
-      );
-
-      // ==================================================================================
-      // Fishing Animations
-      // ==================================================================================
-      createSpriteAnimation(
-        this.scene,
-        texture + '_fishing' + '_down_0',
-        ANIMATION.PLAYER_OVERWORLD_FISHING_DOWN + '_0',
-        fishingDown[0],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_fishing' + '_down_1',
-        ANIMATION.PLAYER_OVERWORLD_FISHING_DOWN + '_1',
-        fishingDown[1],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_fishing' + '_left_0',
-        ANIMATION.PLAYER_OVERWORLD_FISHING_LEFT + '_0',
-        fishingLeft[0],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_fishing' + '_left_1',
-        ANIMATION.PLAYER_OVERWORLD_FISHING_LEFT + '_1',
-        fishingLeft[1],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_fishing' + '_right_0',
-        ANIMATION.PLAYER_OVERWORLD_FISHING_RIGHT + '_0',
-        fishingRight[0],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_fishing' + '_right_1',
-        ANIMATION.PLAYER_OVERWORLD_FISHING_RIGHT + '_1',
-        fishingRight[1],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_fishing' + '_up_0',
-        ANIMATION.PLAYER_OVERWORLD_FISHING_UP + '_0',
-        fishingUp[0],
-      );
-      createSpriteAnimation(
-        this.scene,
-        texture + '_fishing' + '_up_1',
-        ANIMATION.PLAYER_OVERWORLD_FISHING_UP + '_1',
-        fishingUp[1],
-      );
-    }
-  }
-
-  private createPlayerBackSprite() {
-    const textures = this.getBackTextureKeys();
-
-    for (const texture of textures) {
-      createSpriteAnimation(this.scene, texture, ANIMATION.PLAYER_BACK_SKIN);
     }
   }
 

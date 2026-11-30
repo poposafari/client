@@ -1,4 +1,11 @@
-import { CostumeData, CostumeGenderData, ItemData, PokemonData } from '@poposafari/types';
+import {
+  CostumeData,
+  CostumeGenderData,
+  CostumeMasterEntry,
+  ItemData,
+  PaletteEntry,
+  PokemonData,
+} from '@poposafari/types';
 export const pokemonCryNames = [
   '0001',
   '0002',
@@ -1519,18 +1526,24 @@ export class MasterData {
   private _itemData: Record<string, ItemData> = {};
   private _pokemonData: Record<string, PokemonData> = {};
   private _costumeData!: CostumeData;
+  private _costumeMaster: Record<string, CostumeMasterEntry> = {};
+  private _paletteData: Record<string, PaletteEntry> = {};
+  private _paletteIds: string[] = [];
+  private _paletteIndex: Map<string, number> = new Map();
   private _mapAreaData: Record<string, string> = {};
   private _mapData: Record<string, MapMasterEntry> = {};
 
   loadJsonDataFromCache(
     costumeData: any,
+    paletteData: any,
     itemData: any,
     pokemonData: any,
     mapAreaData: any,
     mapData: any,
   ): void {
     try {
-      this.loadCostumeData(costumeData);
+      this.loadCostumeMaster(costumeData);
+      this.loadPaletteData(paletteData);
       this.loadItemData(itemData);
       this.loadPokemonData(pokemonData);
       this.loadMapAreaData(mapAreaData);
@@ -1557,8 +1570,31 @@ export class MasterData {
     });
   }
 
-  loadCostumeData(data: CostumeData): void {
-    this._costumeData = data;
+  loadCostumeMaster(data: Record<string, CostumeMasterEntry>): void {
+    this._costumeMaster = { ...data };
+  }
+
+  loadPaletteData(data: Record<string, PaletteEntry>): void {
+    this._paletteData = { ...data };
+    this._paletteIds = Object.keys(data).sort();
+    this._paletteIndex = new Map(this._paletteIds.map((id, i) => [id, i]));
+  }
+
+  getCostumeMaster(costumeId: string): CostumeMasterEntry | null {
+    return this._costumeMaster[costumeId] ?? null;
+  }
+
+  getCostumeMasterIds(): string[] {
+    return Object.keys(this._costumeMaster);
+  }
+
+  getPaletteEntriesInOrder(): PaletteEntry[] {
+    return this._paletteIds.map((id) => this._paletteData[id]);
+  }
+
+  getPaletteIndex(paletteId: string | null): number | null {
+    if (!paletteId) return null;
+    return this._paletteIndex.get(paletteId) ?? null;
   }
 
   loadMapAreaData(data: any): void {

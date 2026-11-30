@@ -11,6 +11,11 @@ import {
 } from '@poposafari/core';
 import { MapRegistry } from '@poposafari/core/map.registry';
 import { MasterData } from '@poposafari/core/master.data.ts';
+import {
+  CostumeTextures,
+  equipCostumeRequests,
+  genderToBody,
+} from '@poposafari/feats/costume/costume-textures';
 import { UserManager } from '@poposafari/core/user.manager';
 import {
   LoadingPhase,
@@ -100,6 +105,7 @@ export class GameScene extends BaseScene {
   private option!: OptionManager;
   private keybind!: KeybindManager;
   private masterData!: MasterData;
+  private costumeTextures!: CostumeTextures;
   private user: UserManager | null = null;
   private mapRegistry!: MapRegistry;
   private mapBuilder!: MapBuilder;
@@ -387,6 +393,7 @@ export class GameScene extends BaseScene {
     this.mapRegistry = new MapRegistry();
     this.mapBuilder = new MapBuilder(this, this.mapRegistry);
     this.masterData = new MasterData();
+    this.costumeTextures = new CostumeTextures(this);
 
     this.talkUi = new TalkMessageUi(this);
     this.pocketTalkUi = new PocketTalkMessageUi(this);
@@ -446,6 +453,11 @@ export class GameScene extends BaseScene {
   createUserManager(data: GetMeRes) {
     this.user = new UserManager();
     this.user.init(data);
+    this.costumeTextures.preload(
+      equipCostumeRequests(data.equip, genderToBody(data.profile.gender), (id) =>
+        this.masterData.getCostumeMaster(id),
+      ),
+    );
   }
 
   getInputManager() {
@@ -505,6 +517,10 @@ export class GameScene extends BaseScene {
 
   getMasterData(): MasterData {
     return this.masterData;
+  }
+
+  getCostumeTextures(): CostumeTextures {
+    return this.costumeTextures;
   }
 
   getMapRegistry(): MapRegistry {

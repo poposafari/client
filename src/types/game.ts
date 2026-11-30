@@ -240,3 +240,30 @@ export type CostumeData = {
   male: CostumeGenderData;
   female: CostumeGenderData;
 };
+
+export type CostumeSlot = 'skin' | 'hair' | 'top' | 'bottom' | 'bag' | 'hat';
+export type CostumeBody = 'm' | 'f';
+export type CostumeView = 'back' | 'overworld';
+
+export type CostumeMasterEntry = {
+  slot: CostumeSlot;
+  body: CostumeBody | 'both';
+  ramps: 0 | 1 | 2;
+  coversHair: boolean;
+  isDefault: boolean;
+  defaultA: string | null;
+  defaultB: string | null;
+};
+
+export type PaletteEntry = {
+  group: 'skin' | 'dye';
+  colors: [string, string, string, string];
+};
+
+export type EquipSlotData = {
+  costumeId: string;
+  colorA: string | null;
+  colorB: string | null;
+};
+
+export type EquipData = Partial<Record<CostumeSlot, EquipSlotData>>;
