@@ -51,8 +51,8 @@ const BACK_PREVIEW_X = 290;
 const FIELD_PREVIEW_X = 700;
 const BACK_PREVIEW_SCALE = 4.5;
 const FIELD_PREVIEW_SCALE = 9;
-const FIELD_TURN_FRAMES = [0, 4, 12, 8];
-const FIELD_TURN_MS = 900;
+export const FIELD_TURN_FRAMES = [0, 4, 12, 8];
+export const FIELD_TURN_MS = 900;
 
 export class WardrobeUi extends BaseUi implements IInputHandler, IRefreshableLanguage {
   scene: GameScene;

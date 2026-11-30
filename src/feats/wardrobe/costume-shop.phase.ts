@@ -2,22 +2,26 @@ import { IGamePhase } from '@poposafari/core';
 import { GameScene } from '@poposafari/scenes';
 import i18next from '@poposafari/i18n';
 import { DEPTH, IMenuItem, MONEY_SYMBOL, SFX } from '@poposafari/types';
-import type { CostumeShopItem, EquipData } from '@poposafari/types';
+import type { CostumeShopItem, CostumeView, EquipData } from '@poposafari/types';
 import { addContainer, addWindow, showApiErrorAsTalk } from '@poposafari/utils';
 import { AvatarLayers } from '@poposafari/feats/costume/avatar-layers';
 import { bodyOfGender, normalizeEquip } from '@poposafari/feats/costume/avatar-equip';
 import { MenuUi } from '../menu/menu-ui';
 import { MenuListUi } from '../menu/menu-list.ui';
 import { loadOwnedCostumes } from './owned-costumes';
+import { FIELD_TURN_FRAMES, FIELD_TURN_MS } from './wardrobe.ui';
 
 const YES_NO_ITEMS = () => [
   { key: 'yes', label: i18next.t('etc:yes') },
   { key: 'no', label: i18next.t('etc:no') },
 ];
 
-const PREVIEW_SIZE = 420;
-const PREVIEW_OFFSET_Y = -120;
-const PREVIEW_SCALE = 4.5;
+const PREVIEW_SIZE = 380;
+const PREVIEW_OFFSET_Y = -160;
+const BACK_PREVIEW_X = -320;
+const FIELD_PREVIEW_X = 80;
+const BACK_PREVIEW_SCALE = 4.2;
+const FIELD_PREVIEW_SCALE = 8.5;
 
 function formatPrice(price: number): string {
   return `${MONEY_SYMBOL} ${price.toLocaleString()}`;
@@ -30,7 +34,13 @@ export class CostumeShopPhase implements IGamePhase {
 
   private preview: Phaser.GameObjects.Container | null = null;
 
-  private previewLayers: AvatarLayers | null = null;
+  private previewLayers: AvatarLayers[] = [];
+
+  private previewCostumeId: string | null = null;
+
+  private fieldTurn: Phaser.Time.TimerEvent | null = null;
+
+  private fieldTurnIndex = 0;
 
   constructor(private scene: GameScene) {}
 
@@ -121,10 +131,16 @@ export class CostumeShopPhase implements IGamePhase {
     }));
     const question = this.scene.getMessage('question');
     await question.showMessage(i18next.t(promptKey), { resolveWhen: 'displayed' });
-    const selected = await listUi.waitForSelect(menuItems);
+    listUi.onCursorMove = (_index, item) => this.previewItem(item?.key, items);
+    const selection = listUi.waitForSelect(menuItems);
+    this.previewItem(menuItems[0]?.key, items);
+    const selected = await selection;
+    listUi.onCursorMove = undefined;
     listUi.hide();
     question.hide();
-    return items.find((item) => item.costumeId === selected?.key) ?? null;
+    const picked = items.find((item) => item.costumeId === selected?.key) ?? null;
+    if (!picked || owned.has(picked.costumeId)) this.destroyPreview();
+    return picked;
   }
 
   private async confirm(item: CostumeShopItem): Promise<boolean> {
@@ -175,7 +191,13 @@ export class CostumeShopPhase implements IGamePhase {
     await talk.showMessage(i18next.t('wardrobe:shopThanks'));
   }
 
+  private previewItem(key: string | undefined, items: CostumeShopItem[]): void {
+    if (key && items.some((item) => item.costumeId === key)) this.showPreview(key);
+    else this.destroyPreview();
+  }
+
   private showPreview(costumeId: string): void {
+    if (this.previewCostumeId === costumeId && this.preview) return;
     this.destroyPreview();
     const user = this.scene.getUser();
     const entry = this.scene.getMasterData().getCostumeMaster(costumeId);
@@ -192,38 +214,59 @@ export class CostumeShopPhase implements IGamePhase {
       width / 2,
       height / 2 + PREVIEW_OFFSET_Y,
     );
-    container.add(
-      addWindow(
-        this.scene,
-        this.scene.getOption().getWindow(),
-        0,
-        0,
-        PREVIEW_SIZE,
-        PREVIEW_SIZE,
-        4,
-        16,
-        16,
-        16,
-        16,
-      ),
-    );
     this.preview = container;
-    this.previewLayers = new AvatarLayers(this.scene, {
-      view: 'back',
-      body,
-      equip,
-      container,
-      x: 0,
-      y: 0,
-      scale: PREVIEW_SCALE,
-      originY: 0.5,
+    this.previewCostumeId = costumeId;
+    const addPreview = (view: CostumeView, x: number, scale: number) => {
+      container.add(
+        addWindow(
+          this.scene,
+          this.scene.getOption().getWindow(),
+          x,
+          0,
+          PREVIEW_SIZE,
+          PREVIEW_SIZE,
+          4,
+          16,
+          16,
+          16,
+          16,
+        ),
+      );
+      const holder = addContainer(this.scene, DEPTH.MESSAGE, x, 0);
+      container.add(holder);
+      const layers = new AvatarLayers(this.scene, {
+        view,
+        body,
+        equip,
+        container: holder,
+        x: 0,
+        y: 0,
+        scale,
+        originY: 0.5,
+        frame: view === 'overworld' ? FIELD_TURN_FRAMES[this.fieldTurnIndex] : 0,
+      });
+      this.previewLayers.push(layers);
+      return layers;
+    };
+    addPreview('back', BACK_PREVIEW_X, BACK_PREVIEW_SCALE);
+    const field = addPreview('overworld', FIELD_PREVIEW_X, FIELD_PREVIEW_SCALE);
+    this.fieldTurn = this.scene.time.addEvent({
+      delay: FIELD_TURN_MS,
+      loop: true,
+      callback: () => {
+        this.fieldTurnIndex = (this.fieldTurnIndex + 1) % FIELD_TURN_FRAMES.length;
+        field.setFrame(FIELD_TURN_FRAMES[this.fieldTurnIndex]);
+      },
     });
   }
 
   private destroyPreview(): void {
-    this.previewLayers?.destroy();
-    this.previewLayers = null;
+    this.fieldTurn?.remove();
+    this.fieldTurn = null;
+    this.previewLayers.forEach((layers) => layers.destroy());
+    this.previewLayers = [];
     this.preview?.destroy();
     this.preview = null;
+    this.previewCostumeId = null;
   }
 }
