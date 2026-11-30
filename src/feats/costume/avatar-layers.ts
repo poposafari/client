@@ -355,7 +355,8 @@ export class AvatarLayers {
       vehicle.animFrames,
       vehicle.animFps,
     );
-    if (layer.sprite.anims.currentAnim?.key !== animKey) layer.sprite.play(animKey);
+    const { anims } = layer.sprite;
+    if (anims.currentAnim?.key !== animKey || !anims.isPlaying) layer.sprite.play(animKey);
   }
 
   private vehicleOriginY(entry: VehicleMasterEntry): number {
