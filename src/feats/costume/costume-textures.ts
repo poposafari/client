@@ -22,6 +22,23 @@ const COSTUME_ASSET_FOLDER = 'ui/costume';
 
 export const MASKED_SLOTS: readonly CostumeSlot[] = ['hair', 'acc'];
 
+export function applyHatMask(
+  pixels: Uint8ClampedArray,
+  mask: Uint8ClampedArray,
+): Uint8ClampedArray<ArrayBuffer> {
+  const out = new Uint8ClampedArray(pixels);
+  for (let i = 0; i < out.length; i += 4) {
+    const masked = mask[i + 3] > 0;
+    const outline = masked && mask[i] > 127 && mask[i + 1] < 128 && mask[i + 2] < 128;
+    if (outline && out[i + 3] > 0) {
+      out.set([0, 0, 0, 255], i);
+    } else if (masked && !outline) {
+      out[i + 3] = 0;
+    }
+  }
+  return out;
+}
+
 export type CostumeTextureRequest = {
   view: CostumeView;
   costumeId: string;
@@ -227,14 +244,18 @@ export class CostumeTextures {
       height: number;
     };
     const mask = textures.get(maskKey).getSourceImage() as CanvasImageSource;
+    const { width, height } = source;
     const canvas = document.createElement('canvas');
-    canvas.width = source.width;
-    canvas.height = source.height;
-    const ctx = canvas.getContext('2d');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
     if (!ctx) return sourceKey;
-    ctx.drawImage(source, 0, 0);
-    ctx.globalCompositeOperation = 'destination-out';
     ctx.drawImage(mask, 0, 0);
+    const maskData = ctx.getImageData(0, 0, width, height).data;
+    ctx.clearRect(0, 0, width, height);
+    ctx.drawImage(source, 0, 0);
+    const pixels = ctx.getImageData(0, 0, width, height).data;
+    ctx.putImageData(new ImageData(applyHatMask(pixels, maskData), width, height), 0, 0);
     const texture = textures.addCanvas(key, canvas);
     if (!texture) return sourceKey;
     textures.addSpriteSheet(key, texture, frame);
