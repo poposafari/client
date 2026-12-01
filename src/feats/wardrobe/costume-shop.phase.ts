@@ -5,7 +5,7 @@ import { DEPTH, IMenuItem, MONEY_SYMBOL, SFX, TEXTSHADOW, TEXTSTYLE } from '@pop
 import type { CostumeShopItem, EquipData } from '@poposafari/types';
 import { addContainer, addText, addWindow, showApiErrorAsTalk } from '@poposafari/utils';
 import { AvatarLayers } from '@poposafari/feats/costume/avatar-layers';
-import { bodyOfGender, normalizeEquip } from '@poposafari/feats/costume/avatar-equip';
+import { bodyOfGender, isWearable, normalizeEquip } from '@poposafari/feats/costume/avatar-equip';
 import { PREVIEW_TITLE_GAP, PREVIEW_TITLE_SIZE } from '@poposafari/feats/costume/costume-editor';
 import {
   type FieldMotion,
@@ -83,8 +83,15 @@ export class CostumeShopPhase implements IGamePhase {
 
   private async run(): Promise<void> {
     const talk = this.scene.getMessage('talk');
-    const items = await this.loadShopItems();
-    if (!items || !this.menu) return;
+    const user = this.scene.getUser();
+    const allItems = await this.loadShopItems();
+    if (!allItems || !this.menu || !user) return;
+    const master = this.scene.getMasterData();
+    const body = bodyOfGender(user.getProfile().gender);
+    const items = allItems.filter((item) => {
+      const entry = master.getCostumeMaster(item.costumeId);
+      return !!entry && isWearable(entry, body);
+    });
     if (items.length === 0) {
       await talk.showMessage(i18next.t('wardrobe:shopEmpty'));
       return;

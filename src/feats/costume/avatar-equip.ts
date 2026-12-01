@@ -35,7 +35,7 @@ export function bodyOfGender(gender: UserGender | undefined): CostumeBody {
   return gender === 'female' ? 'f' : 'm';
 }
 
-function isWearable(entry: CostumeMasterEntry, body: CostumeBody): boolean {
+export function isWearable(entry: CostumeMasterEntry, body: CostumeBody): boolean {
   return entry.body === 'both' || entry.body === body;
 }
 
