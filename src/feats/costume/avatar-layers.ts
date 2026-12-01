@@ -17,8 +17,9 @@ import {
 import {
   COSTUME_FRAME,
   applyCostumePalette,
+  MASKED_SLOTS,
   costumeTextureKey,
-  isHairCoveredByHat,
+  coveringHatId,
   vehicleTextureRequest,
   type CostumeTextureRequest,
 } from './costume-textures';
@@ -74,7 +75,7 @@ export function avatarSkinTextureKey(
 ): string {
   const { skin } = equip;
   if (!skin) return PLACEHOLDER_TEXTURE;
-  return costumeTextureKey({ view, costumeId: skin.costumeId, body, hatVariant: false });
+  return costumeTextureKey({ view, costumeId: skin.costumeId, body, maskHatId: null });
 }
 
 export class AvatarLayers {
@@ -107,7 +108,7 @@ export class AvatarLayers {
     this.posX = config.x;
     this.posY = config.y;
 
-    const hairCovered = this.isHairCovered(config.equip);
+    const hatId = this.coveringHat(config.equip);
 
     SLOT_ORDER.forEach((slot) => {
       const data = config.equip[slot];
@@ -116,7 +117,7 @@ export class AvatarLayers {
       this.layers.set(slot, {
         key: slot,
         sprite: adopt ?? this.createSprite(),
-        request: data ? this.requestOf(slot, data.costumeId, hairCovered) : null,
+        request: data ? this.requestOf(slot, data.costumeId, hatId) : null,
         colorA: data?.colorA ?? null,
         colorB: data?.colorB ?? null,
         loaded: false,
@@ -189,7 +190,7 @@ export class AvatarLayers {
 
   setEquip(equip: EquipData): void {
     if (this.destroyed) return;
-    const hairCovered = this.isHairCovered(equip);
+    const hatId = this.coveringHat(equip);
     SLOT_ORDER.forEach((slot) => {
       const data = equip[slot];
       const existing = this.layers.get(slot);
@@ -200,7 +201,7 @@ export class AvatarLayers {
         existing.sprite.setVisible(false);
         return;
       }
-      const request = this.requestOf(slot, data.costumeId, hairCovered);
+      const request = this.requestOf(slot, data.costumeId, hatId);
       const layer: Layer = existing ?? {
         key: slot,
         sprite: this.createSprite(),
@@ -249,21 +250,21 @@ export class AvatarLayers {
     this.layers.clear();
   }
 
-  private isHairCovered(equip: EquipData): boolean {
+  private coveringHat(equip: EquipData): string | null {
     const master = this.scene.getMasterData();
-    return isHairCoveredByHat(equip, (id) => master.getCostumeMaster(id));
+    return coveringHatId(equip, (id) => master.getCostumeMaster(id));
   }
 
   private requestOf(
     slot: CostumeSlot,
     costumeId: string,
-    hairCovered: boolean,
+    hatId: string | null,
   ): CostumeTextureRequest {
     return {
       view: this.config.view,
       costumeId,
       body: this.config.body,
-      hatVariant: slot === 'hair' && hairCovered,
+      maskHatId: MASKED_SLOTS.includes(slot) ? hatId : null,
     };
   }
 

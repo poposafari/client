@@ -2,6 +2,7 @@ import type { MasterData } from '@poposafari/core/master.data.ts';
 import type {
   CostumeBody,
   CostumeMasterEntry,
+  CostumeSlot,
   CostumeView,
   EquipData,
   EquipSlotData,
@@ -19,40 +20,44 @@ export const COSTUME_FRAME: Record<CostumeView, { frameWidth: number; frameHeigh
 
 const COSTUME_ASSET_FOLDER = 'ui/costume';
 
+export const MASKED_SLOTS: readonly CostumeSlot[] = ['hair', 'acc'];
+
 export type CostumeTextureRequest = {
   view: CostumeView;
   costumeId: string;
   body: CostumeBody | null;
-  hatVariant: boolean;
+  maskHatId: string | null;
+  isMask?: boolean;
   frame?: { frameWidth: number; frameHeight: number };
 };
 
 export function costumeFileName(
   costumeId: string,
   body: CostumeBody | null,
-  hatVariant: boolean,
+  isMask = false,
 ): string {
-  return `${costumeId}${body ? `_${body}` : ''}${hatVariant ? '_hat' : ''}`;
+  return `${costumeId}${body ? `_${body}` : ''}${isMask ? '_mask' : ''}`;
 }
 
 export function costumeTextureKey(req: CostumeTextureRequest): string {
-  return `costume_${req.view}_${costumeFileName(req.costumeId, req.body, req.hatVariant)}`;
+  const base = `costume_${req.view}_${costumeFileName(req.costumeId, req.body, req.isMask)}`;
+  return req.maskHatId ? `${base}__mask_${req.maskHatId}` : base;
 }
 
 export function costumeAssetPath(req: CostumeTextureRequest): string {
-  return `${COSTUME_ASSET_FOLDER}/${req.view}/${costumeFileName(req.costumeId, req.body, req.hatVariant)}.png`;
+  return `${COSTUME_ASSET_FOLDER}/${req.view}/${costumeFileName(req.costumeId, req.body, req.isMask)}.png`;
 }
 
 export function genderToBody(gender: number): CostumeBody {
   return gender === 1 ? 'm' : 'f';
 }
 
-export function isHairCoveredByHat(
+export function coveringHatId(
   equip: EquipData,
   getMaster: (id: string) => CostumeMasterEntry | null,
-): boolean {
+): string | null {
   const { hat } = equip;
-  return !!hat && !!getMaster(hat.costumeId)?.coversHair;
+  return hat && getMaster(hat.costumeId)?.coversHair ? hat.costumeId : null;
 }
 
 export function defaultCostumeRequests(
@@ -64,7 +69,7 @@ export function defaultCostumeRequests(
     if (!entry?.isDefault) return [];
     const bodies: CostumeBody[] = entry.body === 'both' ? ['m', 'f'] : [entry.body];
     return COSTUME_VIEWS.flatMap((view) =>
-      bodies.map((body) => ({ view, costumeId, body, hatVariant: false })),
+      bodies.map((body) => ({ view, costumeId, body, maskHatId: null })),
     );
   });
 }
@@ -74,12 +79,12 @@ export function equipCostumeRequests(
   body: CostumeBody,
   getMaster: (id: string) => CostumeMasterEntry | null,
 ): CostumeTextureRequest[] {
-  const hairCovered = isHairCoveredByHat(equip, getMaster);
-  return (Object.entries(equip) as [string, EquipSlotData | undefined][]).flatMap(
+  const hatId = coveringHatId(equip, getMaster);
+  return (Object.entries(equip) as [CostumeSlot, EquipSlotData | undefined][]).flatMap(
     ([slot, data]) => {
       if (!data) return [];
-      const hatVariant = slot === 'hair' && hairCovered;
-      return COSTUME_VIEWS.map((view) => ({ view, costumeId: data.costumeId, body, hatVariant }));
+      const maskHatId = MASKED_SLOTS.includes(slot) ? hatId : null;
+      return COSTUME_VIEWS.map((view) => ({ view, costumeId: data.costumeId, body, maskHatId }));
     },
   );
 }
@@ -93,7 +98,7 @@ export function vehicleTextureRequest(
     view,
     costumeId: vehicleId,
     body: null,
-    hatVariant: false,
+    maskHatId: null,
     frame: { frameWidth: entry.frameWidth, frameHeight: entry.frameHeight },
   };
 }
@@ -132,6 +137,7 @@ export class CostumeTextures {
   }
 
   private request(req: CostumeTextureRequest, startLoader: boolean): Promise<string | null> {
+    if (req.maskHatId) return this.bake(req, req.maskHatId, startLoader);
     const key = costumeTextureKey(req);
     if (this.scene.textures.exists(key)) return Promise.resolve(key);
     if (this.failed.has(key)) return Promise.resolve(null);
@@ -172,5 +178,66 @@ export class CostumeTextures {
     this.pending.set(key, promise);
     if (startLoader) load.start();
     return promise;
+  }
+
+  private bake(
+    req: CostumeTextureRequest,
+    maskHatId: string,
+    startLoader: boolean,
+  ): Promise<string | null> {
+    const key = costumeTextureKey(req);
+    if (this.scene.textures.exists(key)) return Promise.resolve(key);
+
+    const inflight = this.pending.get(key);
+    if (inflight) {
+      if (startLoader) this.scene.load.start();
+      return inflight;
+    }
+
+    const promise = Promise.all([
+      this.request({ ...req, maskHatId: null }, startLoader),
+      this.request(
+        { view: req.view, costumeId: maskHatId, body: req.body, maskHatId: null, isMask: true },
+        startLoader,
+      ),
+    ]).then(([sourceKey, maskKey]) => {
+      this.pending.delete(key);
+      if (!sourceKey) return null;
+      if (!maskKey) {
+        console.warn(`[CostumeTextures] mask missing, drawing unmasked: ${key}`);
+        return sourceKey;
+      }
+      return this.composeMasked(key, sourceKey, maskKey, req.frame ?? COSTUME_FRAME[req.view]);
+    });
+
+    this.pending.set(key, promise);
+    return promise;
+  }
+
+  private composeMasked(
+    key: string,
+    sourceKey: string,
+    maskKey: string,
+    frame: { frameWidth: number; frameHeight: number },
+  ): string {
+    const { textures } = this.scene;
+    if (textures.exists(key)) return key;
+    const source = textures.get(sourceKey).getSourceImage() as CanvasImageSource & {
+      width: number;
+      height: number;
+    };
+    const mask = textures.get(maskKey).getSourceImage() as CanvasImageSource;
+    const canvas = document.createElement('canvas');
+    canvas.width = source.width;
+    canvas.height = source.height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return sourceKey;
+    ctx.drawImage(source, 0, 0);
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.drawImage(mask, 0, 0);
+    const texture = textures.addCanvas(key, canvas);
+    if (!texture) return sourceKey;
+    textures.addSpriteSheet(key, texture, frame);
+    return key;
   }
 }
