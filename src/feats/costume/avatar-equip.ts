@@ -15,6 +15,7 @@ export const COSTUME_SLOTS: readonly CostumeSlot[] = [
   'top',
   'bottom',
   'bag',
+  'acc',
   'hat',
 ];
 
@@ -22,7 +23,7 @@ const REQUIRED_SLOTS: readonly CostumeSlot[] = ['skin', 'hair', 'top', 'bottom']
 
 export type SignupSlot = keyof SignupEquip;
 
-export const SIGNUP_SLOTS: readonly SignupSlot[] = ['skin', 'hair', 'top', 'bottom', 'bag'];
+export const SIGNUP_SLOTS: readonly SignupSlot[] = ['skin', 'hair', 'top', 'bottom', 'bag', 'acc'];
 
 export function genderOfSocket(value: string | undefined): UserGender | undefined {
   if (value === '1') return 'male';
@@ -190,7 +191,7 @@ export function signupSlotWith(
 
 export function randomSignupEquip(master: MasterData, body: CostumeBody): SignupEquip | null {
   const equip: Partial<SignupEquip> = {};
-  const complete = SIGNUP_SLOTS.every((slot) => {
+  const complete = SIGNUP_SLOTS.filter((slot) => slot !== 'acc').every((slot) => {
     const costumeId = pickRandom(signupCostumeIds(master, slot, body));
     const data = costumeId ? signupSlotWith(master, slot, costumeId, null) : null;
     if (data) equip[slot] = data;

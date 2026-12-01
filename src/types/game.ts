@@ -223,7 +223,7 @@ export type PokemonData = {
   baseExp: number;
 };
 
-export type CostumeSlot = 'skin' | 'hair' | 'top' | 'bottom' | 'bag' | 'hat';
+export type CostumeSlot = 'skin' | 'hair' | 'top' | 'bottom' | 'bag' | 'acc' | 'hat';
 export type CostumeBody = 'm' | 'f';
 export type CostumeView = 'back' | 'overworld';
 export type AvatarDirection = 'up' | 'down' | 'left' | 'right';
@@ -268,8 +268,10 @@ export type EquipData = Partial<Record<CostumeSlot, EquipSlotData>>;
 export type EquipStation = 'boutique' | 'salon';
 
 export const STATION_SLOTS: Record<EquipStation, readonly CostumeSlot[]> = {
-  boutique: ['top', 'bottom', 'bag', 'hat'],
+  boutique: ['top', 'bottom', 'bag', 'acc', 'hat'],
   salon: ['skin', 'hair'],
 };
 
-export type SignupEquip = Record<'skin' | 'hair' | 'top' | 'bottom' | 'bag', EquipSlotData>;
+export type SignupEquip = Record<'skin' | 'hair' | 'top' | 'bottom' | 'bag', EquipSlotData> & {
+  acc?: EquipSlotData;
+};

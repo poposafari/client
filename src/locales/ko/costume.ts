@@ -8,6 +8,7 @@ export const costume: TranslationAvatar = {
   top: '상의',
   bottom: '하의',
   bag: '가방',
+  acc: '액세서리',
   hat: '모자',
   skinColor: '피부색',
   color: '색',

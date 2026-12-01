@@ -32,7 +32,9 @@ export type CostumeEditorConfig = {
   shapeIds: (slot: CostumeSlot, body: CostumeBody) => string[];
 };
 
-export const NO_HAT = 'none';
+export const NO_COSTUME = 'none';
+
+export const OPTIONAL_SHAPE_SLOTS: readonly CostumeSlot[] = ['hat', 'acc'];
 
 const TAB_WIDTH = 260;
 const TAB_HEIGHT = 115;
@@ -292,8 +294,8 @@ export class CostumeEditor {
 
   private changeShape(costumeId: string): void {
     const slot = this.currentSlot;
-    if (slot === 'hat' && costumeId === NO_HAT) {
-      delete this.equip.hat;
+    if (OPTIONAL_SHAPE_SLOTS.includes(slot) && costumeId === NO_COSTUME) {
+      delete this.equip[slot];
     } else {
       const data = signupSlotWith(
         this.scene.getMasterData(),
@@ -325,10 +327,10 @@ export class CostumeEditor {
     const data = this.equip[slot] ?? null;
     const ids = this.shapeIds(slot, this.body);
     const labels = ids.map((id) =>
-      id === NO_HAT ? i18next.t('wardrobe:none') : i18next.t(`costume:${id}`),
+      id === NO_COSTUME ? i18next.t('wardrobe:none') : i18next.t(`costume:${id}`),
     );
     this.shapeBox.setTitle(i18next.t('wardrobe:shape'));
-    this.shapeBox.setOptionsWithIds(ids, labels, false, data?.costumeId ?? NO_HAT);
+    this.shapeBox.setOptionsWithIds(ids, labels, false, data?.costumeId ?? NO_COSTUME);
     this.refreshColorBox(this.colorABox, data, 'colorA');
     this.refreshColorBox(this.colorBBox, data, 'colorB');
   }

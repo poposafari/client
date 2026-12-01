@@ -23,7 +23,7 @@ import {
   type CostumeTextureRequest,
 } from './costume-textures';
 
-const SLOT_ORDER: readonly CostumeSlot[] = ['skin', 'bottom', 'top', 'bag', 'hair', 'hat'];
+const SLOT_ORDER: readonly CostumeSlot[] = ['skin', 'bottom', 'top', 'bag', 'hair', 'acc', 'hat'];
 
 const COSTUME_ZONE_RANK: Record<CostumeLayerZone, number> = { back: 0, default: 1, front: 2 };
 

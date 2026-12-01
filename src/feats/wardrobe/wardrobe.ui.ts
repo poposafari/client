@@ -20,7 +20,8 @@ import {
   BACK_PREVIEW_X,
   CostumeEditor,
   FIELD_PREVIEW_X,
-  NO_HAT,
+  NO_COSTUME,
+  OPTIONAL_SHAPE_SLOTS,
 } from '@poposafari/feats/costume/costume-editor';
 
 const STATION_TITLE: Record<EquipStation, string> = {
@@ -118,7 +119,7 @@ export class WardrobeUi extends BaseUi implements IInputHandler, IRefreshableLan
       equip: this.startEquip,
       shapeIds: (slot, body) => {
         const ids = wardrobeCostumeIds(this.scene.getMasterData(), slot, body, this.owned);
-        return slot === 'hat' ? [NO_HAT, ...ids] : ids;
+        return OPTIONAL_SHAPE_SLOTS.includes(slot) ? [NO_COSTUME, ...ids] : ids;
       },
     });
     this.mainContainer.setY(+75);

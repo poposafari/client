@@ -101,6 +101,210 @@
       "right": "default"
     }
   },
+  "hair_0006": {
+    "comment": "짧은 스포츠",
+    "slot": "hair",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": true,
+    "price": null,
+    "defaultA": "color_0005",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "hair_0007": {
+    "comment": "옆가르마",
+    "slot": "hair",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": true,
+    "price": null,
+    "defaultA": "color_0005",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "hair_0008": {
+    "comment": "뾰족 머리",
+    "slot": "hair",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0005",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "hair_0009": {
+    "comment": "짧은 꽁지머리",
+    "slot": "hair",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0005",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "hair_0010": {
+    "comment": "곱슬",
+    "slot": "hair",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0005",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "hair_0011": {
+    "comment": "대머리",
+    "slot": "hair",
+    "body": "m",
+    "ramps": 0,
+    "coversHair": false,
+    "isDefault": true,
+    "price": null,
+    "defaultA": null,
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "hair_0012": {
+    "comment": "단발 보브",
+    "slot": "hair",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": true,
+    "price": null,
+    "defaultA": "color_0005",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "hair_0013": {
+    "comment": "높은 포니테일",
+    "slot": "hair",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": true,
+    "price": null,
+    "defaultA": "color_0005",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "hair_0014": {
+    "comment": "트윈테일",
+    "slot": "hair",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0005",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "hair_0015": {
+    "comment": "긴 생머리",
+    "slot": "hair",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0005",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "hair_0016": {
+    "comment": "땋은 머리",
+    "slot": "hair",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0005",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "hair_0017": {
+    "comment": "대머리",
+    "slot": "hair",
+    "body": "f",
+    "ramps": 0,
+    "coversHair": false,
+    "isDefault": true,
+    "price": null,
+    "defaultA": null,
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
   "top_0001": {
     "comment": "빨간 점퍼",
     "slot": "top",
@@ -127,6 +331,176 @@
     "isDefault": true,
     "price": null,
     "defaultA": "color_0023",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "top_0003": {
+    "comment": "반팔 티",
+    "slot": "top",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": true,
+    "price": null,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "top_0004": {
+    "comment": "후드티",
+    "slot": "top",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": true,
+    "price": null,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "top_0005": {
+    "comment": "셔츠+조끼",
+    "slot": "top",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "top_0006": {
+    "comment": "탐험가 재킷",
+    "slot": "top",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "top_0007": {
+    "comment": "트레이닝 상의",
+    "slot": "top",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "top_0008": {
+    "comment": "민소매 티",
+    "slot": "top",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": true,
+    "price": null,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "top_0009": {
+    "comment": "후드티",
+    "slot": "top",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": true,
+    "price": null,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "top_0010": {
+    "comment": "블라우스",
+    "slot": "top",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "top_0011": {
+    "comment": "카디건",
+    "slot": "top",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "top_0012": {
+    "comment": "탐험가 재킷",
+    "slot": "top",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0012",
     "defaultB": null,
     "layers": {
       "up": "default",
@@ -169,6 +543,176 @@
       "right": "default"
     }
   },
+  "bottom_0003": {
+    "comment": "반바지",
+    "slot": "bottom",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": true,
+    "price": null,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "bottom_0004": {
+    "comment": "청바지",
+    "slot": "bottom",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": true,
+    "price": null,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "bottom_0005": {
+    "comment": "카고 바지",
+    "slot": "bottom",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "bottom_0006": {
+    "comment": "트레이닝 바지",
+    "slot": "bottom",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "bottom_0007": {
+    "comment": "작업복 바지",
+    "slot": "bottom",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "bottom_0008": {
+    "comment": "플리츠 스커트",
+    "slot": "bottom",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": true,
+    "price": null,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "bottom_0009": {
+    "comment": "레깅스",
+    "slot": "bottom",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": true,
+    "price": null,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "bottom_0010": {
+    "comment": "청반바지",
+    "slot": "bottom",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "bottom_0011": {
+    "comment": "긴 치마",
+    "slot": "bottom",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "bottom_0012": {
+    "comment": "카고 반바지",
+    "slot": "bottom",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
   "bag_0001": {
     "comment": "사각 백팩",
     "slot": "bag",
@@ -203,6 +747,346 @@
       "right": "default"
     }
   },
+  "bag_0003": {
+    "comment": "허리색",
+    "slot": "bag",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": true,
+    "price": null,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "bag_0004": {
+    "comment": "크로스백",
+    "slot": "bag",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": true,
+    "price": null,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "bag_0005": {
+    "comment": "등산 배낭",
+    "slot": "bag",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "bag_0006": {
+    "comment": "메신저백",
+    "slot": "bag",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "bag_0007": {
+    "comment": "작은 백팩",
+    "slot": "bag",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "bag_0008": {
+    "comment": "미니 백팩",
+    "slot": "bag",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": true,
+    "price": null,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "bag_0009": {
+    "comment": "숄더백",
+    "slot": "bag",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": true,
+    "price": null,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "bag_0010": {
+    "comment": "크로스백",
+    "slot": "bag",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "bag_0011": {
+    "comment": "복주머니 가방",
+    "slot": "bag",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "bag_0012": {
+    "comment": "토트백",
+    "slot": "bag",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "acc_0001": {
+    "comment": "목도리",
+    "slot": "acc",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": true,
+    "price": null,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "acc_0002": {
+    "comment": "반다나",
+    "slot": "acc",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": true,
+    "price": null,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "acc_0003": {
+    "comment": "고글",
+    "slot": "acc",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "acc_0004": {
+    "comment": "손목밴드",
+    "slot": "acc",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "acc_0005": {
+    "comment": "안경",
+    "slot": "acc",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "acc_0006": {
+    "comment": "리본 머리핀",
+    "slot": "acc",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": true,
+    "price": null,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "acc_0007": {
+    "comment": "목도리",
+    "slot": "acc",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": true,
+    "price": null,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "acc_0008": {
+    "comment": "머리띠",
+    "slot": "acc",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "acc_0009": {
+    "comment": "초커",
+    "slot": "acc",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "acc_0010": {
+    "comment": "안경",
+    "slot": "acc",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": false,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
   "hat_0001": {
     "comment": "캡 모자",
     "slot": "hat",
@@ -213,6 +1097,108 @@
     "price": 500,
     "defaultA": "color_0012",
     "defaultB": "color_0011",
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "hat_0002": {
+    "comment": "남자 모자 1",
+    "slot": "hat",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": true,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "hat_0003": {
+    "comment": "남자 모자 2",
+    "slot": "hat",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": true,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "hat_0004": {
+    "comment": "남자 모자 3",
+    "slot": "hat",
+    "body": "m",
+    "ramps": 1,
+    "coversHair": true,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "hat_0005": {
+    "comment": "여자 모자 1",
+    "slot": "hat",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": true,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "hat_0006": {
+    "comment": "여자 모자 2",
+    "slot": "hat",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": true,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0012",
+    "defaultB": null,
+    "layers": {
+      "up": "default",
+      "down": "default",
+      "left": "default",
+      "right": "default"
+    }
+  },
+  "hat_0007": {
+    "comment": "여자 모자 3",
+    "slot": "hat",
+    "body": "f",
+    "ramps": 1,
+    "coversHair": true,
+    "isDefault": false,
+    "price": 1000,
+    "defaultA": "color_0012",
+    "defaultB": null,
     "layers": {
       "up": "default",
       "down": "default",

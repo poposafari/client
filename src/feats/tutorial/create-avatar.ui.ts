@@ -36,6 +36,8 @@ import {
   BACK_PREVIEW_X,
   CostumeEditor,
   FIELD_PREVIEW_X,
+  NO_COSTUME,
+  OPTIONAL_SHAPE_SLOTS,
 } from '@poposafari/feats/costume/costume-editor';
 
 const RIGHT_X = (BACK_PREVIEW_X + FIELD_PREVIEW_X) / 2;
@@ -251,8 +253,10 @@ export class CreateAvatarUi extends BaseUi implements IInputHandler, IRefreshabl
       slots: SIGNUP_SLOTS,
       body,
       equip,
-      shapeIds: (slot, avatarBody) =>
-        signupCostumeIds(this.scene.getMasterData(), slot as SignupSlot, avatarBody),
+      shapeIds: (slot, avatarBody) => {
+        const ids = signupCostumeIds(this.scene.getMasterData(), slot as SignupSlot, avatarBody);
+        return OPTIONAL_SHAPE_SLOTS.includes(slot) ? [NO_COSTUME, ...ids] : ids;
+      },
     });
     this.mainContainer.addAt(this.editor.container, 1);
   }

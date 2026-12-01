@@ -6,6 +6,7 @@ export const costume: TranslationAvatar = {
   top: 'Top',
   bottom: 'Bottom',
   bag: 'Bag',
+  acc: 'Accessory',
   hat: 'Hat',
   skinColor: 'Skin tone',
   color: 'Color',
