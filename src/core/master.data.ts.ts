@@ -5,6 +5,14 @@ import {
   PokemonData,
   VehicleMasterEntry,
 } from '@poposafari/types';
+import {
+  ANY_BIOME,
+  computeSpawnOdds,
+  SpawnOdds,
+  SpawnRuleEntry,
+  TierWeightEntry,
+} from './spawn-odds';
+
 export const pokemonCryNames = [
   '0001',
   '0002',
@@ -1501,23 +1509,12 @@ export const MAP_MASTER_IDS: readonly string[] = [
   's046',
 ];
 
-type WildSlot = {
-  sunny?: { id: string; weight: number }[];
-  rainy?: { id: string; weight: number }[];
-  stormy?: { id: string; weight: number }[];
-  foggy?: { id: string; weight: number }[];
-};
 export type MapMasterEntry = {
   comment?: string;
   type?: string;
   cost?: number;
-  wild?: {
-    max?: number;
-    dawn?: WildSlot;
-    day?: WildSlot;
-    dusk?: WildSlot;
-    night?: WildSlot;
-  };
+  wild?: { max?: number };
+  biomes?: string[];
   item?: unknown;
 };
 
@@ -1531,6 +1528,8 @@ export class MasterData {
   private _vehicleMaster: Record<string, VehicleMasterEntry> = {};
   private _mapAreaData: Record<string, string> = {};
   private _mapData: Record<string, MapMasterEntry> = {};
+  private _spawnRules: SpawnRuleEntry[] = [];
+  private _tiers: TierWeightEntry[] = [];
 
   loadJsonDataFromCache(
     costumeData: any,
@@ -1540,6 +1539,8 @@ export class MasterData {
     pokemonData: any,
     mapAreaData: any,
     mapData: any,
+    spawnData: any,
+    tierData: any,
   ): void {
     try {
       this.loadCostumeMaster(costumeData);
@@ -1549,6 +1550,8 @@ export class MasterData {
       this.loadPokemonData(pokemonData);
       this.loadMapAreaData(mapAreaData);
       this.loadMapData(mapData);
+      this.loadSpawnRules(spawnData);
+      this.loadTiers(tierData);
 
       console.log('All Master data loaded.');
     } catch (error: any) {
@@ -1628,6 +1631,26 @@ export class MasterData {
     if (data) Object.assign(this._mapData, data);
   }
 
+  loadSpawnRules(data: any): void {
+    this._spawnRules = Array.isArray(data) ? data : [];
+  }
+
+  loadTiers(data: any): void {
+    this._tiers = Array.isArray(data) ? data : [];
+  }
+
+  getSpawnOdds(mapKey: string, time: string, weather: string): SpawnOdds[] {
+    if (mapKey === 's000') return [];
+    return computeSpawnOdds(
+      this._spawnRules,
+      this._tiers,
+      this._mapData[mapKey]?.biomes ?? [],
+      time,
+      weather,
+      (id) => this.getPokemonData(id)?.rank,
+    );
+  }
+
   getMap(mapKey: string): MapMasterEntry | null {
     return this._mapData[mapKey] ?? null;
   }
@@ -1635,22 +1658,12 @@ export class MasterData {
   getWildPokedexIdsForMap(mapKey: string): string[] {
     if (mapKey === 's000') return [...STARTER_POKEDEX_IDS];
 
-    const entry = this._mapData[mapKey];
-    if (!entry?.wild) return [];
+    const biomes = new Set(this._mapData[mapKey]?.biomes ?? []);
+    if (biomes.size === 0) return [];
 
     const ids = new Set<string>();
-    const phases: (keyof NonNullable<MapMasterEntry['wild']>)[] = ['dawn', 'day', 'dusk', 'night'];
-    const weathers: (keyof WildSlot)[] = ['sunny', 'rainy', 'stormy', 'foggy'];
-    for (const phase of phases) {
-      const slot = entry.wild[phase] as WildSlot | undefined;
-      if (!slot) continue;
-      for (const weather of weathers) {
-        const list = slot[weather];
-        if (!list) continue;
-        for (const w of list) {
-          if (w?.id) ids.add(w.id);
-        }
-      }
+    for (const rule of this._spawnRules) {
+      if (rule.biome.some((b) => b === ANY_BIOME || biomes.has(b))) ids.add(rule.id);
     }
     return [...ids];
   }

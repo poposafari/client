@@ -450,14 +450,10 @@ export class ApiManager {
     return res.data.success ? res.data.data : null;
   }
 
-  async safariCatch(
-    uid: string,
-    ballId: string,
-    spawnTile?: 'land' | 'water',
-  ): Promise<SafariCatchRes | null> {
+  async safariCatch(uid: string, ballId: string): Promise<SafariCatchRes | null> {
     const res = await this.client.post<ApiResponse<SafariCatchRes>>(
       `/safari/wilds/${uid}/catch`,
-      { ballId, spawnTile },
+      { ballId },
       { timeout: ApiManager.SAFARI_TIMEOUT },
     );
     return res.data.success ? res.data.data : null;

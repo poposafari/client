@@ -8,30 +8,6 @@
     "spawn": []
   },
   "wild": {
-    "max": 27,
-    "dawn": {
-      "sunny": [],
-      "rainy": [],
-      "stormy": [],
-      "foggy": []
-    },
-    "day": {
-      "sunny": [],
-      "rainy": [],
-      "stormy": [],
-      "foggy": []
-    },
-    "dusk": {
-      "sunny": [],
-      "rainy": [],
-      "stormy": [],
-      "foggy": []
-    },
-    "night": {
-      "sunny": [],
-      "rainy": [],
-      "stormy": [],
-      "foggy": []
-    }
+    "max": 27
   }
 }

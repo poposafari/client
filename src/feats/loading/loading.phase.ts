@@ -1,6 +1,16 @@
 import { IGamePhase } from '@poposafari/core';
 import { GameScene } from '@poposafari/scenes';
-import { ANIMATION, BGM, DEPTH, MAP, PC_BG_CNT, SFX, TEXTURE, TILE } from '@poposafari/types';
+import {
+  ANIMATION,
+  BATTLE_BG_BIOMES,
+  BGM,
+  DEPTH,
+  MAP,
+  PC_BG_CNT,
+  SFX,
+  TEXTURE,
+  TILE,
+} from '@poposafari/types';
 import { createAnimationFromFrameNames, createSpriteAnimation } from '@poposafari/utils';
 import { LoadingUi } from './loading.ui';
 import { defaultCostumeRequests, vehicleTextureRequest } from '../costume/costume-textures';
@@ -138,6 +148,8 @@ export class LoadingPhase implements IGamePhase {
     const palette = this.scene.cache.json.get('palette');
     const vehicle = this.scene.cache.json.get('vehicle');
     const mapArea = this.scene.cache.json.get('map-area');
+    const spawn = this.scene.cache.json.get('spawn');
+    const tier = this.scene.cache.json.get('tier');
 
     const map: Record<string, unknown> = {};
     for (const id of MAP_MASTER_IDS) {
@@ -146,7 +158,17 @@ export class LoadingPhase implements IGamePhase {
     }
 
     const master = this.scene.getMasterData();
-    master.loadJsonDataFromCache(costume, palette, vehicle, item, pokemon, mapArea, map);
+    master.loadJsonDataFromCache(
+      costume,
+      palette,
+      vehicle,
+      item,
+      pokemon,
+      mapArea,
+      map,
+      spawn,
+      tier,
+    );
     registerPaletteSwapPipeline(this.scene, master.getPaletteEntriesInOrder());
   }
 
@@ -196,6 +218,8 @@ export class LoadingPhase implements IGamePhase {
     this.scene.loadJson('palette', 'master', 'palette');
     this.scene.loadJson('vehicle', 'master', 'vehicle');
     this.scene.loadJson('map-area', 'master', 'map-area');
+    this.scene.loadJson('spawn', 'master', 'spawn');
+    this.scene.loadJson('tier', 'master', 'tier');
     for (const id of MAP_MASTER_IDS) {
       this.scene.loadJson(`map.${id}`, 'master/map', id);
     }
@@ -856,7 +880,7 @@ export class LoadingPhase implements IGamePhase {
   }
 
   private loadBattleAssets() {
-    const areas = ['field', 'forest', 'rocky', 'sand', 'snow', 'ice', 'water'] as const;
+    const areas = ['field', 'forest', 'rocky', 'sand', 'snow', 'ice', 'water', ...BATTLE_BG_BIOMES];
     const times = ['day', 'dusk', 'night'] as const;
     for (const a of areas) {
       for (const t of times) {
@@ -889,16 +913,12 @@ export class LoadingPhase implements IGamePhase {
   private loadMap() {
     this.scene.loadImage(TILE.INDOOR_FLOOR, 'ui/maps/indoor', 'floor');
     this.scene.loadImage(TILE.INDOOR_OBJECT, 'ui/maps/indoor', 'object');
-    this.scene.loadImage(TILE.INDOOR_EVENT, 'ui/maps/indoor', 'event');
 
     this.scene.loadImage(TILE.OUTDOOR_FLOOR, 'ui/maps/outdoor', 'floor');
     this.scene.loadImage(TILE.OUTDOOR_OBJECT, 'ui/maps/outdoor', 'object');
     this.scene.loadImage(TILE.OUTDOOR_EDGE, 'ui/maps/outdoor', 'edge');
     this.scene.loadImage(TILE.OUTDOOR_OBJECT_URBAN, 'ui/maps/outdoor', 'object_urban');
     this.scene.loadImage(TILE.OUTDOOR_URBAN, 'ui/maps/outdoor', 'urban');
-    this.scene.loadImage(TILE.OUTDOOR_EVENT, 'ui/maps/outdoor', 'event');
-    this.scene.loadImage(TILE.OUTDOOR_EVENT_0, 'ui/maps/outdoor', 'event');
-    this.scene.loadImage(TILE.OUTDOOR_EVENT_1, 'ui/maps/outdoor', 'event');
 
     //plaza
     this.scene.loadMap(MAP.PLAZA_001, 'ui/maps', MAP.PLAZA_001);

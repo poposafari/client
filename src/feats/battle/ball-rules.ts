@@ -1,3 +1,5 @@
+import { isWaterBiome } from '@poposafari/types';
+
 export const SAFARI_BALL_ID = 'safari-ball';
 
 export const BALL_NUMBERS = {
@@ -105,7 +107,7 @@ export interface BallContext {
   mapId: string;
   timeOfDay: string;
   moonPhase: number;
-  spawnTile: string | null;
+  biome: string | null;
 }
 
 export function speciesNumber(pokedexId: string): number {
@@ -155,7 +157,7 @@ export function ballCaptureMul(ballId: string, ctx: BallContext): number {
     case 'moon-ball':
       return moonBallMul(ctx);
     case 'lure-ball':
-      return ctx.spawnTile === 'water' ? BALL_MUL.LURE : 1;
+      return isWaterBiome(ctx.biome) ? BALL_MUL.LURE : 1;
     case 'love-ball':
       return loveBallMul(ctx);
     case 'fast-ball':

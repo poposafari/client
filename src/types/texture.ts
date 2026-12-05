@@ -221,7 +221,6 @@ export const enum TILE {
   //indoor
   INDOOR_FLOOR = 'indoor_floor',
   INDOOR_OBJECT = 'indoor_object',
-  INDOOR_EVENT = 'indoor_event',
 
   //outdoor
   OUTDOOR_FLOOR = 'outdoor_floor',
@@ -229,9 +228,6 @@ export const enum TILE {
   OUTDOOR_OBJECT = 'outdoor_object',
   OUTDOOR_OBJECT_URBAN = 'outdoor_object_urban',
   OUTDOOR_URBAN = 'outdoor_urban',
-  OUTDOOR_EVENT = 'outdoor_event',
-  OUTDOOR_EVENT_0 = 'outdoor_event_0',
-  OUTDOOR_EVENT_1 = 'outdoor_event_1',
 }
 
 export const enum MAP {

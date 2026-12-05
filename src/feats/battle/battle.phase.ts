@@ -167,9 +167,7 @@ export class BattlePhase implements IGamePhase {
         // API 호출을 애니메이션 전에 수행하여 결과에 따라 shake 횟수를 결정한다.
         let outcome: CatchResult;
         try {
-          const res = await this.scene
-            .getApi()
-            .safariCatch(this.ctx.wild.uid, ballId, this.ctx.wild.spawnTile);
+          const res = await this.scene.getApi().safariCatch(this.ctx.wild.uid, ballId);
           const user = this.scene.getUser();
           const party = user?.getParty();
           if (user && party && party.length > 0 && res?.partyFriendship?.length) {

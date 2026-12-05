@@ -1,0 +1,34 @@
+[
+  {
+    "id": "common",
+    "weight": 520000
+  },
+  {
+    "id": "uncommon",
+    "weight": 297450
+  },
+  {
+    "id": "rare",
+    "weight": 150000
+  },
+  {
+    "id": "super-rare",
+    "weight": 25000
+  },
+  {
+    "id": "ultra-rare",
+    "weight": 6000
+  },
+  {
+    "id": "epic",
+    "weight": 1500
+  },
+  {
+    "id": "unique",
+    "weight": 40
+  },
+  {
+    "id": "legendary",
+    "weight": 10
+  }
+]

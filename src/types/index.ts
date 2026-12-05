@@ -9,3 +9,4 @@ export * from './keybind';
 export * from './audio';
 export * from './dto';
 export * from './object';
+export * from './biome';

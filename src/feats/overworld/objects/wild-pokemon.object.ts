@@ -1,7 +1,15 @@
 import { isCatchLevelCapped } from '@poposafari/core/level-cap';
 import { GameEvent, GameScene } from '@poposafari/scenes';
 import type { SafariWildInfo } from '@poposafari/scenes';
-import { ANIMATION, DEPTH, SFX, TEXTCOLOR, TEXTURE, type PokemonRank } from '@poposafari/types';
+import {
+  ANIMATION,
+  DEPTH,
+  isWaterBiome,
+  SFX,
+  TEXTCOLOR,
+  TEXTURE,
+  type PokemonRank,
+} from '@poposafari/types';
 import {
   addImage,
   addObjText,
@@ -94,9 +102,8 @@ export class WildPokemonObject extends MovableObject {
     tileX: number,
     tileY: number,
     blockingRefs: IOverworldBlockingRef[],
-    spawnTile: 'land' | 'water' = 'land',
   ) {
-    const textureType = spawnTile === 'water' ? 'overworld_swimming' : 'overworld';
+    const textureType = isWaterBiome(wild.biome) ? 'overworld_swimming' : 'overworld';
     // scene 인자를 함께 넘겨야 swimming 아뜰라스에 프레임이 없을 때 'pokemon.overworld'로 폴백된다.
     const { key, frame } = getPokemonTexture(
       textureType,

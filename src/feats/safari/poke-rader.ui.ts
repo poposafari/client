@@ -360,9 +360,10 @@ export class PokeRaderUi extends BaseUi {
   }
 
   private getCurrentList(): { id: string; weight: number }[] {
-    const entry = (this.scene as GameScene).getMasterData().getMap(this.mapKey);
-    const list = entry?.wild?.[this.time]?.[this.weather] ?? [];
-    return [...list].sort((a, b) => b.weight - a.weight);
+    const odds = (this.scene as GameScene)
+      .getMasterData()
+      .getSpawnOdds(this.mapKey, this.time, this.weather);
+    return odds.map((o) => ({ id: o.id, weight: o.chance })).sort((a, b) => b.weight - a.weight);
   }
 
   private rebuildIcons(): void {

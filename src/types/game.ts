@@ -163,7 +163,6 @@ export type PokemonType =
   | 'dark'
   | 'steel'
   | 'fairy';
-export type PokemonSpawn = 'land' | 'water';
 export type PokemonHiddenMove =
   | 'move_cut'
   | 'move_fly'
@@ -213,7 +212,6 @@ export type PokemonData = {
   rank: PokemonRank;
   type1: PokemonType;
   type2: PokemonType | null;
-  spawn: PokemonSpawn[];
   skills: PokemonHiddenMove[];
   ability: string[];
   generation: string;

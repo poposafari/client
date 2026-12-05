@@ -120,7 +120,7 @@ export interface MapConfig {
   bgm?: BGM;
   isIndoor: boolean;
 
-  area: { land: string; water: string };
+  area: { land: string };
   type: 'plaza' | 'gate' | 'safari';
   dayNightFilter?: boolean;
   weatherFilter?: boolean;

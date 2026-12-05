@@ -28,7 +28,9 @@ import { AnimatedTiles } from './animated-tiles';
 
 export type MapNpc = NpcObject | MovingNpcObject;
 
-const EVENT_LAYER_NAMES = ['event', 'event_0', 'event_1'];
+const EVENT_LAYER_NAME = 'event';
+const BIOME_LAYER_NAME = 'biome';
+const SOUND_LAYER_NAME = 'sound';
 
 export class MapView {
   private scene!: GameScene;
@@ -214,77 +216,55 @@ export class MapView {
     });
   }
 
-  getTileSpawnAt(tileX: number, tileY: number): 'land' | 'water' | null {
-    if (!this.map) return null;
-    const tx = Math.floor(tileX);
-    const ty = Math.floor(tileY);
-    for (const layer of this.map.layers) {
-      const tile = layer.data[ty]?.[tx];
-      if (!tile || tile.index === -1) continue;
-      const spawn = tile.properties?.spawn;
-      if (spawn === 'land' || spawn === 'water') return spawn;
-    }
-    return null;
+  getBiomeAt(tileX: number, tileY: number): string | null {
+    return this.getLayerId(BIOME_LAYER_NAME, tileX, tileY);
   }
 
-  getSpawnTilePositions(filter: 'land' | 'water' | 'any'): { x: number; y: number }[] {
-    const positions: { x: number; y: number }[] = [];
-    if (!this.map) return positions;
+  getBiomeTilePositions(): Map<string, { x: number; y: number }[]> {
+    const byBiome = new Map<string, { x: number; y: number }[]>();
+    if (!this.map) return byBiome;
 
     for (let y = 0; y < this.map.height; y++) {
       for (let x = 0; x < this.map.width; x++) {
-        for (const layer of this.map.layers) {
-          const tile = layer.data[y]?.[x];
-          if (!tile || tile.index === -1) continue;
-          const spawn = tile.properties?.spawn;
-          if (!spawn) continue;
-          if (filter === 'any' || spawn === filter) {
-            positions.push({ x, y });
-            break;
-          }
-        }
+        const biome = this.getBiomeAt(x, y);
+        if (!biome) continue;
+        const list = byBiome.get(biome) ?? [];
+        list.push({ x, y });
+        byBiome.set(biome, list);
       }
     }
-    return positions;
+    return byBiome;
   }
 
   getGrassVariantAt(tileX: number, tileY: number): 1 | 2 | null {
-    const type = this.getEventTileType(tileX, tileY);
-    if (type === 'grass_1') return 1;
-    if (type === 'grass_2') return 2;
+    const id = this.getEventTileId(tileX, tileY);
+    if (id === 'grass_1') return 1;
+    if (id === 'grass_2') return 2;
     return null;
   }
 
   getTileSoundAt(tileX: number, tileY: number): string | null {
-    const sound = this.getEventProperty(tileX, tileY, 'tile_sound');
-    return typeof sound === 'string' ? sound : null;
+    return this.getLayerId(SOUND_LAYER_NAME, tileX, tileY);
   }
 
-  getEventTileType(tileX: number, tileY: number): string | null {
-    const type = this.getEventProperty(tileX, tileY, 'type');
-    return typeof type === 'string' ? type : null;
+  getEventTileId(tileX: number, tileY: number): string | null {
+    return this.getLayerId(EVENT_LAYER_NAME, tileX, tileY);
   }
 
   hasWaterEdgeTileAt(tileX: number, tileY: number): boolean {
-    return this.getEventTileType(tileX, tileY) === 'water_edge';
+    return this.getEventTileId(tileX, tileY) === 'water-footprint';
   }
 
   hasFootprintTileAt(tileX: number, tileY: number): boolean {
-    const type = this.getEventTileType(tileX, tileY);
-    return type === 'snow_1' || type === 'sand_1';
+    return this.getEventTileId(tileX, tileY) === 'ride-footprint';
   }
 
-  private getEventProperty(tileX: number, tileY: number, key: string): unknown {
-    if (!this.map) return undefined;
-    const tx = Math.floor(tileX);
-    const ty = Math.floor(tileY);
-    for (const layerName of EVENT_LAYER_NAMES) {
-      const tile = this.map.getTileAt(tx, ty, false, layerName);
-      if (!tile || tile.index === -1) continue;
-      const value = tile.properties?.[key];
-      if (value !== undefined) return value;
-    }
-    return undefined;
+  private getLayerId(layerName: string, tileX: number, tileY: number): string | null {
+    if (!this.map) return null;
+    const tile = this.map.getTileAt(Math.floor(tileX), Math.floor(tileY), false, layerName);
+    if (!tile || tile.index === -1) return null;
+    const id = tile.properties?.id;
+    return typeof id === 'string' ? id : null;
   }
 
   getBlockingTilePositions(): { x: number; y: number }[] {
@@ -305,13 +285,7 @@ export class MapView {
 
     for (let y = 0; y < this.map.height; y++) {
       for (let x = 0; x < this.map.width; x++) {
-        for (const layer of this.map.layers) {
-          const tile = layer.data[y]?.[x];
-          if (tile && tile.index !== -1 && tile.properties?.light === true) {
-            positions.push({ x, y });
-            break;
-          }
-        }
+        if (this.getEventTileId(x, y) === 'lamp') positions.push({ x, y });
       }
     }
     return positions;

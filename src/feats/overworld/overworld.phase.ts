@@ -35,6 +35,7 @@ import {
   EASE,
   GameAction,
   ItemCategory,
+  resolveBattleArea,
   SFX,
   TEXTSHADOW,
   TEXTSTYLE,
@@ -313,10 +314,8 @@ export class OverworldPhase implements IGamePhase {
       const wildInfo = wild.getWild();
 
       const player = this.overworldUi?.getPlayer();
-      const tileSpawn = player
-        ? mapView.getTileSpawnAt(player.getTileX(), player.getTileY())
-        : null;
-      const area = tileSpawn === 'water' ? mapConfig.area.water : mapConfig.area.land;
+      const biome = player ? mapView.getBiomeAt(player.getTileX(), player.getTileY()) : null;
+      const area = resolveBattleArea(biome, mapConfig.area.land);
 
       this.scene.pushPhase(
         new BattlePhase(this.scene, {

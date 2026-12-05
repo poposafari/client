@@ -706,7 +706,7 @@ export class BattleInfoUi extends Phaser.GameObjects.Container {
       mapId: this.locationLabel,
       timeOfDay: scene.getGameTimeState()?.phase ?? DayNightFilter.getCurrentTimeLabel(),
       moonPhase: scene.getMoonPhase() ?? 0,
-      spawnTile: wild.spawnTile ?? null,
+      biome: wild.biome ?? null,
     };
   }
 

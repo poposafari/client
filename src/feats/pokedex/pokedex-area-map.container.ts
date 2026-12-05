@@ -1,4 +1,3 @@
-import { MAP_MASTER_IDS } from '@poposafari/core/master.data.ts';
 import { GameScene } from '@poposafari/scenes';
 import { EASE, TEXTCOLOR, TEXTSHADOW, TEXTSTYLE, TEXTURE } from '@poposafari/types';
 import { addImage, addText } from '@poposafari/utils';
@@ -8,7 +7,6 @@ import {
   ISLAND_OFFSET_X,
   ISLAND_OFFSET_Y,
   ISLAND_SCALE,
-  MAP_LOCATION_TO_POINT,
   MAP_POINTS,
   POINT_SCALE,
   POINT_TEXTURES,
@@ -178,7 +176,7 @@ export class PokedexAreaMapContainer extends Phaser.GameObjects.Container {
 
   setPokemon(pokedexKey: string): void {
     this.currentKey = pokedexKey;
-    const hitPoints = this.findAppearingPoints(pokedexKey);
+    const hitPoints = this.findAppearingPoints();
 
     this.stopBlink();
 
@@ -234,19 +232,8 @@ export class PokedexAreaMapContainer extends Phaser.GameObjects.Container {
     }
   }
 
-  private findAppearingPoints(pokedexKey: string): Set<string> {
-    const masterData = (this.scene as GameScene).getMasterData();
-    const points = new Set<string>();
-
-    for (const mapId of MAP_MASTER_IDS) {
-      const pointKey = MAP_LOCATION_TO_POINT[mapId];
-      if (!pointKey || points.has(pointKey)) continue;
-      if (masterData.getWildPokedexIdsForMap(mapId).includes(pokedexKey)) {
-        points.add(pointKey);
-      }
-    }
-
-    return points;
+  private findAppearingPoints(): Set<string> {
+    return new Set();
   }
 
   private stopBlink(): void {

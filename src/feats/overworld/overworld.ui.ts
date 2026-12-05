@@ -7,6 +7,7 @@ import {
   DEPTH,
   GameAction,
   GetMeRes,
+  isWaterBiome,
   ItemCategory,
   OptionKey,
   OverworldDirection,
@@ -111,6 +112,12 @@ const HOLD_THRESHOLD_MS = 120;
 
 const GRASS_STEP_HEARING_RANGE = 4;
 const STEP_SOUND_MIN_INTERVAL = 250;
+const STEP_SOUND_BY_TILE: Record<string, SFX> = {
+  road: SFX.STEP_ROAD,
+  dirt: SFX.STEP_DIRT,
+  snow: SFX.STEP_SNOW,
+  water: SFX.STEP_WATER,
+};
 
 /** 움직임 상태별 타일당 이동 속도 (MovableObject baseSpeed). 단일 소스는 MOVEMENT_SPEED. */
 const SPEED_BY_MOVEMENT_STATE = MOVEMENT_SPEED;
@@ -160,8 +167,9 @@ export class OverworldUi extends BaseUi {
 
   // 사파리 타일 점유 추적 (incremental spawn 용). 맵 입장 시 초기화, 퇴장 시 비움.
   private spawnOccupied: Set<string> = new Set();
-  private spawnLandPool: { x: number; y: number }[] = [];
-  private spawnWaterPool: { x: number; y: number }[] = [];
+  private itemSpawnPool: { x: number; y: number }[] = [];
+  private wildSpawnPool: { x: number; y: number }[] = [];
+  private wildSpawnPoolByBiome: Map<string, { x: number; y: number }[]> = new Map();
   private spawnPoolsInitialized = false;
 
   // TTL/포획 경로 동시 종료 경합 방어: 핸들러/해소 양쪽 모두 봐야 한다.
@@ -693,37 +701,29 @@ export class OverworldUi extends BaseUi {
     return arr;
   }
 
-  /** 맵 입장 시 한 번 호출. land/water 풀과 점유 상태를 필드에 세팅. */
   private initSpawnPools(): void {
     if (!this.mapView) return;
-    this.spawnLandPool = OverworldUi.shuffleInPlace(
-      this.mapView.getSpawnTilePositions('land').slice(),
-    );
-    this.spawnWaterPool = OverworldUi.shuffleInPlace(
-      this.mapView.getSpawnTilePositions('water').slice(),
-    );
+    const mapView = this.mapView;
+    this.itemSpawnPool = [];
+    this.wildSpawnPool = [];
+    this.wildSpawnPoolByBiome.clear();
+    for (const [biome, positions] of mapView.getBiomeTilePositions()) {
+      this.itemSpawnPool.push(...positions);
+      const open = positions.filter((p) => !mapView.hasBlockingTileAt(p.x, p.y));
+      this.wildSpawnPool.push(...open);
+      this.wildSpawnPoolByBiome.set(biome, OverworldUi.shuffleInPlace(open));
+    }
+    OverworldUi.shuffleInPlace(this.itemSpawnPool);
+    OverworldUi.shuffleInPlace(this.wildSpawnPool);
     this.spawnOccupied.clear();
     this.spawnPoolsInitialized = true;
   }
 
-  /**
-   * 점유되지 않은 타일 하나를 반환.
-   * - 'land' | 'water': 해당 풀에서만 탐색.
-   * - 'any': land → water 순으로 fallback 탐색.
-   * 호출자가 반환값의 좌표를 실제로 사용할 경우 반드시 markTileOccupied를 호출해야 한다.
-   */
-  private computeFreeSpawnTile(target: 'land' | 'water' | 'any'): { x: number; y: number } | null {
-    const tryFrom = (pool: { x: number; y: number }[]): { x: number; y: number } | null => {
-      for (const p of pool) {
-        if (!this.spawnOccupied.has(OverworldUi.tileKey(p))) return p;
-      }
-      return null;
-    };
-    if (target === 'land') return tryFrom(this.spawnLandPool);
-    if (target === 'water') return tryFrom(this.spawnWaterPool);
-    const land = tryFrom(this.spawnLandPool);
-    if (land) return land;
-    return tryFrom(this.spawnWaterPool);
+  private computeFreeSpawnTile(pool: { x: number; y: number }[]): { x: number; y: number } | null {
+    for (const p of pool) {
+      if (!this.spawnOccupied.has(OverworldUi.tileKey(p))) return p;
+    }
+    return null;
   }
 
   private markTileOccupied(p: { x: number; y: number }): void {
@@ -734,33 +734,15 @@ export class OverworldUi extends BaseUi {
     this.spawnOccupied.delete(OverworldUi.tileKey(p));
   }
 
-  private computeWildSpawn(
-    wild: SafariWildInfo,
-  ): { pos: { x: number; y: number }; tile: 'land' | 'water' } | null {
-    const pokemonData = this.scene.getMasterData().getPokemonData(wild.pokedexId);
-    const allowed: ('land' | 'water')[] =
-      pokemonData?.spawn && pokemonData.spawn.length > 0 ? pokemonData.spawn : ['land', 'water'];
-
-    const order: ('land' | 'water')[] = [];
-    if (wild.spawnTile) {
-      order.push(wild.spawnTile);
-    } else {
-      const first = allowed[Math.floor(Math.random() * allowed.length)];
-      order.push(first);
-    }
-    const other: 'land' | 'water' = order[0] === 'land' ? 'water' : 'land';
-    if (allowed.includes(other) && !order.includes(other)) order.push(other);
-
-    for (const tile of order) {
-      const pos = this.computeFreeSpawnTile(tile);
-      if (pos) return { pos, tile };
-    }
-    return null;
+  private computeWildSpawn(wild: SafariWildInfo): { x: number; y: number } | null {
+    const pool = wild.biome
+      ? (this.wildSpawnPoolByBiome.get(wild.biome) ?? [])
+      : this.wildSpawnPool;
+    return this.computeFreeSpawnTile(pool);
   }
 
   /**
    * 사파리 맵 진입 시 safariInfo 기반으로 GroundItem/WildPokemon 객체를 스폰.
-   * items는 properties.spawn === 'land' 타일에만, wilds는 land/water 모두 가능.
    */
   private spawnSafariEntities(): void {
     if (!this.mapView || !this.mapConfig || !this.worldContainer || !this.nameContainer) return;
@@ -783,7 +765,6 @@ export class OverworldUi extends BaseUi {
       if (w.x != null && w.y != null) this.markTileOccupied({ x: w.x, y: w.y });
     }
 
-    // 1) Items — land only
     for (const item of availableItems) {
       let px: number;
       let py: number;
@@ -791,9 +772,9 @@ export class OverworldUi extends BaseUi {
         px = item.x;
         py = item.y;
       } else {
-        const pos = this.computeFreeSpawnTile('land');
+        const pos = this.computeFreeSpawnTile(this.itemSpawnPool);
         if (!pos) {
-          console.warn(`[Safari] not enough land spawn tiles for items`);
+          console.warn(`[Safari] not enough biome tiles for items`);
           break;
         }
         px = pos.x;
@@ -811,40 +792,27 @@ export class OverworldUi extends BaseUi {
       this.syncWaterEdgeForEntity(obj);
     }
 
-    // 2) Wilds — pokemonData.spawn 기반으로 land/water 결정
     let spawnedShiny = false;
     for (const wild of availableWilds) {
       let px: number;
       let py: number;
-      let spawnTile: 'land' | 'water' = wild.spawnTile ?? 'land';
       if (wild.x != null && wild.y != null) {
         px = wild.x;
         py = wild.y;
       } else {
-        const result = this.computeWildSpawn(wild);
-        if (!result) {
+        const pos = this.computeWildSpawn(wild);
+        if (!pos) {
           console.warn(`[Safari] no free spawn tile for wild ${wild.pokedexId} (uid=${wild.uid})`);
           continue;
         }
-        px = result.pos.x;
-        py = result.pos.y;
-        spawnTile = result.tile;
+        px = pos.x;
+        py = pos.y;
         wild.x = px;
         wild.y = py;
-        wild.spawnTile = spawnTile;
-        this.markTileOccupied(result.pos);
+        this.markTileOccupied(pos);
       }
 
-      const obj = new WildPokemonObject(
-        this.scene,
-        this.mapView,
-        wild,
-        mapKey,
-        px,
-        py,
-        [],
-        spawnTile,
-      );
+      const obj = new WildPokemonObject(this.scene, this.mapView, wild, mapKey, px, py, []);
       this.safariObjects.push(obj);
       this.worldContainer.add(obj.getShadow());
       this.worldContainer.add(obj.getSprite());
@@ -909,27 +877,25 @@ export class OverworldUi extends BaseUi {
     // 중복 스폰 방지
     if (this.findWildByUid(payload.wild.uid)) return;
 
-    const result = this.computeWildSpawn(payload.wild);
-    if (!result) {
+    const pos = this.computeWildSpawn(payload.wild);
+    if (!pos) {
       console.warn(
         `[Safari] handleWildSpawn: no free tile for ${payload.wild.pokedexId} (uid=${payload.wild.uid})`,
       );
       return;
     }
-    payload.wild.x = result.pos.x;
-    payload.wild.y = result.pos.y;
-    payload.wild.spawnTile = result.tile;
-    this.markTileOccupied(result.pos);
+    payload.wild.x = pos.x;
+    payload.wild.y = pos.y;
+    this.markTileOccupied(pos);
 
     const obj = new WildPokemonObject(
       this.scene,
       this.mapView,
       payload.wild,
       payload.mapId,
-      result.pos.x,
-      result.pos.y,
+      pos.x,
+      pos.y,
       [],
-      result.tile,
     );
     this.safariObjects.push(obj);
     this.worldContainer.add(obj.getShadow());
@@ -1558,7 +1524,9 @@ export class OverworldUi extends BaseUi {
       const tileY = lastLocation?.y ?? DEFAULT_TILE_Y;
       const initDirection = user ? toDIRECTION(user.getOverworldDirection()) : DIRECTION.DOWN;
 
-      const isOnWater = this.mapView.getTileSpawnAt(tileX, tileY) === 'water';
+      const isOnWater =
+        isWaterBiome(this.mapView.getBiomeAt(tileX, tileY)) ||
+        this.mapView.hasSurfTileAt(tileX, tileY);
       if (user) {
         const preState = user.getOverworldMovementState();
         if (this.mapConfig?.allowRide === false && preState === OverworldMovementState.RIDE) {
@@ -1587,7 +1555,7 @@ export class OverworldUi extends BaseUi {
       this.worldContainer.add(this.player.getAvatarContainer());
       this.nameContainer!.add(this.player.getName());
 
-      if (this.mapView.getTileSpawnAt(tileX, tileY) === 'water') {
+      if (isOnWater) {
         user?.setOverworldMovementState(OverworldMovementState.SURF);
         const surfSpeed = SPEED_BY_MOVEMENT_STATE[OverworldMovementState.SURF] ?? 4;
         this.player.setBaseSpeed(surfSpeed);
@@ -1768,8 +1736,9 @@ export class OverworldUi extends BaseUi {
     }
     this.safariObjects = [];
     this.spawnOccupied.clear();
-    this.spawnLandPool = [];
-    this.spawnWaterPool = [];
+    this.itemSpawnPool = [];
+    this.wildSpawnPool = [];
+    this.wildSpawnPoolByBiome.clear();
     this.spawnPoolsInitialized = false;
     this.pendingDespawnUids.clear();
     for (const door of this.doors) {
@@ -1978,17 +1947,7 @@ export class OverworldUi extends BaseUi {
     if (state !== OverworldMovementState.WALK && state !== OverworldMovementState.RUNNING) return;
 
     const tileSound = this.mapView?.getTileSoundAt(tileX, tileY) ?? null;
-    const tileType = this.mapView?.getEventTileType(tileX, tileY) ?? null;
-    const sfx =
-      tileSound === 'road'
-        ? SFX.STEP_ROAD
-        : tileType === 'sand_1'
-          ? SFX.STEP_DIRT
-          : tileType === 'snow_1'
-            ? SFX.STEP_SNOW
-            : tileType === 'water_edge'
-              ? SFX.STEP_WATER
-              : null;
+    const sfx = tileSound ? (STEP_SOUND_BY_TILE[tileSound] ?? null) : null;
     if (!sfx) return;
 
     const now = this.scene.time.now;
